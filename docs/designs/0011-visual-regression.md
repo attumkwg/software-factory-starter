@@ -150,18 +150,18 @@ Playwright の版は3か所(`apps/web/package.json` の `@playwright/test`・イ
 | 受け入れ条件(仕様) | 設計のどこ | テスト |
 |---|---|---|
 | PR に主な画面のスクショ(パソコン・スマホ)が並ぶ | 5.4・5.5 | `e2e/vrt/report.test.ts`「全部同じ…画面の表」・CI の `comment` ジョブ(この PR で確かめる) |
-| コメントは1つで書き換える | 5.4 の `comment` | CI(この PR の push で確かめる) |
+| コメントは1つで書き換える | 5.4 の `comment` | (手で確かめる: コメントを書くのは CI の `comment` ジョブだけ。PR の push のたびに同じコメントが書き換わるのを見る) |
 | 種データと固定の文だけ・日付は置き換えて塗る | 5.3・6 | `e2e/vrt/screens.spec.ts`(種データの人だけ・`fixDates` で置き換えたことを `expect` で確かめる・`mask`)・基準の画像を目で確かめた・手元の DB の作った日を今日・2026/1/1・2026/11/28 の3通りにして 18 件通した(2026-12-10) |
-| フォークではコメントしない | 5.4 の `comment` の `if` | zizmor・actionlint(CI) |
-| 違えば CI が落ちる | 5.2(`maxDiffPixels: 0`・`updateSnapshots: none`)・5.4 の 6 | 手元で基準の1枚を別の画面の画像に差し替え、落ちること・差分の3枚とコメントの本文が出ることを確かめた |
-| 違ったときに3枚の画像を開ける | 5.4 の 5・5.5 | `report.test.ts`「違う画面…」 |
-| 手元と CI で同じ画像 | 5.1・ADR 0024 | 手元(Windows)で続けて3回撮って同じ・手元で撮った基準で CI が通る(この PR) |
-| 基準は明示したときだけ変わる | 5.2・5.4 の 3 と 6 | `report.test.ts`「ラベルで撮り直した…」 |
-| ふつうの E2E は今までどおり | 1・5.2(別の設定) | `playwright.config.ts` の `testIgnore`・CI の `e2e` |
-| `/design-system` に部品が種類ごとに並ぶ | 3・`pages/DesignSystemPage.tsx` | E2E `design-system.spec.ts` |
-| 部品の一覧も VRT の対象(ダイアログも) | 5.3 | `screens.spec.ts` の `design-system`・`design-system-dialog` |
+| フォークではコメントしない | 5.4 の `comment` の `if` | (手で確かめる: ワークフローの `if` の条件。形は CI の zizmor・actionlint が見る) |
+| 違えば CI が落ちる | 5.2(`maxDiffPixels: 0`・`updateSnapshots: none`)・5.4 の 6 | (手で確かめる: 手元で基準の1枚を別の画面の画像に差し替え、落ちること・差分の3枚とコメントの本文が出ることを確かめた) |
+| 違ったときに3枚の画像を開ける | 5.4 の 5・5.5 | `apps/web/e2e/vrt/report.test.ts`「違う画面…」 |
+| 手元と CI で同じ画像 | 5.1・ADR 0024 | `apps/web/e2e/vrt/versions.test.ts`(ブラウザの版が3か所でそろう)・手元(Windows)で続けて3回撮って同じ・手元で撮った基準で CI が通る(この PR) |
+| 基準は明示したときだけ変わる | 5.2・5.4 の 3 と 6 | `apps/web/e2e/vrt/report.test.ts`「ラベルで撮り直した…」 |
+| ふつうの E2E は今までどおり | 1・5.2(別の設定) | (手で確かめる: `playwright.config.ts` の `testIgnore` で VRT を外し、CI の `e2e` が今までどおり通る) |
+| `/design-system` に部品が種類ごとに並ぶ | 3・`pages/DesignSystemPage.tsx` | E2E `apps/web/e2e/design-system.spec.ts` |
+| 部品の一覧も VRT の対象(ダイアログも) | 5.3 | `apps/web/e2e/vrt/screens.spec.ts` の `design-system`・`design-system-dialog` |
 | 本番では 404 | 3 | `src/design-system.test.ts` |
-| 部品の一覧も axe・320px | 3 | E2E `design-system.spec.ts`(パソコンとスマホの組) |
+| 部品の一覧も axe・320px | 3 | E2E `apps/web/e2e/design-system.spec.ts`(パソコンとスマホの組) |
 
 ## 8. 非機能
 
