@@ -27,7 +27,7 @@ RUN pnpm --filter @app/web build
 
 # 実行用: シェルもパッケージ管理も無い distroless(攻撃面と Trivy の指摘を減らす)。root では動かさない。
 # 中身は「1つにまとめた JS(index.js)」と「配る JS・CSS(client/)」だけ。node_modules も DB の接続も無い。
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:6abfcb367ebc291572c774c1592a986be2ab26a2486f73093401327495a5962a
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3001
