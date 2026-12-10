@@ -45,7 +45,7 @@ flowchart LR
 - **画面へは Playwright の `exposeNetwork: "<loopback>"`** でつなぐ。コンテナの中のブラウザが開く `localhost:8080` は、テストの本体(手元・CI)の `localhost:8080` に通される。画面の URL(オリジン)・Cookie・`APP_URL` はふつうの E2E と同じになり、compose の網に入れなくてよい。
 - **基準の画像はリポジトリ**(ADR 0024 のア)。`apps/web/e2e/vrt/__screenshots__/<desktop|mobile>/<画面>.png`。画面を変えた PR は基準も変え、人が PR の差分(GitHub が前後を並べる)で見る。
 - **VRT はふつうの E2E と分ける**: 設定 `playwright.vrt.config.ts`・コマンド `pnpm vrt`・ワークフロー `vrt.yml`。ふつうの E2E はブラウザの Docker が無くても今までどおり動き、VRT の揺れで E2E の結果が読みにくくならない。CI では別のジョブなので、種データだけの DB で撮れる(E2E が足したデータが写らない)。
-- **撮るのは見るだけ**: 書き込まない。ログインの後ろの画面は Globex の管理者(E2E が書き込まない組織)で撮る。日付は塗る。
+- **撮るのは見るだけ**: 書き込まない。ログインの後ろの画面は Globex の管理者(E2E が書き込まない組織)で撮る。日付は決まった日付に置き換えてから塗る(5.3)。
 - **PR のコメントは2つのジョブに分ける**: PR のコードを動かすジョブ(`vrt`)は読む権限だけで、コメントの本文を作って成果物にする。コメントを書くジョブ(`comment`)は PR のコードを checkout も実行もせず、本文を受け取って貼るだけ。フォークの PR では `comment` を動かさない。
 - **部品の一覧は画面の中の1ページ**(`/design-system`)。部品の見本の道具(Storybook)は入れない(依存・ビルド・CI が1つ増える割に、ここで要るのは「見る」と「撮る」だけ)。本番では 404。
 
@@ -110,7 +110,7 @@ Playwright の版は3か所(`apps/web/package.json` の `@playwright/test`・イ
 
 撮らない画面: 監査ログ(ログインのたびに行と時刻が増える)・アカウント(開発用ログインでは1行の断りだけ。Cognito のときだけ中身が出る)・登録とパスワードの再設定(Cognito のときだけ。開発用ログインではログインの画面へ回る)・サポート(運営の人。二段階認証が必須)・同意の画面(同意すると戻れない)。
 
-塗る所(`mask`): `2026/10/24` の形の文字(作った日)。どの画面でも灰色に塗る(既定の桃色は目立ちすぎる)。
+塗る所(`mask`): `2026/10/24` の形の文字(作った日)。どの画面でも灰色に塗る(既定の桃色は目立ちすぎる)。**塗る前に、決まった日付(`2026/10/24`)に置き換える**: 日付の文字の幅は日によって変わり(`2026/11/14` と `2026/12/10`)、表の列の幅ごとずれるので、塗るだけでは毎日落ちる(2026-12-10 に、基準を撮った手元の DB の日付と CI のまっさらな DB の日付が違って落ちた)。
 
 撮り方: 画面ごとに `page.goto` → 待つもの → `toHaveScreenshot("<ID>.png", { fullPage: true, mask })`。
 確認のダイアログ(`design-system-dialog`)だけは、**ダイアログの要素だけ**を撮る(`expect(dialog).toHaveScreenshot`)。ダイアログと暗い幕は画面に固定(`position: fixed`)なので、ページ全体で撮ると、押したときに動いたスクロールの位置で写る場所が変わる。開くときは、JS がつながる前に押して何も起きないことがあるので、開くまで押し直す(`toPass`)。
@@ -150,18 +150,18 @@ Playwright の版は3か所(`apps/web/package.json` の `@playwright/test`・イ
 | 受け入れ条件(仕様) | 設計のどこ | テスト |
 |---|---|---|
 | PR に主な画面のスクショ(パソコン・スマホ)が並ぶ | 5.4・5.5 | `e2e/vrt/report.test.ts`「全部同じ…画面の表」・CI の `comment` ジョブ(この PR で確かめる) |
-| コメントは1つで書き換える | 5.4 の `comment` | CI(この PR の push で確かめる) |
-| 種データと固定の文だけ・日付は塗る | 5.3・6 | `e2e/vrt/screens.spec.ts`(種データの人だけ・`mask`)・基準の画像を目で確かめた |
-| フォークではコメントしない | 5.4 の `comment` の `if` | zizmor・actionlint(CI) |
-| 違えば CI が落ちる | 5.2(`maxDiffPixels: 0`・`updateSnapshots: none`)・5.4 の 6 | 手元で基準の1枚を別の画面の画像に差し替え、落ちること・差分の3枚とコメントの本文が出ることを確かめた |
-| 違ったときに3枚の画像を開ける | 5.4 の 5・5.5 | `report.test.ts`「違う画面…」 |
-| 手元と CI で同じ画像 | 5.1・ADR 0024 | 手元(Windows)で続けて3回撮って同じ・手元で撮った基準で CI が通る(この PR) |
-| 基準は明示したときだけ変わる | 5.2・5.4 の 3 と 6 | `report.test.ts`「ラベルで撮り直した…」 |
-| ふつうの E2E は今までどおり | 1・5.2(別の設定) | `playwright.config.ts` の `testIgnore`・CI の `e2e` |
-| `/design-system` に部品が種類ごとに並ぶ | 3・`pages/DesignSystemPage.tsx` | E2E `design-system.spec.ts` |
-| 部品の一覧も VRT の対象(ダイアログも) | 5.3 | `screens.spec.ts` の `design-system`・`design-system-dialog` |
+| コメントは1つで書き換える | 5.4 の `comment` | (手で確かめる: コメントを書くのは CI の `comment` ジョブだけ。PR の push のたびに同じコメントが書き換わるのを見る) |
+| 種データと固定の文だけ・日付は置き換えて塗る | 5.3・6 | `e2e/vrt/screens.spec.ts`(種データの人だけ・`fixDates` で置き換えたことを `expect` で確かめる・`mask`)・基準の画像を目で確かめた・手元の DB の作った日を今日・2026/1/1・2026/11/28 の3通りにして 18 件通した(2026-12-10) |
+| フォークではコメントしない | 5.4 の `comment` の `if` | (手で確かめる: ワークフローの `if` の条件。形は CI の zizmor・actionlint が見る) |
+| 違えば CI が落ちる | 5.2(`maxDiffPixels: 0`・`updateSnapshots: none`)・5.4 の 6 | (手で確かめる: 手元で基準の1枚を別の画面の画像に差し替え、落ちること・差分の3枚とコメントの本文が出ることを確かめた) |
+| 違ったときに3枚の画像を開ける | 5.4 の 5・5.5 | `apps/web/e2e/vrt/report.test.ts`「違う画面…」 |
+| 手元と CI で同じ画像 | 5.1・ADR 0024 | `apps/web/e2e/vrt/versions.test.ts`(ブラウザの版が3か所でそろう)・手元(Windows)で続けて3回撮って同じ・手元で撮った基準で CI が通る(この PR) |
+| 基準は明示したときだけ変わる | 5.2・5.4 の 3 と 6 | `apps/web/e2e/vrt/report.test.ts`「ラベルで撮り直した…」 |
+| ふつうの E2E は今までどおり | 1・5.2(別の設定) | (手で確かめる: `playwright.config.ts` の `testIgnore` で VRT を外し、CI の `e2e` が今までどおり通る) |
+| `/design-system` に部品が種類ごとに並ぶ | 3・`pages/DesignSystemPage.tsx` | E2E `apps/web/e2e/design-system.spec.ts` |
+| 部品の一覧も VRT の対象(ダイアログも) | 5.3 | `apps/web/e2e/vrt/screens.spec.ts` の `design-system`・`design-system-dialog` |
 | 本番では 404 | 3 | `src/design-system.test.ts` |
-| 部品の一覧も axe・320px | 3 | E2E `design-system.spec.ts`(パソコンとスマホの組) |
+| 部品の一覧も axe・320px | 3 | E2E `apps/web/e2e/design-system.spec.ts`(パソコンとスマホの組) |
 
 ## 8. 非機能
 
@@ -228,3 +228,4 @@ Playwright の版は3か所(`apps/web/package.json` の `@playwright/test`・イ
 | 日付 | きっかけ | 入った工程 | 直した物 | 作り直した下流 |
 |---|---|---|---|---|
 | 2026-10-24 | CI の VRT で、部品の一覧(確認のダイアログ)のスマホだけが基準と違った(1回目の CI は通っていた) | テスト | 撮り方: 固定のダイアログをページ全体で撮っていて、スクロールの位置で写る場所がずれた → ダイアログの要素だけを撮る。開くまで押し直す(E2E の `design-system.spec.ts` も) | 設計書の 5.3・基準の画像 `design-system-dialog`(パソコン・スマホ)を撮り直した。しきい値は変えていない |
+| 2026-12-10 | 12/04 から、main を土台にした PR の VRT が全部「プロジェクトの一覧」で落ちた(パソコン 1148 画素・スマホ 2850 画素) | 設計 | 1 と 5.3 の「日付は塗る」が、日付の文字の幅で表の列がずれることを見ていなかった(基準は手元の DB の 2026/11/14 で撮られ、CI はまっさらな DB のその日の日付で撮る)→ 撮る前に決まった日付に置き換える | `screens.spec.ts`(`fixDates`)・手引き `guides/vrt.md`・この設計書の 1・5.3・7。基準の画像は変わらなかった(決まった日付で撮った画面が今の基準と同じ)。`/rework` ではなく手で直した |
