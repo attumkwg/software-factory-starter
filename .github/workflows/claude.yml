@@ -167,8 +167,8 @@ jobs:
           # 許す操作は決まったコマンドだけ。`pnpm dlx`・`pnpm add`(知らないパッケージを動かす・足す)や
           # `git config`・`git push --force`、`gh pr merge` などは許さない(依存を足すのは人が PR で)。
           # `--permission-mode default` で、下の allowedTools を厳しい一覧のまま使う。action は v1.0.273 から既定が
-          # 自動モード(auto)になり、一覧に無い操作も安全の見立てが通れば動く(prompt つきの workflow の戻し方は
-          # リリースノートのとおり default)。これを消すと、一覧の外のコマンドが動きうる
+          # 自動モード(auto)で、一覧に無い操作も安全の見立てが通れば動く。消すと scripts/claude-workflow.test.mjs が落ちる。
+          # @claude で動かすようにしても default のままでよい(Edit・Write は一覧にある。リリースノートの戻し先は acceptEdits)
           claude_args: >-
             --max-turns 60
             --permission-mode default

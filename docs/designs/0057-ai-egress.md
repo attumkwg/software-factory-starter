@@ -31,7 +31,7 @@ flowchart LR
 - `docs/security.md` の AI-1〜AI-6: 本番に入れない・外に出られる先を絞る(未)・Issue の文はデータ・CI とハーネスを変えさせない・本番の個人データを渡さない。
 - `docs/guides/local-guards.md`: 守りの3層(手元の Claude Code・GitHub・人)。管理者の設定(managed settings)で全社に配る話。確認を飛ばすモードの禁止(ADR 0047)。
 - `.devcontainer/devcontainer.json`: Docker の中の Docker(docker-in-docker)・Claude Code。末尾の「次の一歩: 外に出られる先を絞る」。
-- `.github/workflows/claude.yml`: 背景の AI。起動は持ち主だけ・鍵は main だけの Environment・`--allowedTools` で Bash を決まったコマンドだけ(`curl` などは無い)。WebFetch・WebSearch・MCP は止めていない。
+- `.github/workflows/claude.yml`: 背景の AI。起動は持ち主だけ・鍵は main だけの Environment・`--allowedTools` で Bash を決まったコマンドだけ(`curl` などは無い)。WebFetch・WebSearch・MCP は止めていない。一覧が厳しく効くのは `--permission-mode default` と組のとき(claude-code-action は v1.0.273 から既定が自動モードで、一覧の外も安全の見立てが通れば動く。2026-12-10 に足した。消すと `scripts/claude-workflow.test.mjs` が落ちる)。action を上げるときは既定のモードが変わっていないかをリリースノートで見る。
 - `.claude/settings.json`: `deny`(`aws`・`terraform apply`・`.env` を読む・強制 push など)・フック。sandbox は使っていない。
 - Claude Code の sandbox(公式の手引き。2026-10-25 に読んだ): Bash を OS の仕組みで囲み、外へはプロキシの許可リストだけ(`sandbox.network.allowedDomains`)。**Docker は sandbox と合わず、`excludedCommands` で外に出すと何でもできる権限で動く**。Docker の口(`docker.sock`)を渡すとホストに届く。**ネイティブの Windows では動かない**(WSL2 が要る)。WebFetch・MCP・フックは sandbox の外(権限の決まりで止める)。
 
@@ -49,7 +49,7 @@ flowchart LR
 | MCP の道具(メール・チャット・カレンダー・フォーム・ブラウザ) | **いちばん「送る」**。文を作って外の人に届く | リポジトリに `.mcp.json` を置かない。使う人の手元の物は、使う人の判断(管理者の設定で配る) | **GitHub の MCP だけ**(このリポジトリへのコメント・CI の結果・ファイルの操作。action が足す物)。ほかは渡さない(`mcp_config` を足さない) | 置かない |
 | ブラウザの操作(Playwright・ブラウザの拡張) | フォームの送信・ログインした先での操作 | 確認で止める(各道具の決まり) | 持たない | E2E のブラウザは中の Docker の網の中だけ(外のページへはプロキシで止まる) |
 | WebFetch・WebSearch | 読むだけでも、URL の問い合わせに載せて送れる | 宛先ごとに確認(既定) | 持たない(`--disallowedTools WebFetch,WebSearch`) | 宛先の許可リスト(下の 3) |
-| Bash の通信(`curl`・`node` の `fetch`・テストのコード・`npm` の install のスクリプト) | 何でも | 確認で止める(フック・既定の確認)。OS では絞らない(U-1) | `--allowedTools` に無い物は動かない。テストのコードは動かさない(CI へ) | プロキシの許可リストだけ。firewall で直の通信は止まる |
+| Bash の通信(`curl`・`node` の `fetch`・テストのコード・`npm` の install のスクリプト) | 何でも | 確認で止める(フック・既定の確認)。OS では絞らない(U-1) | `--allowedTools` に無い物は動かない(`--permission-mode default` と組)。テストのコードは動かさない(CI へ) | プロキシの許可リストだけ。firewall で直の通信は止まる |
 | `gh`・`git push` | PR・コメント・ブランチ | このリポジトリだけ(トークンの範囲)。main への push・強制 push・マージ・承認は `deny` | 同じ(`GITHUB_TOKEN` はこのリポジトリだけ) | 同じ |
 | アプリのメール(アウトボックス) | 利用者へのメール | 手元は Mailpit に届くだけ。本番の鍵は無い(AI-1) | 同じ | 同じ |
 | 鍵 | 外のサービスに本人として送る | 本番・AWS・メール・チャットの鍵を置かない(AI-1)。`.env` を読まない(`deny`) | Environment「claude」には Claude の鍵だけ | 置かない(`devcontainer.json` はマウントしない) |
