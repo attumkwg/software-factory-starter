@@ -20,7 +20,7 @@ x-fast-start: &fast-start
 
 services:
   db:
-    image: postgres:17-alpine@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: postgres
@@ -119,7 +119,7 @@ services:
         condition: service_healthy
 
   alb:
-    image: caddy:2.11.7-alpine@sha256:eb4d35b7452d1ab6171fbdbe8d9275b2301dad6dad92115d91e19fb9b24d510f
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     volumes:
       - ./docker/alb.Caddyfile:/etc/caddy/Caddyfile:ro
     ports:
