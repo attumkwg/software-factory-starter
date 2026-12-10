@@ -7,8 +7,25 @@ import { SCREENS } from "./screens.ts";
 
 // 日によって変わる文字(作った日など。format.ts の 2026/10/24 の形)は塗る
 const DATE = /^\d{4}\/\d{1,2}\/\d{1,2}$/;
+// 塗るだけでは足りない: 日付の文字の幅が日によって変わり(2026/11/14 と 2026/12/10)、表の列の幅ごとずれる。
+// 種データの作った日は DB を作った日なので、CI(毎回まっさら)と手元(前に作った DB)で日付が違う。撮る前に決まった日付に置き換える
+const FIXED_DATE = "2026/10/24";
+
+async function fixDates(page: Page) {
+  await page.evaluate(
+    ([source, fixed]) => {
+      const date = new RegExp(source);
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (date.test((node.textContent ?? "").trim())) node.textContent = fixed;
+      }
+    },
+    [DATE.source, FIXED_DATE] as const,
+  );
+}
 
 async function snap(page: Page, id: string) {
+  await fixDates(page);
   await expect(page).toHaveScreenshot(`${id}.png`, {
     fullPage: true,
     mask: [page.getByText(DATE)],
