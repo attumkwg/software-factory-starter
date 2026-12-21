@@ -7,7 +7,7 @@
 #   /run/postfix       … 起動のたびに作る設定(SES のパスワードを含むので、ディスクに残さない)
 # Postfix の master は root で起動する作り(25番を開き、送り待ちの持ち主を整え、各処理は postfix のユーザーに下がる)。
 # root のままなのは master だけ。受け取り・配送の処理は postfix のユーザーで動く(Trivy の除外は .trivyignore.yaml)
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 # 土台の debian:trixie-slim は、Debian のセキュリティ更新より遅れて作り直される(ダイジェストを上げても穴が残ることがある)。
 # 作るたびに入っているパッケージも上げて、直った版を取り込む(CI の Trivy image は直った版のある HIGH 以上で落とす)
