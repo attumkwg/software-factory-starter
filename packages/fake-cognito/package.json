@@ -14,7 +14,7 @@
     "test:contract": "vitest run contract"
   },
   "devDependencies": {
-    "@aws-sdk/client-cognito-identity-provider": "3.1193.0",
+    "@aws-sdk/client-cognito-identity-provider": "3.1194.0",
     "@types/node": "26.6.12",
     "vitest": "5.1.2"
   }
