@@ -157,7 +157,7 @@ services:
         condition: service_healthy
 
   # 写真・ファイルの置き場(S3 の代わり。S3 互換の RustFS。MinIO は公式のイメージの配布をやめた。設計書 0072 の 11)。
-  # 版とダイジェストは結合テスト(apps/api/test/integration/files-object-store.int.test.ts)と同じ
+  # 版とダイジェストは結合テスト(apps/api/test/integration/files-object-store.int.test.ts)と同じ。Renovate が1本の PR で両方を上げる
   files:
     image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
     environment:

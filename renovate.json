@@ -68,6 +68,28 @@
     },
     {
       "customType": "regex",
+      "description": "結合テストの写真・ファイルの置き場(files-object-store.int.test.ts の `const OBJECT_STORE_IMAGE =`)。docker-compose の files と同じ版・同じダイジェストにそろえる。書き戻しの形は POSTGRES_IMAGE と同じ",
+      "managerFilePatterns": ["/^apps/api/test/integration/files-object-store\\.int\\.test\\.ts$/"],
+      "matchStrings": [
+        "const OBJECT_STORE_IMAGE =\\s*\"(?<depName>[a-z0-9./-]+):(?<currentValue>[^\"@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\";"
+      ],
+      "autoReplaceStringTemplate": "const OBJECT_STORE_IMAGE =\n  \"{{depName}}:{{newValue}}{{#if newDigest}}@{{newDigest}}{{/if}}\";",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "結合テストのメール(mail.int.test.ts の `const MAILPIT_IMAGE =`)。docker-compose の mailpit と同じ版・同じダイジェストにそろえる。書き戻しの形は POSTGRES_IMAGE と同じ",
+      "managerFilePatterns": ["/^apps/api/test/integration/mail\\.int\\.test\\.ts$/"],
+      "matchStrings": [
+        "const MAILPIT_IMAGE =\\s*\"(?<depName>[a-z0-9./-]+):(?<currentValue>[^\"@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\";"
+      ],
+      "autoReplaceStringTemplate": "const MAILPIT_IMAGE =\n  \"{{depName}}:{{newValue}}{{#if newDigest}}@{{newDigest}}{{/if}}\";",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
       "description": "見た目の回帰テストのブラウザ(docker-compose.vrt.yml の `npx -y playwright@1.2.3 run-server`)。@playwright/test・イメージのタグと同じ版にそろえる(apps/web/e2e/vrt/versions.test.ts が見張る)",
       "managerFilePatterns": ["/^docker-compose\\.vrt\\.yml$/"],
       "matchStrings": ["\"playwright@(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
@@ -135,6 +157,23 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
       "groupName": "postgres"
+    },
+    {
+      "description": "写真・ファイルの置き場(RustFS)も、docker-compose と結合テストを1本にまとめる。版がずれると、結合テストが確かめた版と手元・E2E が動かす版が違ってしまう",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["rustfs/rustfs"],
+      "groupName": "rustfs"
+    },
+    {
+      "description": "メール(Mailpit)も、docker-compose と結合テストを1本にまとめる(RustFS と同じ理由)",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["axllent/mailpit"],
+      "groupName": "mailpit"
+    },
+    {
+      "description": "vite は 8.3 に留める。8.4 から最初に読む JS が1つにまとまり、一番大きい JS が 239KB になって apps/web/scripts/check-bundle-size.mjs の上限(146KB)を超える(読む量の合計は同じ)。上限を上げるか分け方を変えるかは docs/scenarios/gaps.md の G-168 で決める。決めたらこの規則を消す",
+      "matchPackageNames": ["vite"],
+      "allowedVersions": "<8.4"
     },
     {
       "description": "Postgres の大きい版は、Aurora がその版に上がってから承認する(Aurora の版は Renovate が読めない)",

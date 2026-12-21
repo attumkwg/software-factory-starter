@@ -14,7 +14,8 @@ await build({
   // React などの開発用のコードを外す
   define: { "process.env.NODE_ENV": '"production"' },
   // CommonJS の依存が require を使うので、ESM の中で require を用意する。
-  // 名前は vite が作る SSR(dist/server)の `createRequire as __createRequire` とぶつからない物にする(vite 8.4 から入る)
+  // 名前は vite が作る SSR(dist/server)の `createRequire as __createRequire` とぶつからない物にする(vite 8.4 から入る)。
+  // API の束ね(apps/api/scripts/build.mjs)は vite の出力を通らないので `__createRequire` のまま
   banner: {
     js: "import { createRequire as __kitCreateRequire } from 'node:module'; const require = __kitCreateRequire(import.meta.url);",
   },
