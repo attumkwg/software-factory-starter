@@ -106,10 +106,10 @@ git clone https://github.com/attumkwg/software-factory-starter my-product && cd 
 ```
 
 ```bash
-npm install -g corepack && corepack enable
+npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 ```
 
-(Node 25 から corepack は Node に入っていないので、先に npm で入れる。通らないときは `npm i -g pnpm@10.34.10`)
+(pnpm を `package.json` の `packageManager` の版で入れる。Node 25 から corepack は Node に入っていない。権限で通らないときは頭に `sudo`)
 
 ```bash
 pnpm install && pnpm test

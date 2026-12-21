@@ -9,8 +9,9 @@ FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae
 ARG NODE_USE_ENV_PROXY
 WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-# pnpm は package.json の packageManager の版を入れる(Node 25 から corepack は Node に入っていない)
-RUN npm install -g "$(node -p 'require("./package.json").packageManager')"
+# pnpm は package.json の packageManager の版を入れる(Node 25 から corepack は Node に入っていない)。
+# install のスクリプトは動かさない(pnpm の包みは使わない)。版の後ろに「+sha512…」が付いても外して渡す
+RUN npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 COPY packages/error-reporting/package.json packages/error-reporting/

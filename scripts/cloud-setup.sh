@@ -16,7 +16,8 @@ if [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null)" != "${want%%
   fi
 fi
 
-corepack enable >/dev/null 2>&1 || npm install -g "$(node -p 'require("./package.json").packageManager')" >/dev/null 2>&1
+# Node 25 から corepack は Node に入っていないので、イメージ・devcontainer と同じく packageManager の版を npm で入れる
+npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')" >/dev/null 2>&1 || sudo -n npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')" >/dev/null 2>&1
 pnpm install --frozen-lockfile >/dev/null 2>&1 && deps=ok || deps=ng
 
 # Docker: 入っていて起きていなければ起こす(30秒待つ)

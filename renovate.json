@@ -157,7 +157,7 @@
       "matchUpdateTypes": ["major"],
       "groupName": "node runtime (major)",
       "prBodyNotes": [
-        "⚠️ 同じ PR で手で直す: apps/api/Dockerfile・apps/web/Dockerfile の `gcr.io/distroless/nodejs26-debian13` の数字(Renovate は名前の中の版を上げない)。CI の setup-node は .node-version を読むので直さなくてよい"
+        "⚠️ 同じ PR で手で直す(Renovate は名前の中の版・コードの中の版を上げない): apps/api/Dockerfile・apps/web/Dockerfile の `gcr.io/distroless/nodejs26-debian13` の数字 / apps/api/scripts/build.mjs・apps/web/scripts/build-server.mjs の esbuild の `target: \"node26\"` / .devcontainer/Dockerfile の `typescript-node:26-bookworm` / package.json の engines / 文書の「Node.js 26」「Node 26」(`git grep -n \"Node.js 26\\|Node 26\"` で拾える)。CI の setup-node は .node-version を読むので直さなくてよい"
       ]
     },
     {

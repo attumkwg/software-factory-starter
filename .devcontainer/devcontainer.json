@@ -19,7 +19,7 @@
   "runArgs": ["--cap-add=NET_ADMIN", "--cap-add=NET_RAW"],
   "forwardPorts": [3000, 5173, 5432],
   // 最初に絞ってから入れる(入れる物もプロキシを通る)。node のふつうの sudo は、ここで無くなる
-  "postCreateCommand": "sudo /usr/local/share/egress/egress-up.sh && npm install -g \"$(node -p \"require('./package.json').packageManager\")\" && pnpm install",
+  "postCreateCommand": "sudo /usr/local/share/egress/egress-up.sh && npm install -g --ignore-scripts \"$(node -p \"require('./package.json').packageManager.split('+')[0]\")\" && pnpm install",
   // 起動のたびに絞り直す(コンテナを止めると firewall は消える)
   "postStartCommand": "sudo /usr/local/share/egress/egress-up.sh",
   "containerEnv": {

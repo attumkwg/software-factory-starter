@@ -8,7 +8,7 @@
 | どこ | このキットでの入り方 | 直った版が入るには |
 |---|---|---|
 | 画面と API のイメージの Node.js | `apps/*/Dockerfile` の `FROM node:<系列>-…`(作る段)と `gcr.io/distroless/nodejs<系列>-…`(動く段)。**版を固定しないタグ** | 土台のイメージが直った版で出直してから、イメージを作り直す |
-| CI の Node.js | `.node-version` の系列(例 `24`)の最新を `setup-node` が入れる | 次の CI から自動で入る |
+| CI の Node.js | `.node-version` の系列(例 `26`)の最新を `setup-node` が入れる | 次の CI から自動で入る |
 | 手元の Node.js | 人の端末(mise など)。**Renovate は見ない** | 人が上げる(下の 4) |
 | PostgreSQL | Aurora の版(`infra/terraform/modules/aurora`)・手元とテストのイメージ | 版を上げる PR(危険度「高」)と、保守の時間 |
 
@@ -33,7 +33,7 @@
 ## 4. 手元の処理系も上げる
 
 - 例(mise): `mise upgrade node` → `node -v` で確かめる。
-- ⚠️ pnpm を corepack で入れていると、Node.js を上げたとき pnpm が見えなくなることがある(古い版の側にだけ入っていた)。`corepack enable` をやり直す → `pnpm -v`。
+- ⚠️ Node.js を上げると pnpm が見えなくなることがある(pnpm は古い版の側にだけ入っている)。Node 25 から corepack も Node に入っていないので、`corepack enable` ではなく、リポジトリの頭で `npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"` をやり直す → `pnpm -v`。
 - ほかの古い Node.js(別のインストーラーで入れた物)が PATH の先にいないかも確かめる(`where node` / `which -a node`)。
 
 ## 5. 終わり方

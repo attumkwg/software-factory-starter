@@ -29,7 +29,7 @@ git clone https://github.com/attumkwg/software-factory-starter my-product && cd 
 ```
 
 ```bash
-npm install -g corepack && corepack enable
+npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 ```
 
 ```bash

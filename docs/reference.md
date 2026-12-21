@@ -69,10 +69,10 @@
 
 ## 🚀 手元での動かし方
 
-前提: **Node.js 26(LTS)**・Docker。pnpm は corepack で入る(Node 25 から corepack は Node に入っていないので、先に `npm install -g corepack`)。
+前提: **Node.js 26(LTS)**・Docker。pnpm は `package.json` の `packageManager` の版を npm で入れる(Node 25 から corepack は Node に入っていない)。
 
 ```bash
-npm install -g corepack && corepack enable
+npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 ```
 
 ```bash
