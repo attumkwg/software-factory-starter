@@ -19,8 +19,8 @@
 | S3(写真・ファイルの置き場。docs/specs/0072-file-storage.md) | **RustFS**(S3 互換・Apache-2.0)のコンテナ `files`。置き場は `files-init`(`dist/cli.js files-local-bucket`)が版を残す設定で作る。API は `files:9000`、ブラウザは `localhost:9000` で届く(署名に入るので、URL はブラウザから届く方で作る)。結合テスト `files-object-store.int.test.ts` も同じ版を Testcontainers で動かす | `docker compose up` | **組織ごとに絞る権限(STS のセッションのポリシー)**は効かない(固定の鍵)。中身はポリシーの単体テスト・効き目は stg(docs/runbooks/file-storage.md の 1)。KMS・ライフサイクル(1日・30日で消える)・CloudTrail も無い。MinIO は公式のイメージの配布をやめたので使わない(設計書 0072 の 11) |
 | SQS・ElastiCache(入れるとき) | ElasticMQ・Valkey のコンテナ | 入れるときに足す | 権限(IAM)・暗号化(KMS) |
 
-> **Postgres の大きい版のずれ**(2026-12-21 から): 手元の compose と結合テストは **19**、本番の Aurora(`infra/terraform/modules/aurora` の `engine_version`)とプレビュー環境のコンテナ(`infra/terraform/modules/preview-env` の既定)は **17** のまま。Aurora にはまだつながないので、持ち主の判断で手元だけ先に上げた(「つなぐ予定が無いので Docker で動くなら上げたい」)。**18・19 で入った書き方(関数・構文・設定)は使わない**(Aurora 17 で動かない)。Aurora を立てる・つなぐ前に、Aurora の版を上げるか、手元を Aurora の版に戻すかを決める。
-> 17 → 19 で、手元の DB のボリュームは `db-data` から `db-data-19` に変わった(19 は 17 のデータを読めず、18 からのイメージはデータを `/var/lib/postgresql` の下に置く)。上げた後の最初の `docker compose up -d db` は空の DB から始まるので、`pnpm db:migrate && pnpm db:seed` をやり直す。前の `db-data` は残る(要らなければ `docker volume rm software-factory-starter_db-data`)。
+> **Postgres の大きい版のずれ**(2026-12-21 から): 手元の compose と結合テストは **19**、本番の Aurora(`infra/terraform/modules/aurora` の `engine_version`)とプレビュー環境のコンテナ(`infra/terraform/modules/preview-env` の既定)は **17** のまま。Aurora にはまだつながないので、持ち主の判断で手元だけ先に上げた(「つなぐ予定が無いので Docker で動くなら上げたい」)。**18・19 で入った書き方(関数・構文・設定)は使わない**(Aurora 17 で動かない)。移行の検査(`apps/api/.squawk.toml` の `pg_version`)は Aurora の版のまま。結合テストの「索引を使っているか」(実行計画)の検査も 19 の planner で見ているので、Aurora を立てる・つなぐ前に、Aurora の版を上げる(Issue「本番の Aurora とプレビュー環境の Postgres を 19 に上げる」)か、結合テストを Aurora の版のイメージで1回流して確かめる。版がずれたままなのは持ち主の判断(@attumkwg 2026-12-21 会話で回答「どうせ動かさないので良い」)。
+> 17 → 19 で、手元の DB のボリュームは `db-data` から `pg-data` に変わった(19 は 17 のデータを読めず、18 からのイメージはデータを `/var/lib/postgresql` の下に版ごとに置く。次の大きい版でも名前は変えない)。上げた後の最初の `docker compose up -d db` は空の DB から始まるので、`pnpm db:migrate && pnpm db:seed` をやり直す。前の `db-data` は残る(要らなければ `docker volume rm software-factory-starter_db-data`)。
 
 ## 手元では再現できないもの
 

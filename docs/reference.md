@@ -127,6 +127,8 @@ docker compose up -d db
 cp apps/api/.env.example apps/api/.env && pnpm db:migrate && pnpm db:seed && pnpm dev
 ```
 
+Postgres の大きい版を上げた後の最初の起動は空の DB から始まる(`pnpm db:migrate && pnpm db:seed` をやり直す。[local-environment.md](guides/local-environment.md) の注)。
+
 種データは **必ず2社**: Acme(`admin@acme.test` / `member@acme.test` / `viewer@acme.test`)と Globex(`admin@globex.test`)。
 
 その他: `pnpm lint`(Biome)・`pnpm typecheck`・`pnpm metrics`(週の数字。gh で読むだけ。[docs/guides/metrics.md](guides/metrics.md))・`pnpm openapi`(apps/api/openapi.json を書き出す)・`pnpm --filter @app/api db:lint`(squawk)。

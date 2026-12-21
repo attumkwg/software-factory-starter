@@ -30,9 +30,10 @@ services:
     volumes:
       # 接続ユーザー(app_owner = 表の持ち主 / app = アプリ用・RLS がかかる / app_sensitive_login = 要配慮だけ)を作る
       - ./apps/api/db/init:/docker-entrypoint-initdb.d:ro
-      # 18 からのイメージは /var/lib/postgresql に置く(中の 19/docker にデータができる。pg_upgrade --link が使える形)。
-      # 大きい版を上げるときは名前も変える(古い版のデータは読めない。前の db-data は残るので、要らなければ docker volume rm)
-      - db-data-19:/var/lib/postgresql
+      # 18 からのイメージは /var/lib/postgresql に置き、中で版ごとに <版>/docker に分ける(pg_upgrade --link が使える形)。
+      # 大きい版を上げると、その版の空の DB から始まる(前の版のデータは同じボリュームの中に残る)。
+      # 17 までの db-data(/var/lib/postgresql/data に置く形)とは別の名前にした。要らなければ docker volume rm
+      - pg-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
       interval: 2s
@@ -195,7 +196,7 @@ services:
 
 volumes:
   # DB の中身(手元だけ。種データは pnpm db:seed で入れ直せる)
-  db-data-19:
+  pg-data:
   # Postfix の送り待ち(本番は EFS)
   postfix-spool:
   # 写真・ファイルの中身(本番は S3)

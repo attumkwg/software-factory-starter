@@ -22,6 +22,8 @@ description: DB の表・列・索引を変えるときの手順。止めずに�
 
 ## 2. 手順
 
+> **本番の Aurora と手元の Postgres の版がずれている間**(手元・結合テストのほうが新しい)は、Aurora の版に無い書き方(18 から入った組み込みの `uuidv7()` など)を使わない。結合テストは通っても、Aurora の移行で落ちる。`docs/guides/local-environment.md` の注。
+
 1. その領域の `apps/api/src/domains/<領域>/schema.ts` を直す(表は領域の Postgres のスキーマに置く。`organizations.table(...)` など。ADR 0004)。
    - お金は `moneyAmount`+`currencyCode`、単価・率は `decimal`、瞬間は `instant`、日付だけは `dateOnly`(`src/db/columns.ts`。ADR 0005)。
    - **列を足したら、列の分類表 `apps/api/src/db/classification.ts` に1行**(区分 `public` / `internal` / `personal` / `sensitive` と利用目的の一言)。決め方は分類表の先頭。迷ったら重い方(人が入れる自由な文は `personal`)。jsonb の列は中身のキーも書く。無ければ `test/unit/classification.test.ts` が落ちる。続けて `pnpm docs:personal-data`(個人情報の台帳 `docs/db/personal-data.md`)。`personal` / `sensitive` の列の名前が新しければ、ログでどの深さにあっても伏せる名前(`packages/logging/src/fields.ts` の `ALWAYS_REDACTED`。危険度「高」)にも足す(無ければ同じテストが落ちる)。
