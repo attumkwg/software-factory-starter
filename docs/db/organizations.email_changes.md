@@ -20,6 +20,12 @@
 
 | Name                                         | Type        | Definition                                                                     |
 | -------------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| email_changes_id_not_null                    | n           | NOT NULL id                                                                    |
+| email_changes_new_email_not_null             | n           | NOT NULL new_email                                                             |
+| email_changes_previous_email_not_null        | n           | NOT NULL previous_email                                                        |
+| email_changes_requested_at_not_null          | n           | NOT NULL requested_at                                                          |
+| email_changes_tenant_id_not_null             | n           | NOT NULL tenant_id                                                             |
+| email_changes_user_id_not_null               | n           | NOT NULL user_id                                                               |
 | email_changes_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)            |
 | email_changes_user_fkey                      | FOREIGN KEY | FOREIGN KEY (tenant_id, user_id) REFERENCES organizations.users(tenant_id, id) |
 | email_changes_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                               |

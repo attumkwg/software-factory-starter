@@ -21,6 +21,12 @@
 
 | Name                                          | Type        | Definition                                                                        |
 | --------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| support_grants_code_hash_not_null             | n           | NOT NULL code_hash                                                                |
+| support_grants_created_at_not_null            | n           | NOT NULL created_at                                                               |
+| support_grants_expires_at_not_null            | n           | NOT NULL expires_at                                                               |
+| support_grants_granted_by_not_null            | n           | NOT NULL granted_by                                                               |
+| support_grants_id_not_null                    | n           | NOT NULL id                                                                       |
+| support_grants_tenant_id_not_null             | n           | NOT NULL tenant_id                                                                |
 | support_grants_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)               |
 | support_grants_granted_by_fkey                | FOREIGN KEY | FOREIGN KEY (tenant_id, granted_by) REFERENCES organizations.users(tenant_id, id) |
 | support_grants_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                  |

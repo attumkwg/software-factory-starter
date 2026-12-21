@@ -18,6 +18,11 @@
 
 | Name                                            | Type        | Definition                                                                     |
 | ----------------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| pmf_survey_asked_day_not_null                   | n           | NOT NULL day                                                                   |
+| pmf_survey_asked_id_not_null                    | n           | NOT NULL id                                                                    |
+| pmf_survey_asked_round_not_null                 | n           | NOT NULL round                                                                 |
+| pmf_survey_asked_tenant_id_not_null             | n           | NOT NULL tenant_id                                                             |
+| pmf_survey_asked_user_id_not_null               | n           | NOT NULL user_id                                                               |
 | pmf_survey_asked_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)            |
 | pmf_survey_asked_user_fkey                      | FOREIGN KEY | FOREIGN KEY (tenant_id, user_id) REFERENCES organizations.users(tenant_id, id) |
 | pmf_survey_asked_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                               |

@@ -26,10 +26,10 @@
 <!-- gaps:summary:start -->
 | 今の数 | 全体 | 済み | ほぼ済み | 作業中 | 残り | やらない |
 |---|---|---|---|---|---|---|
-| 全部 | 170 | 91 | 3 | 0 | 53 | 23 |
+| 全部 | 170 | 92 | 3 | 0 | 52 | 23 |
 | 今すぐ | 17 | 16 | 1 | 0 | 0 | 0 |
 | 使える前に | 12 | 11 | 1 | 0 | 0 | 0 |
-| 使えた後で | 54 | 0 | 1 | 0 | 53 | 0 |
+| 使えた後で | 54 | 1 | 1 | 0 | 52 | 0 |
 <!-- gaps:summary:end -->
 
 ## 🎯 使える、の条件と足す順番(2026-10-27 @attumkwg が承認)
@@ -123,7 +123,7 @@
 | G-171 | 🟡 Markdown・YAML の整形を切ったまま | 切った理由(`docs/guides/ci-limits.md` の 5)が直っても、誰も気づかず、切ったままが決まりになる(#242 の 🧑‍🔧 のレビュー) | Biome の更新のたびに、手引きの 5 の手順で整形の前後の HTML を比べ、差が消えたら有効にする | 小 |
 | 使えた後で | G-170 | 合図: Renovate が Biome の小さい版を次に出したとき。Biome の小さい版を開発用のまとめから外して1本にし、危険度を中にするかを決める | 場面が来てから |
 | 使えた後で | G-171 | 合図: Biome が Markdown の整形の3つ(frontmatter の空行・字下げの箇条書き・全角の表)を直したとき、または台帳を書き足すスクリプトを整形に合わせたとき。Markdown・YAML の整形をもう一度かけて比べる | 場面が来てから |
-| 使えた後で | G-172 | 合図: Renovate が Playwright の版を次に上げる PR を出したとき。`renovate.json` の Playwright の regex の対象に `.devcontainer/Dockerfile` を足し、説明を「4か所」にそろえる | 場面が来てから |
+| 使えた後で | G-172 | ✅ 済み(2026-12-21): 合図: Renovate が Playwright の版を次に上げる PR を出したとき。`renovate.json` の Playwright の regex の対象に `.devcontainer/Dockerfile` を足し、説明を「4か所」にそろえる | 場面が来てから |
 | 使えた後で | G-173 | 合図: 一番大きい JS の上限(250KB)を次に超えたとき、または配った直後に遅いという声が1件。`build.rolldownOptions` で依存と画面のコードを分けるかを決める | 場面が来てから |
 | 使えた後で | G-174 | 合図: 人が増えて危険度「高」を2人で見るようにしたとき(`high_risk_approvals` を1以上にしたとき)。手引き 8 の高の依存(hono・jose・pg など)の版を変えた PR に、変えた場所によらず `risk:high` を付ける | 場面が来てから |
 | 使えた後で | G-175 | ✅ ほぼ済み(2026-12-21。書き込みの 401・sso_required でも returnTo を付けた。残り: 書きかけを残すかは利用者テストで決める): 合図: 本番か stg を立てたとき、または「保存を押したらログイン画面に飛んで書いた物が消えた」という声が1件。書き込みの途中で 401 になったときも、元の画面に戻れる(`returnTo`)ようにし、書きかけを残すかを決める | 場面が来てから |
@@ -497,7 +497,7 @@
 | G-167 | 🟡 開いたメニュー・選択肢が、VRT にも E2E にも無い | 行の「…」(`ActionMenu`)と「表示」「ロール」「許可する長さ」の選択肢(`Select`)は、開いた状態がどこでも撮られていない(VRT は閉じた画面と確認のダイアログだけ)。部品の土台を上げて開いた形が崩れても CI は緑で、消す操作の入り口で押し間違えうる(#241 の 🎨 のレビュー) | 部品の一覧で `ActionMenu` と `Select` を開いた状態を `apps/web/e2e/vrt/screens.ts` の `EXTRA_SHOTS` に足し、`pnpm vrt:update` で基準を撮る | 小 |
 | G-168 | ✅ 済み(2026-12-21。持ち主の判断で一番大きい JS の上限を 146KB → 250KB に上げ、vite 8.4.4 を入れた): vite 8.4 を入れると、一番大きい JS の上限を超える | vite 8.4 から最初に読む JS が1つにまとまり、一番大きい JS が 239KB になる(上限は `apps/web/scripts/check-bundle-size.mjs` の 146KB。読む量の合計は同じ)。決めるまで `renovate.json` で 8.3 に留めてあるので、留めたままだと vite の直しも届かない(#241 の 🧑‍🔧 のレビュー) | 人が決める: 上限を上げる(合計の上限は今のまま)か、`build.rolldownOptions` で分け方を変えるか。決めたら renovate.json の vite の規則を消す | 小 |
 | G-169 | 🟡 画面のサーバーに束ねる依存が「開発用」に見え、脆弱性の検査から漏れうる | 画面のサーバーは `hono`・`@hono/node-server` を esbuild で `dist` に1つにまとめて本番で動かすが、`apps/web/package.json` では devDependencies。Trivy fs は既定で開発用の依存を見ず(推測)、Trivy image はまとめた JS の中を見られない(#241 の 🦹 のレビュー) | 束ねる依存を dependencies に移すか、Trivy fs に `--include-dev-deps` を足す。ほかの手として、画面と API の `hono`・`@hono/node-server` の版がそろっているかを見る検査 | 小 |
-| G-172 | 🟡 Renovate が devcontainer の Playwright を上げない | `renovate.json` の Playwright の regex は `docker-compose.vrt.yml` だけを読み、`.devcontainer/Dockerfile` の `RUN npx -y playwright@…` は対象の外。`apps/web/e2e/vrt/versions.test.ts` は4か所がそろっているかを見るので、次に Renovate が上げる PR はそこで落ち、毎回手で継ぎ当てる(#244 の 🧑‍🔧 のレビュー。推測を含む) | regex の `managerFilePatterns` に `.devcontainer/Dockerfile` を足し、規則の説明を「4か所」にそろえる | 小 |
+| G-172 | ✅ 済み(2026-12-21。regex は #250 で足してあり、Dependency Dashboard でも `.devcontainer/Dockerfile` の playwright を見つけている。規則と設計書の説明を「4か所」にそろえた): Renovate が devcontainer の Playwright を上げない | `renovate.json` の Playwright の regex は `docker-compose.vrt.yml` だけを読み、`.devcontainer/Dockerfile` の `RUN npx -y playwright@…` は対象の外。`apps/web/e2e/vrt/versions.test.ts` は4か所がそろっているかを見るので、次に Renovate が上げる PR はそこで落ち、毎回手で継ぎ当てる(#244 の 🧑‍🔧 のレビュー。推測を含む) | regex の `managerFilePatterns` に `.devcontainer/Dockerfile` を足し、規則の説明を「4か所」にそろえる | 小 |
 | G-173 | 🟡 最初に読む JS が1つにまとまり、配るたびに全部を読み直しうる | vite 8.4 から最初に読む JS が1つ(239KB)になった。画面のコードも同じまとまりに入るなら、配るたびにファイル名が変わり、前から使う人も約239KBを読み直す(`/assets/*` は `immutable` で配る。推測。ビルドの中身は確かめていない)。上限 250KB までの空きも約4.5%(#244 の 🌙 のレビュー) | ビルドの中身を確かめ、`apps/web/vite.config.ts` の `build.rolldownOptions` で依存(React・ルーター)と画面のコードを分けるかを決める | 小 |
 | G-174 | 🟡 手で出した認証の依存の大きい版が、ラベルでは危険度「中」に見える | `labeler.yml` は変えた場所だけで決めるので、`package.json`・`pnpm-lock.yaml` だけの PR は `risk:medium` になる。`renovate.json` が高にするのは Renovate が出す大きい版だけ。手引き 8 は hono などを「高(小さい版でも)」とするのに、人や AI が手で出すと、`review-count.mjs` と判断待ちの一覧(`pnpm queue`)は中として数える(#246 の 🧑‍🔧・🌙 のレビュー) | 手引き 8 の高の依存の版が変わった PR に `risk:high` を付ける仕組みを、`labeler.yml` の外(lock の差分を読む小さな job)で足す | 小 |
 | G-175 | ✅ ほぼ済み(2026-12-21。`handleFailure` が 401・sso_required で今の画面を returnTo に付ける。残り: 書きかけを残すか(画面の中に一時に持つ)は利用者テストで決める): 書き込みの途中で 401 になると、書きかけが消え、元の画面にも戻れない | `apps/web/src/use-action.ts` の `handleFailure` は 401 で `/login` へ移り、`returnTo` を付けない(読み込みの側の `_app.tsx` は付ける)。無操作の期限切れや、hono の大きい版で署名の形が変わった直後に、保存を押した人の入力が消える(#246 の 🧑‍💼 のレビュー。前からある動き) | 書き込みの 401 でも `returnTo` を付ける。書きかけを残すか(画面の中に一時に持つ)は利用者テストで決める | 小 |

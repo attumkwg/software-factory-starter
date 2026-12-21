@@ -22,6 +22,15 @@
 
 | Name                                           | Type        | Definition                                                               |
 | ---------------------------------------------- | ----------- | ------------------------------------------------------------------------ |
+| lp_daily_counts_confirmations_not_null         | n           | NOT NULL confirmations                                                   |
+| lp_daily_counts_day_not_null                   | n           | NOT NULL day                                                             |
+| lp_daily_counts_path_not_null                  | n           | NOT NULL path                                                            |
+| lp_daily_counts_registrations_not_null         | n           | NOT NULL registrations                                                   |
+| lp_daily_counts_tenant_id_not_null             | n           | NOT NULL tenant_id                                                       |
+| lp_daily_counts_utm_campaign_not_null          | n           | NOT NULL utm_campaign                                                    |
+| lp_daily_counts_utm_medium_not_null            | n           | NOT NULL utm_medium                                                      |
+| lp_daily_counts_utm_source_not_null            | n           | NOT NULL utm_source                                                      |
+| lp_daily_counts_views_not_null                 | n           | NOT NULL views                                                           |
 | lp_daily_counts_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)      |
 | lp_daily_counts_pkey                           | PRIMARY KEY | PRIMARY KEY (tenant_id, day, path, utm_source, utm_medium, utm_campaign) |
 

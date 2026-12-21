@@ -24,6 +24,13 @@
 
 | Name                                       | Type        | Definition                                                                        |
 | ------------------------------------------ | ----------- | --------------------------------------------------------------------------------- |
+| invitations_created_at_not_null            | n           | NOT NULL created_at                                                               |
+| invitations_email_not_null                 | n           | NOT NULL email                                                                    |
+| invitations_expires_at_not_null            | n           | NOT NULL expires_at                                                               |
+| invitations_id_not_null                    | n           | NOT NULL id                                                                       |
+| invitations_invited_by_not_null            | n           | NOT NULL invited_by                                                               |
+| invitations_role_not_null                  | n           | NOT NULL role                                                                     |
+| invitations_tenant_id_not_null             | n           | NOT NULL tenant_id                                                                |
 | invitations_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)               |
 | invitations_invited_by_fkey                | FOREIGN KEY | FOREIGN KEY (tenant_id, invited_by) REFERENCES organizations.users(tenant_id, id) |
 | invitations_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                  |

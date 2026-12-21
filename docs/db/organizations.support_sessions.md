@@ -22,6 +22,14 @@
 
 | Name                                            | Type        | Definition                                                                               |
 | ----------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------- |
+| support_sessions_expires_at_not_null            | n           | NOT NULL expires_at                                                                      |
+| support_sessions_grant_id_not_null              | n           | NOT NULL grant_id                                                                        |
+| support_sessions_id_not_null                    | n           | NOT NULL id                                                                              |
+| support_sessions_staff_email_not_null           | n           | NOT NULL staff_email                                                                     |
+| support_sessions_staff_name_not_null            | n           | NOT NULL staff_name                                                                      |
+| support_sessions_staff_user_id_not_null         | n           | NOT NULL staff_user_id                                                                   |
+| support_sessions_started_at_not_null            | n           | NOT NULL started_at                                                                      |
+| support_sessions_tenant_id_not_null             | n           | NOT NULL tenant_id                                                                       |
 | support_sessions_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)                      |
 | support_sessions_grant_fkey                     | FOREIGN KEY | FOREIGN KEY (tenant_id, grant_id) REFERENCES organizations.support_grants(tenant_id, id) |
 | support_sessions_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                         |

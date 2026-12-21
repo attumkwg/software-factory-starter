@@ -18,6 +18,11 @@
 
 | Name                                    | Type        | Definition                                                                        |
 | --------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| projects_created_at_not_null            | n           | NOT NULL created_at                                                               |
+| projects_created_by_not_null            | n           | NOT NULL created_by                                                               |
+| projects_id_not_null                    | n           | NOT NULL id                                                                       |
+| projects_name_not_null                  | n           | NOT NULL name                                                                     |
+| projects_tenant_id_not_null             | n           | NOT NULL tenant_id                                                                |
 | projects_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                  |
 | projects_tenant_id_id_key               | UNIQUE      | UNIQUE (tenant_id, id)                                                            |
 | projects_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)               |
