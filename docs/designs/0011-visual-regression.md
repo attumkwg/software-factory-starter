@@ -74,9 +74,9 @@ flowchart LR
 | 項目 | 値 | 理由 |
 |---|---|---|
 | プロジェクトの名前 | `software-factory-starter-vrt` | アプリの compose(`software-factory-starter`)と別。上げ下げが互いに影響しない |
-| イメージ | `mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9…` | 版とダイジェストを固定(同じフォント・同じ Chromium)。Renovate が上げる |
+| イメージ | `mcr.microsoft.com/playwright:v<版>-noble@sha256:…`(書いた時点は v1.64.0。今の版は `docker-compose.vrt.yml` が正で、`apps/web/e2e/vrt/versions.test.ts` がそろいを見張る) | 版とダイジェストを固定(同じフォント・同じ Chromium)。Renovate が上げる |
 | `platform` | `linux/amd64` | Apple の CPU の Mac でも CI と同じ画像にする(arm64 は描き方がわずかに違う) |
-| 起動 | `npx -y playwright@1.64.0 run-server --port 3100 --host 0.0.0.0` | テストの本体と同じ版のサーバー(版が違うとつながらない) |
+| 起動 | `npx -y playwright@<版> run-server --port 3100 --host 0.0.0.0`(イメージと同じ版) | テストの本体と同じ版のサーバー(版が違うとつながらない) |
 | ポート | `127.0.0.1:3100:3100` | 手元の外から叩かせない |
 | 利用者 | `pwuser`(root で動かさない)・`init: true` | Playwright の Docker の使い方どおり |
 | 見張り | 3100 に TCP でつながるか(Node の1行)。`docker compose … up -d --wait` で待てる | |

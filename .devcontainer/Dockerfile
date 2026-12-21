@@ -1,6 +1,6 @@
 # 人も AI も同じ開発環境。外への通信は許可リストのプロキシだけ(docs/designs/0057-ai-egress.md の 5 ①・ADR 0068)。
 # 絞りは起動のたびに egress/egress-up.sh(root)が入れる。ここでは、絞った後に要らなくなる物を先に入れておく。
-FROM mcr.microsoft.com/devcontainers/typescript-node:24-bookworm
+FROM mcr.microsoft.com/devcontainers/typescript-node:26-bookworm
 
 # 許可リストのプロキシと、firewall の道具
 RUN apt-get update \
@@ -12,7 +12,7 @@ RUN apt-get update \
 # ブラウザの置き場(storage.googleapis.com。だれでも使える保存先)を許可リストに入れたくないため。
 # 版は apps/web の @playwright/test と同じ(apps/web/e2e/vrt/versions.test.ts が見張る)
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
-RUN npx -y playwright@1.64.0 install --with-deps chromium \
+RUN npx -y playwright@1.66.1 install --with-deps chromium \
   && chmod -R a+rX /ms-playwright \
   && rm -rf /root/.npm
 

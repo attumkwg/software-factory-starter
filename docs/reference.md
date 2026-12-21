@@ -69,10 +69,10 @@
 
 ## 🚀 手元での動かし方
 
-前提: **Node.js 24(LTS)**・Docker。pnpm は Node に入っている corepack で入る。
+前提: **Node.js 26(LTS)**・Docker。pnpm は `package.json` の `packageManager` の版を npm で入れる(Node 25 から corepack は Node に入っていない)。
 
 ```bash
-corepack enable
+npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 ```
 
 ```bash
@@ -126,6 +126,8 @@ docker compose up -d db
 ```bash
 cp apps/api/.env.example apps/api/.env && pnpm db:migrate && pnpm db:seed && pnpm dev
 ```
+
+Postgres の大きい版を上げた後の最初の起動は空の DB から始まる(`pnpm db:migrate && pnpm db:seed` をやり直す。[local-environment.md](guides/local-environment.md) の注)。
 
 種データは **必ず2社**: Acme(`admin@acme.test` / `member@acme.test` / `viewer@acme.test`)と Globex(`admin@globex.test`)。
 

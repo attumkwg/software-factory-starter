@@ -99,17 +99,17 @@
 
 ## 👀 5分で見る(AWS も鍵も要らない)
 
-要るもの: **Node.js 24**・**Docker**(使うポート: 5432・8080・8025・9000・2525。手元に Postgres があると 5432 がぶつかる)。初回はイメージの取得とビルドで15〜30分、2回目からは数分。
+要るもの: **Node.js 26**・**Docker**(使うポート: 5432・8080・8025・9000・2525。手元に Postgres があると 5432 がぶつかる)。初回はイメージの取得とビルドで15〜30分、2回目からは数分。
 
 ```bash
 git clone https://github.com/attumkwg/software-factory-starter my-product && cd my-product
 ```
 
 ```bash
-corepack enable
+npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 ```
 
-(`corepack enable` が権限で通らないときは `npm i -g pnpm@10.34.10`)
+(pnpm を `package.json` の `packageManager` の版で入れる。Node 25 から corepack は Node に入っていない。権限で通らないときは頭に `sudo`)
 
 ```bash
 pnpm install && pnpm test
@@ -151,7 +151,7 @@ http://localhost:8080 を開いて、カタログの守りを3つ、自分の目
 
 > 🧭 **最初の30分は、1 と 2 の一本道**(動かす → 2社のデータが分かれているのを見る → 自分のリポジトリにする)。経営・事業の方は、手順の前に下の「👥 立場ごとの入口」へ。
 
-要るもの: **Node.js 24**・**Docker**・**GitHub のアカウント**(公開のリポジトリか Pro / Team / Enterprise Cloud。非公開の Free ではブランチ保護が使えない。非公開の Pro / Team では本番の承認者が働かない → [docs/guides/local-guards.md](docs/guides/local-guards.md) の表)・**Claude Code**。
+要るもの: **Node.js 26**・**Docker**・**GitHub のアカウント**(公開のリポジトリか Pro / Team / Enterprise Cloud。非公開の Free ではブランチ保護が使えない。非公開の Pro / Team では本番の承認者が働かない → [docs/guides/local-guards.md](docs/guides/local-guards.md) の表)・**Claude Code**。
 
 **1. 手元で動かす(30分。自分のリポジトリはまだ要らない)**
 

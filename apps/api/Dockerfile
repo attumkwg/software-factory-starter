@@ -3,13 +3,15 @@
 # 1つのイメージで API と移行(cli.js migrate)をまかなう。本番もプレビューも同じイメージ。
 # 画面は別のイメージ(apps/web/Dockerfile)。
 
-FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS build
-# 外への通信を絞った devcontainer の中で作るとき、corepack と pnpm(Node の fetch)にプロキシを使わせる。
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
+# 外への通信を絞った devcontainer の中で作るとき、npm と pnpm(Node の fetch)にプロキシを使わせる。
 # 空のとき(CI・本番)は何も変わらない(docs/designs/0057-ai-egress.md の 5 ①)
 ARG NODE_USE_ENV_PROXY
 WORKDIR /repo
-RUN corepack enable
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# pnpm は package.json の packageManager の版を入れる(Node 25 から corepack は Node に入っていない)。
+# install のスクリプトは動かさない(pnpm の包みは使わない)。版の後ろに「+sha512…」が付いても外して渡す
+RUN npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 COPY packages/error-reporting/package.json packages/error-reporting/
@@ -26,7 +28,7 @@ COPY apps/api apps/api
 RUN pnpm --filter @app/api build
 
 # 実行用: シェルもパッケージ管理も無い distroless(攻撃面と Trivy の指摘を減らす)。root では動かさない。
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661
 WORKDIR /app
 # Aurora へは TLS で、証明書も確かめる(sslmode=verify-full)。RDS の CA を Node に足す
 ADD --chmod=644 https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /etc/ssl/certs/rds-global-bundle.pem

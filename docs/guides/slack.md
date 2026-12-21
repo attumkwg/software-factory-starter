@@ -33,7 +33,7 @@ Slack: @Claude 大丈夫なのでマージして        (Claude のアプリ・�
 2. [claude.ai/code](https://claude.ai/code) で GitHub とつなぎ、このリポジトリに Claude の GitHub App を入れる。
 3. 依頼用のチャンネルを作り(自分だけ・外の人を入れない)、`/invite @Claude`。DM では動かない。App Home のルーティングは「Code only」(相談もしたいなら「Code + Chat」)。
 4. claude.ai/code でこのリポジトリの**環境**を作る:
-   - 準備の手順(setup script): `bash scripts/cloud-setup.sh`(Node 24・pnpm・依存・Docker を用意し、何が動くかを出す)
+   - 準備の手順(setup script): `bash scripts/cloud-setup.sh`(Node 26・pnpm・依存・Docker を用意し、何が動くかを出す)
    - 変数: `KIT_EDIT_GUARD=pr`(危険度「高」の確認を出さず、PR の「高」で見る)・`KIT_AI_MERGE=slack`(AI のマージ)・`BASH_DEFAULT_TIMEOUT_MS=600000`・`BASH_MAX_TIMEOUT_MS=600000`(結合テストが2分を超える)
    - 網: 既定(Trusted)に、Node を入れるなら `nodejs.org` を足す
 5. 最初の1回は試し: スレッドで「`@Claude` このリポジトリで `bash scripts/cloud-setup.sh` を流し、`pnpm lint`・`pnpm typecheck`・`pnpm test`、Docker が動けば `pnpm test:integration -- members` を流して、結果だけ教えて。ファイルは変えないで」と頼む。
@@ -42,7 +42,7 @@ Slack: @Claude 大丈夫なのでマージして        (Claude のアプリ・�
 
 > キット自身は Slack とつながないので、ここは使う側のリポジトリで初めて確かめる。ほかの「確かめていない物」は [../kit/limits.md](../kit/limits.md)。
 
-- クラウドの中で Docker が起きるか・testcontainers が動くか・Node 24 を入れられるか(動かなければ結合と E2E は CI に任せる)。
+- クラウドの中で Docker が起きるか・testcontainers が動くか・Node 26 を入れられるか(動かなければ結合と E2E は CI に任せる)。
 - スレッドで `@Claude` を付けた返事が、同じ作業に届くか(届かなければ、Slack の「View Session」から Claude のアプリで返す)。
 - クラウドの GitHub の中継を通って、REST でマージできるか(`pnpm pr:merge-when-green`。できなければ、承認の書き換えまでを AI、マージは人が GitHub で押す)。
 

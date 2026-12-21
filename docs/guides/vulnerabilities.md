@@ -24,7 +24,7 @@
 
 | # | 確かめること | 確かめ方 | 違えば |
 |---|---|---|---|
-| 1 | **入っているか** | `pnpm-lock.yaml`・Dockerfile のベース(`node:24-trixie-slim`・distroless・`debian:trixie-slim`)・Terraform のプロバイダー・ワークフローの Action | 該当なし |
+| 1 | **入っているか** | `pnpm-lock.yaml`・Dockerfile のベース(`node:<.node-version の大きい版>-trixie-slim`・distroless・`debian:trixie-slim`)・Terraform のプロバイダー・ワークフローの Action | 該当なし |
 | 2 | **版が当たるか** | 勧告の範囲と、入っている版を**全部**(同じ依存が複数の版で入ることがある) | 該当なし |
 | 3 | **どこで動くか** | 本番の依存 / 開発用 / CI だけ / 手元だけ。`pnpm why <名前> -r` で入ってくる道を出し、本番のイメージ(`Dockerfile` の実行用の段)に入るかを見る | 開発用・手元だけなら重さを1段下げる |
 | 4 | **穴のある使い方をしているか** | 勧告の「条件」(使う関数・設定・機能)を、コードと設定で検索する | 届かない |

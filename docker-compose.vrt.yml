@@ -8,13 +8,13 @@ name: software-factory-starter-vrt
 
 services:
   browser:
-    image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
+    image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     # Apple の CPU の Mac でも CI(amd64)と同じ画像にする(arm64 の版は描き方がわずかに違う)
     platform: linux/amd64
     init: true
     user: pwuser
     working_dir: /home/pwuser
-    command: ["npx", "-y", "playwright@1.64.0", "run-server", "--port", "3100", "--host", "0.0.0.0"]
+    command: ["npx", "-y", "playwright@1.66.1", "run-server", "--port", "3100", "--host", "0.0.0.0"]
     ports:
       # 手元の外からは叩かせない
       - "127.0.0.1:3100:3100"

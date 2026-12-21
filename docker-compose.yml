@@ -20,7 +20,7 @@ x-fast-start: &fast-start
 
 services:
   db:
-    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: postgres
@@ -30,7 +30,10 @@ services:
     volumes:
       # 接続ユーザー(app_owner = 表の持ち主 / app = アプリ用・RLS がかかる / app_sensitive_login = 要配慮だけ)を作る
       - ./apps/api/db/init:/docker-entrypoint-initdb.d:ro
-      - db-data:/var/lib/postgresql/data
+      # 18 からのイメージは /var/lib/postgresql に置き、中で版ごとに <版>/docker に分ける(pg_upgrade --link が使える形)。
+      # 大きい版を上げると、その版の空の DB から始まる(前の版のデータは同じボリュームの中に残る)。
+      # 17 までの db-data(/var/lib/postgresql/data に置く形)とは別の名前にした。要らなければ docker volume rm
+      - pg-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
       interval: 2s
@@ -192,7 +195,8 @@ services:
       - "8025:8025"
 
 volumes:
-  db-data:
+  # DB の中身(手元だけ。種データは pnpm db:seed で入れ直せる)
+  pg-data:
   # Postfix の送り待ち(本番は EFS)
   postfix-spool:
   # 写真・ファイルの中身(本番は S3)

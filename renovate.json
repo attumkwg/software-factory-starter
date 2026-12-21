@@ -152,16 +152,16 @@
       "groupName": "node runtime"
     },
     {
-      "description": "Node.js の大きい版は @types/node も同じ PR で。Renovate が読めない所(distroless の nodejs24-debian13 の名前)は同じ PR で手で直す",
+      "description": "Node.js の大きい版は @types/node も同じ PR で。Renovate が読めない所(distroless の nodejs26-debian13 の名前)は同じ PR で手で直す",
       "matchPackageNames": ["node", "@types/node"],
       "matchUpdateTypes": ["major"],
       "groupName": "node runtime (major)",
       "prBodyNotes": [
-        "⚠️ 同じ PR で手で直す: apps/api/Dockerfile・apps/web/Dockerfile の `gcr.io/distroless/nodejs24-debian13` の数字(Renovate は名前の中の版を上げない)。CI の setup-node は .node-version を読むので直さなくてよい"
+        "⚠️ 同じ PR で手で直す(Renovate は名前の中の版・コードの中の版を上げない): apps/api/Dockerfile・apps/web/Dockerfile の `gcr.io/distroless/nodejs26-debian13` の数字 / apps/api/scripts/build.mjs・apps/web/scripts/build-server.mjs の esbuild の `target: \"node26\"` / .devcontainer/Dockerfile の `typescript-node:26-bookworm` / package.json の engines / 文書の「Node.js 26」「Node 26」(`git grep -n \"Node.js 26\\|Node 26\"` で拾える)。CI の setup-node は .node-version を読むので直さなくてよい"
       ]
     },
     {
-      "description": "Postgres は docker-compose と結合テストを1本にまとめる。本番の Aurora と同じ大きい版に置く",
+      "description": "Postgres は docker-compose と結合テストを1本にまとめる(版がずれると、結合テストが確かめた版と手元・E2E が動かす版が違ってしまう)",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
       "groupName": "postgres"
@@ -179,17 +179,12 @@
       "groupName": "mailpit"
     },
     {
-      "description": "vite は 8.3 に留める。8.4 から最初に読む JS が1つにまとまり、一番大きい JS が 239KB になって apps/web/scripts/check-bundle-size.mjs の上限(146KB)を超える(読む量の合計は同じ)。上限を上げるか分け方を変えるかは docs/scenarios/gaps.md の G-168 で決める。決めたらこの規則を消す",
-      "matchPackageNames": ["vite"],
-      "allowedVersions": "<8.4"
-    },
-    {
-      "description": "Postgres の大きい版は、Aurora がその版に上がってから承認する(Aurora の版は Renovate が読めない)",
+      "description": "Postgres の大きい版は人が決めて上げる(Aurora の版は Renovate が読めない)。2026-12-21 から、Aurora にまだつながないので手元と結合テストだけ先に進めてよい(持ち主の判断。docs/guides/local-environment.md の注)",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
       "matchUpdateTypes": ["major"],
       "prBodyNotes": [
-        "⚠️ 先に本番の Aurora をこの大きい版に上げる: infra/terraform/modules/aurora/variables.tf の `engine_version`(パラメータグループの family も変わる)。Aurora が古いままならマージしない"
+        "⚠️ 本番の Aurora(infra/terraform/modules/aurora/variables.tf の `engine_version`。パラメータグループの family も変わる)とプレビュー環境(infra/terraform/modules/preview-env の既定のイメージ)とのずれを PR に書く。Aurora を立てた・つないだ後なら、先に Aurora をこの大きい版に上げる"
       ]
     },
     {
