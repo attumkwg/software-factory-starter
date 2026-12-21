@@ -42,7 +42,7 @@
 | 画面 | React(TanStack Start。SSR) | AI が一番書き慣れている |
 | API | Hono+Zod(OpenAPI を作る) | 型と契約が1か所 |
 | DB アクセス | Drizzle | SQL に近く、移行ファイルが読める(移行は人が必ず見る対象なので、差分が読めることを優先) |
-| lint・整形 | Biome | 1秒未満で終わる。フックで毎回回せる速さが大事 |
+| lint・整形 | Biome | 1秒未満で終わる。フックで毎回回せる速さが大事。Markdown・YAML は整形しない([ci-limits.md の 5](../guides/ci-limits.md#5-biome-で整形しない物markdownyaml)) |
 | AWS | ECS Fargate+ALB・Aurora PostgreSQL・Secrets Manager・CloudWatch | コンテナ単位で本番・stg・プレビューが同じ形 |
 | インフラ定義 | Terraform | `plan` で「何が消えるか」を人と AI が読んでからレビューできる([running.md の 6](running.md#6-terraform-を選んだ理由)) |
 | CI/CD | GitHub Actions → AWS は OIDC | 長期のアクセスキーを作らない。役割はリポジトリ・ブランチ・環境ごとに分ける |

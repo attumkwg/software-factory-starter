@@ -29,9 +29,7 @@ export type PageHeadInput = {
 };
 
 type Meta =
-  | { title: string }
-  | { name: string; content: string }
-  | { property: string; content: string };
+  { title: string } | { name: string; content: string } | { property: string; content: string };
 
 /** 画面の URL の元(https://app.example.com)。サーバーでは環境変数から、ブラウザでは <html data-app-url> から読む */
 export const siteOrigin = createIsomorphicFn()

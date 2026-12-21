@@ -67,3 +67,14 @@ AWS の ALB は応答を圧縮しない。そのままだと、画面の JS(約8
 | SSR の HTML | **その場で** brotli(強さ 4)か gzip で圧縮し、**描けた塊ごとに流し出す**(`server/compress.ts`) | HTML は毎回違う。ストリーミング SSR は、データを待つ間に先に描けた部分(画面の枠)を送るので、圧縮が「ためてから出す」と、その効き目が無くなる。塊ごとに流すと少しだけ縮みが悪いが、最初の表示を遅らせない |
 
 CloudFront を前に置く形にしたときは、CloudFront の圧縮に任せてもよい(そのときもこのままで害は無い。もう縮んでいるものは CloudFront が縮め直さない)。API の JSON は、このとき対象にしていない(API は別のサービス)。
+
+## 5. Biome で整形しない物(Markdown・YAML)
+
+Biome 2.6 から Markdown と YAML も整形できるようになったが、**どちらも整形を切っている**(`biome.json` の `markdown.formatter.enabled: false`・`yaml.formatter.enabled: false`。#242)。lint・整形をかけるのは JS・TS・JSON・CSS だけ(PostToolUse の整形のフック `.claude/hooks/format.mjs` も同じ)。
+
+| 物 | 切った理由 |
+|---|---|
+| Markdown | ① `.claude/skills/*/SKILL.md`・`.claude/agents/*.md` の先頭の frontmatter で、`---` の直後に空行を足す ② 56ファイルで表示が変わる(番号つきの手順の下の、字下げした箇条書きが外に出る など。整形の前後を markdown-it で HTML にして比べた) ③ 表の列を文字の数で詰めるので、日本語(全角)の表は元のテキストで見ても縦がそろわない |
+| YAML | 長い `{ … }` を複数行に崩す。キットのスクリプト(`scripts/checkup` など)は台帳の記録を1件1行で書き足す作りで、整形をかけると書き戻しのテスト(`scripts/checkup/answer.test.mjs`)が落ちる |
+
+**もう一度かけるとき**: Biome が上の①〜③を直したら、またはスクリプトの書き方を整形に合わせたら、`enabled` を外してかけ、整形の前後の HTML を比べる(穴 G-171)。有効にするだけの PR は出さない(427ファイル・約1.8万行の差分になる)。
