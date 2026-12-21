@@ -7,15 +7,23 @@ packages:
 # package.json の engines(Node の版)に合わない所では入れない(pnpm 11 から .npmrc の engine-strict はここ)
 engineStrict: true
 
-# 依存のインストール時にスクリプトを動かしてよいものだけを明示する(サプライチェーン対策)。
-# 書いていない物は動かさない。true が動かす・false が動かさない(pnpm 11 から allowBuilds)
+# 公開から待つ日数は入れない(ADR 0095 で待たないと決めた)。pnpm 11 から既定が 1440 分(1日)なので 0 を書く
+minimumReleaseAge: 0
+
+# 依存のインストール時にスクリプトを動かしてよいものだけを明示する(サプライチェーン対策。pnpm 11 から allowBuilds)。
+# true が動かす・false が動かさない。ここに無い依存がスクリプトを持っていると install が
+# ERR_PNPM_IGNORED_BUILDS で止まる → 中身を見て true か false で足す(分からなければ false)
 allowBuilds:
   cpu-features: false
   esbuild: true
   protobufjs: false
   ssh2: false
 
-# 依存が持ってくる AI のスキル(pnpm 12 の skills)は入れない。スキルはキットが .claude/skills に持つ物だけ
+# 依存が持ってくる AI のスキル(pnpm 12 の skills)は入れない。スキルはキットが .claude/skills に持つ物だけ。
+# skills.dirs を空にすると、どの依存のスキルもつながず、承認待ちにも出さない(プロジェクトに書けるのは [] だけ)
+skills:
+  dirs: []
+# 念のため、スキルを持つと分かっている依存は名前でも断る(承認しない)
 permissions:
   '@tanstack/react-router':
     skills: false
