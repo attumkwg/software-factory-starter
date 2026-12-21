@@ -4,11 +4,20 @@ packages:
   # 確かめるための試作(捨てる物。本物の API・DB・秘密には触らない)。docs/guides/prototypes.md
   - prototypes/*
 
-# 依存のインストール時にスクリプトを動かしてよいものだけを明示する(サプライチェーン対策)
-onlyBuiltDependencies:
-  - esbuild
+# package.json の engines(Node の版)に合わない所では入れない(pnpm 11 から .npmrc の engine-strict はここ)
+engineStrict: true
 
-ignoredBuiltDependencies:
-  - cpu-features
-  - protobufjs
-  - ssh2
+# 依存のインストール時にスクリプトを動かしてよいものだけを明示する(サプライチェーン対策)。
+# 書いていない物は動かさない。true が動かす・false が動かさない(pnpm 11 から allowBuilds)
+allowBuilds:
+  cpu-features: false
+  esbuild: true
+  protobufjs: false
+  ssh2: false
+
+# 依存が持ってくる AI のスキル(pnpm 12 の skills)は入れない。スキルはキットが .claude/skills に持つ物だけ
+permissions:
+  '@tanstack/react-router':
+    skills: false
+  '@tanstack/react-start':
+    skills: false
