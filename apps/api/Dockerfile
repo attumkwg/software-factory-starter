@@ -8,7 +8,7 @@ FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae
 # 空のとき(CI・本番)は何も変わらない(docs/designs/0057-ai-egress.md の 5 ①)
 ARG NODE_USE_ENV_PROXY
 WORKDIR /repo
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # pnpm は package.json の packageManager の版を入れる(Node 25 から corepack は Node に入っていない)。
 # install のスクリプトは動かさない(pnpm の包みは使わない)。版の後ろに「+sha512…」が付いても外して渡す
 RUN npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
