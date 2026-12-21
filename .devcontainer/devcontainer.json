@@ -19,7 +19,7 @@
   "runArgs": ["--cap-add=NET_ADMIN", "--cap-add=NET_RAW"],
   "forwardPorts": [3000, 5173, 5432],
   // 最初に絞ってから入れる(入れる物もプロキシを通る)。node のふつうの sudo は、ここで無くなる
-  "postCreateCommand": "sudo /usr/local/share/egress/egress-up.sh && corepack enable && pnpm install",
+  "postCreateCommand": "sudo /usr/local/share/egress/egress-up.sh && npm install -g \"$(node -p \"require('./package.json').packageManager\")\" && pnpm install",
   // 起動のたびに絞り直す(コンテナを止めると firewall は消える)
   "postStartCommand": "sudo /usr/local/share/egress/egress-up.sh",
   "containerEnv": {
@@ -32,7 +32,7 @@
     "https_proxy": "http://127.0.0.1:3128",
     "NO_PROXY": "localhost,127.0.0.1,::1",
     "no_proxy": "localhost,127.0.0.1,::1",
-    // Node の fetch(corepack・pnpm)にもプロキシを使わせる。中の Docker でイメージを作るときにも渡す(docker-compose.yml の build.args)
+    // Node の fetch(npm・pnpm)にもプロキシを使わせる。中の Docker でイメージを作るときにも渡す(docker-compose.yml の build.args)
     "NODE_USE_ENV_PROXY": "1",
     // turbo の利用の知らせ(外へ送る)を止める。止めなくてもプロキシが止めるが、記録が埋もれないように
     "TURBO_TELEMETRY_DISABLED": "1"

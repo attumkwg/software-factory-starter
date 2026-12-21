@@ -4,12 +4,13 @@
 # 画面は別のイメージ(apps/web/Dockerfile)。
 
 FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
-# 外への通信を絞った devcontainer の中で作るとき、corepack と pnpm(Node の fetch)にプロキシを使わせる。
+# 外への通信を絞った devcontainer の中で作るとき、npm と pnpm(Node の fetch)にプロキシを使わせる。
 # 空のとき(CI・本番)は何も変わらない(docs/designs/0057-ai-egress.md の 5 ①)
 ARG NODE_USE_ENV_PROXY
 WORKDIR /repo
-RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+# pnpm は package.json の packageManager の版を入れる(Node 25 から corepack は Node に入っていない)
+RUN npm install -g "$(node -p 'require("./package.json").packageManager')"
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 COPY packages/error-reporting/package.json packages/error-reporting/

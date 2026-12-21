@@ -29,7 +29,7 @@ git clone https://github.com/attumkwg/software-factory-starter my-product && cd 
 ```
 
 ```bash
-corepack enable
+npm install -g corepack && corepack enable
 ```
 
 ```bash
