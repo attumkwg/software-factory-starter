@@ -17,9 +17,9 @@ import { staticTenantCredentials } from "../../src/storage/tenant-credentials.ts
 // 置き場は RustFS(S3 互換・Apache-2.0。MinIO は公式のイメージの配布をやめた)。組織ごとに絞る権限(STS)の効き目は
 // ここでは確かめない(固定の鍵)。中身はポリシーの単体テスト・効き目は stg(docs/runbooks/file-storage.md)。
 
-// 版とダイジェストを固定する(Renovate が上げる)
+// 版とダイジェストを固定する。docker-compose の files と同じ版・同じダイジェスト(Renovate が1本の PR で両方を上げる。renovate.json の customManagers)
 const OBJECT_STORE_IMAGE =
-  "rustfs/rustfs:1.0.1@sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c";
+  "rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c";
 const KEYS = { accessKeyId: "rustfs-test", secretAccessKey: "rustfs-test-secret" };
 const BUCKET = "files-test";
 

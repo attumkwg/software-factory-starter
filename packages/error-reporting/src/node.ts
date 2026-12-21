@@ -14,7 +14,10 @@ export { pickReportLine, type ReportLine, scrubMessage } from "./scrub.ts";
 //   - Sentry の自動の仕組み(リクエストの記録・パンくず・ローカル変数・トレース)は全部切る
 // SENTRY_DSN が無ければ何もしない(手元・テスト・プレビュー)。
 
-/** Sentry が自動で集める物を全部切る(画面のブラウザ側 apps/web/src/report-error.ts も同じ) */
+/**
+ * Sentry が自動で集める物を全部切る(画面のブラウザ側 apps/web/src/report-error.ts も同じ)。
+ * `Required<…>` なので、Sentry の版が上がって集める項目が増えると型で落ちる(既定は「集める」が多い。11.28 で mcp が増えた)
+ */
 export const NO_DATA_COLLECTION = {
   userInfo: false,
   cookies: false,
@@ -23,11 +26,12 @@ export const NO_DATA_COLLECTION = {
   urlQueryParams: false,
   graphQL: { document: false, variables: false },
   genAI: { inputs: false, outputs: false },
+  mcp: { inputs: false, outputs: false },
   databaseQueryData: false,
   queues: false,
   stackFrameVariables: false,
   frameContextLines: 0,
-} satisfies Sentry.NodeOptions["dataCollection"];
+} satisfies Required<NonNullable<Sentry.NodeOptions["dataCollection"]>>;
 
 export type ErrorReporter = {
   /** pino の出口(level: "error" で足す) */

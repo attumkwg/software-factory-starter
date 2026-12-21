@@ -64,7 +64,7 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_STG_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
-      - uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+      - uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: API のイメージを作って ECR へ
         id: build
@@ -132,9 +132,9 @@ jobs:
           wait-for-minutes: 30
       # 公開の LP(apps/site)。置き場所(Terraform の public_site_domain)と変数が無ければ飛ばす
       - if: vars.STG_SITE_BUCKET != '' && vars.STG_SITE_DISTRIBUTION_ID != '' && vars.STG_SITE_URL != '' && vars.STG_URL != ''
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - if: vars.STG_SITE_BUCKET != '' && vars.STG_SITE_DISTRIBUTION_ID != '' && vars.STG_SITE_URL != '' && vars.STG_URL != ''
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           # 出荷のジョブはキャッシュを使わない(PR が汚したキャッシュを本番に持ち込まない)
@@ -227,9 +227,9 @@ jobs:
           wait-for-minutes: 45
       # 公開の LP(apps/site)。置き場所(Terraform の public_site_domain)と変数が無ければ飛ばす
       - if: vars.PROD_SITE_BUCKET != '' && vars.PROD_SITE_DISTRIBUTION_ID != '' && vars.PROD_SITE_URL != '' && vars.PROD_URL != ''
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - if: vars.PROD_SITE_BUCKET != '' && vars.PROD_SITE_DISTRIBUTION_ID != '' && vars.PROD_SITE_URL != '' && vars.PROD_URL != ''
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           # 出荷のジョブはキャッシュを使わない(PR が汚したキャッシュを本番に持ち込まない)

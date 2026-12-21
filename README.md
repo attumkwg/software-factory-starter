@@ -109,7 +109,7 @@ git clone https://github.com/attumkwg/software-factory-starter my-product && cd 
 corepack enable
 ```
 
-(`corepack enable` が権限で通らないときは `npm i -g pnpm@10.34.7`)
+(`corepack enable` が権限で通らないときは `npm i -g pnpm@10.34.10`)
 
 ```bash
 pnpm install && pnpm test

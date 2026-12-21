@@ -1,5 +1,5 @@
 import { scrubMessage } from "@app/error-reporting/scrub";
-import type { ErrorEvent } from "@sentry/browser";
+import type { BrowserOptions, ErrorEvent } from "@sentry/browser";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { HttpError, NetworkError } from "./api.ts";
 
@@ -55,15 +55,22 @@ export function startBrowserReporting() {
         Sentry.linkedErrorsIntegration(),
         Sentry.dedupeIntegration(),
       ],
+      // サーバー側(packages/error-reporting/src/node.ts の NO_DATA_COLLECTION)と同じく全部切る。
+      // `Required<…>` なので、Sentry の版が上がって集める項目が増えると型で落ちる
       dataCollection: {
         userInfo: false,
         cookies: false,
         httpHeaders: false,
         httpBodies: [],
         urlQueryParams: false,
+        graphQL: { document: false, variables: false },
+        genAI: { inputs: false, outputs: false },
+        mcp: { inputs: false, outputs: false },
+        databaseQueryData: false,
+        queues: false,
         stackFrameVariables: false,
         frameContextLines: 0,
-      },
+      } satisfies Required<NonNullable<BrowserOptions["dataCollection"]>>,
       // 拡張機能・ほかのサイトのスクリプトの失敗は送らない
       allowUrls: [window.location.origin],
       initialScope: { tags: { service: "browser" } },

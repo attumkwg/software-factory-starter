@@ -2,7 +2,7 @@
 # 開発とテスト専用の偽物の Cognito(docker compose の fake-cognito)。**本番には出さない**。
 # 依存は Node の標準だけなので、ソースを置いて Node の型の取り除き(type stripping)でそのまま動かす。
 # Cognito の設定(パスワードの決まりなど)は packages/shared の cognito-settings.json を読む(Terraform と同じ物)。
-FROM node:24.22.1-trixie-slim@sha256:43b9ba1142b8dcf33fa8f922ca1be85714adc444e0586c7cf7726daaeabc1bea
+FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
 WORKDIR /app
 COPY packages/shared/src/cognito-settings.json packages/shared/src/cognito-settings.json
 COPY packages/fake-cognito/src packages/fake-cognito/src
