@@ -161,7 +161,7 @@
       ]
     },
     {
-      "description": "Postgres は docker-compose と結合テストを1本にまとめる。本番の Aurora と同じ大きい版に置く",
+      "description": "Postgres は docker-compose と結合テストを1本にまとめる(版がずれると、結合テストが確かめた版と手元・E2E が動かす版が違ってしまう)",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
       "groupName": "postgres"
@@ -179,12 +179,12 @@
       "groupName": "mailpit"
     },
     {
-      "description": "Postgres の大きい版は、Aurora がその版に上がってから承認する(Aurora の版は Renovate が読めない)",
+      "description": "Postgres の大きい版は人が決めて上げる(Aurora の版は Renovate が読めない)。2026-12-21 から、Aurora にまだつながないので手元と結合テストだけ先に進めてよい(持ち主の判断。docs/guides/local-environment.md の注)",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
       "matchUpdateTypes": ["major"],
       "prBodyNotes": [
-        "⚠️ 先に本番の Aurora をこの大きい版に上げる: infra/terraform/modules/aurora/variables.tf の `engine_version`(パラメータグループの family も変わる)。Aurora が古いままならマージしない"
+        "⚠️ 本番の Aurora(infra/terraform/modules/aurora/variables.tf の `engine_version`。パラメータグループの family も変わる)とプレビュー環境(infra/terraform/modules/preview-env の既定のイメージ)とのずれを PR に書く。Aurora を立てた・つないだ後なら、先に Aurora をこの大きい版に上げる"
       ]
     },
     {
