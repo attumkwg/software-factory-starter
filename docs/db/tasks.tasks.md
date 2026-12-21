@@ -6,20 +6,27 @@
 
 ## Columns
 
-| Name       | Type                     | Default | Nullable | Children | Parents                                                                                     | Comment    |
-| ---------- | ------------------------ | ------- | -------- | -------- | ------------------------------------------------------------------------------------------- | ---------- |
-| id         | uuid                     |         | false    |          |                                                                                             |            |
-| tenant_id  | uuid                     |         | false    |          | [projects.projects](projects.projects.md) [organizations.tenants](organizations.tenants.md) |            |
-| project_id | uuid                     |         | false    |          | [projects.projects](projects.projects.md)                                                   |            |
-| title      | text                     |         | false    |          |                                                                                             |            |
-| done       | boolean                  | false   | false    |          |                                                                                             | 完了したか |
-| created_at | timestamp with time zone | now()   | false    |          |                                                                                             |            |
-| updated_at | timestamp with time zone | now()   | false    |          |                                                                                             |            |
+| Name       | Type                     | Default | Nullable | Children                      | Parents                                                                                     | Comment    |
+| ---------- | ------------------------ | ------- | -------- | ----------------------------- | ------------------------------------------------------------------------------------------- | ---------- |
+| id         | uuid                     |         | false    | [files.files](files.files.md) |                                                                                             |            |
+| tenant_id  | uuid                     |         | false    |                               | [projects.projects](projects.projects.md) [organizations.tenants](organizations.tenants.md) |            |
+| project_id | uuid                     |         | false    |                               | [projects.projects](projects.projects.md)                                                   |            |
+| title      | text                     |         | false    |                               |                                                                                             |            |
+| done       | boolean                  | false   | false    |                               |                                                                                             | 完了したか |
+| created_at | timestamp with time zone | now()   | false    |                               |                                                                                             |            |
+| updated_at | timestamp with time zone | now()   | false    |                               |                                                                                             |            |
 
 ## Constraints
 
 | Name                                 | Type        | Definition                                                                                        |
 | ------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------- |
+| tasks_created_at_not_null            | n           | NOT NULL created_at                                                                               |
+| tasks_done_not_null                  | n           | NOT NULL done                                                                                     |
+| tasks_id_not_null                    | n           | NOT NULL id                                                                                       |
+| tasks_project_id_not_null            | n           | NOT NULL project_id                                                                               |
+| tasks_tenant_id_not_null             | n           | NOT NULL tenant_id                                                                                |
+| tasks_title_not_null                 | n           | NOT NULL title                                                                                    |
+| tasks_updated_at_not_null            | n           | NOT NULL updated_at                                                                               |
 | tasks_project_fkey                   | FOREIGN KEY | FOREIGN KEY (tenant_id, project_id) REFERENCES projects.projects(tenant_id, id) ON DELETE CASCADE |
 | tasks_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                                  |
 | tasks_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)                               |

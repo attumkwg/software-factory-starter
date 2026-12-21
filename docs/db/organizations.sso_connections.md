@@ -19,6 +19,11 @@
 
 | Name                                           | Type        | Definition                                                          |
 | ---------------------------------------------- | ----------- | ------------------------------------------------------------------- |
+| sso_connections_created_at_not_null            | n           | NOT NULL created_at                                                 |
+| sso_connections_id_not_null                    | n           | NOT NULL id                                                         |
+| sso_connections_provider_name_not_null         | n           | NOT NULL provider_name                                              |
+| sso_connections_required_not_null              | n           | NOT NULL required                                                   |
+| sso_connections_tenant_id_not_null             | n           | NOT NULL tenant_id                                                  |
 | sso_connections_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id) |
 | sso_connections_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                    |
 

@@ -21,7 +21,13 @@
 
 | Name                                        | Type        | Definition                                                          |
 | ------------------------------------------- | ----------- | ------------------------------------------------------------------- |
+| tenant_plans_created_at_not_null            | n           | NOT NULL created_at                                                 |
+| tenant_plans_effective_on_not_null          | n           | NOT NULL effective_on                                               |
+| tenant_plans_id_not_null                    | n           | NOT NULL id                                                         |
+| tenant_plans_plan_not_null                  | n           | NOT NULL plan                                                       |
+| tenant_plans_price_list_not_null            | n           | NOT NULL price_list                                                 |
 | tenant_plans_seats_positive                 | CHECK       | CHECK (((seats IS NULL) OR (seats > 0)))                            |
+| tenant_plans_tenant_id_not_null             | n           | NOT NULL tenant_id                                                  |
 | tenant_plans_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id) |
 | tenant_plans_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                    |
 
