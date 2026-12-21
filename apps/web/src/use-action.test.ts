@@ -11,17 +11,33 @@ function fakeRouter() {
     clearCache: vi.fn(),
     navigate: vi.fn(async () => {}),
     invalidate: vi.fn(async () => {}),
+    state: { location: { href: "/projects/p-1/tasks?status=open" } },
   };
 }
 
 describe("書き込みの失敗の受け止め(useAction)", () => {
-  it("401 はログイン画面へ回し、文は出さない", async () => {
+  it("401 はログイン画面へ回し(今の画面を returnTo に付ける)、文は出さない", async () => {
     const router = fakeRouter();
     const show = vi.fn();
     await handleFailure(httpError(401, "unauthorized"), router as never, show);
     expect(router.clearCache).toHaveBeenCalledOnce();
-    expect(router.navigate).toHaveBeenCalledWith({ to: "/login" });
+    expect(router.navigate).toHaveBeenCalledWith({
+      to: "/login",
+      search: { returnTo: "/projects/p-1/tasks?status=open" },
+    });
     expect(router.invalidate).not.toHaveBeenCalled();
+    expect(show).not.toHaveBeenCalled();
+  });
+
+  it("SSO が必須の組織で SSO を使わずに入っていた(403 sso_required)なら、今の画面を returnTo に付けてログインし直させる", async () => {
+    const router = fakeRouter();
+    const show = vi.fn();
+    await handleFailure(httpError(403, "sso_required"), router as never, show);
+    expect(router.clearCache).toHaveBeenCalledOnce();
+    expect(router.navigate).toHaveBeenCalledWith({
+      to: "/login",
+      search: { sso: "required", returnTo: "/projects/p-1/tasks?status=open" },
+    });
     expect(show).not.toHaveBeenCalled();
   });
 
