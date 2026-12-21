@@ -105,8 +105,7 @@ routes:
   - route: POST /api/public/pre-registrations
     permission: public
     note: 事前登録。同意のチェック(consent true)が無ければ 400。登録の有無に関わらず同じ答え(204)
-    body:
-      { email: "lead@example.test", organizationName: "サンプル商事(架空)", consentTextVersion: 1 }
+    body: { email: "lead@example.test", organizationName: "サンプル商事(架空)", consentTextVersion: 1 }
     expect: { admin: 400, member: 400, viewer: 400, anonymous: 400 }
 
   - route: POST /api/public/pre-registrations/confirm

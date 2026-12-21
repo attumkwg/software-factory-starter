@@ -78,8 +78,8 @@ items:
     verify: auto
     check: vulns
     severity: high
-    controls: [A.8.8, A.5.7]
-    evidence: [github-security]
+    controls: [ A.8.8, A.5.7 ]
+    evidence: [ github-security ]
     status: open
     history: []
     source: docs/playbook.md の「毎週やること」(脆弱性)
@@ -95,7 +95,7 @@ items:
     verify: auto
     check: renovate-flow
     severity: normal
-    controls: [A.8.8, A.5.21]
+    controls: [ A.8.8, A.5.21 ]
     status: open
     history: []
     source: 2026-10-20 の点検(依存の更新が一度も流れていない)
@@ -111,7 +111,7 @@ items:
     verify: auto
     check: guards
     severity: high
-    controls: [A.8.4, A.8.32]
+    controls: [ A.8.4, A.8.32 ]
     status: open
     history: []
     source: 2026-10-20 の点検(ask から抜けていた所が6つ)
@@ -127,8 +127,8 @@ items:
     verify: auto
     check: protection-and-envs
     severity: high
-    controls: [A.8.4, A.8.32, A.8.31]
-    evidence: [github-ruleset, github-environments]
+    controls: [ A.8.4, A.8.32, A.8.31 ]
+    evidence: [ github-ruleset, github-environments ]
     status: open
     history: []
     source: 2026-10-20 の点検(GitHub の守りが効いていなかった)
@@ -144,8 +144,8 @@ items:
     verify: auto
     check: secret-scanning
     severity: high
-    controls: [A.5.17, A.8.12]
-    evidence: [github-security]
+    controls: [ A.5.17, A.8.12 ]
+    evidence: [ github-security ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(毎週の自動の確かめ)
@@ -161,7 +161,7 @@ items:
     verify: auto
     check: actions-minutes
     severity: normal
-    controls: [A.8.6]
+    controls: [ A.8.6 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(毎週の自動の確かめ)
@@ -177,7 +177,7 @@ items:
     verify: auto
     check: decisions
     severity: normal
-    controls: [A.5.8]
+    controls: [ A.5.8 ]
     status: open
     history: []
     source: docs/playbook.md の「毎週やること」(未確定事項)
@@ -193,8 +193,8 @@ items:
     verify: auto
     check: ledger-review
     severity: normal
-    controls: [A.5.6, A.5.7, A.5.36]
-    evidence: [checkup-ledger]
+    controls: [ A.5.6, A.5.7, A.5.36 ]
+    evidence: [ checkup-ledger ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(毎週の自動の確かめ)
@@ -211,7 +211,7 @@ items:
     verify: auto
     check: github-plan
     severity: high
-    controls: [A.8.32]
+    controls: [ A.8.32 ]
     status: done
     history:
       - { on: 2026-10-20, by: checkup, result: fail, note: 非公開+Free で保護の API が 403 }
@@ -229,17 +229,12 @@ items:
     verify: auto
     check: github-protection
     severity: high
-    controls: [A.8.4, A.8.32, A.5.3]
-    evidence: [github-ruleset]
+    controls: [ A.8.4, A.8.32, A.5.3 ]
+    evidence: [ github-ruleset ]
     status: done
     history:
       - { on: 2026-10-20, by: checkup, result: fail, note: 非公開+Free で 403 }
-      - {
-          on: 2026-10-22,
-          by: pnpm checkup,
-          result: pass,
-          note: ルールセットで PR 必須・CI 必須・最新に追いついてから,
-        }
+      - { on: 2026-10-22, by: pnpm checkup, result: pass, note: ルールセットで PR 必須・CI 必須・最新に追いついてから }
     source: 2026-10-20 の点検
     review_by: 2027-04-20
 
@@ -253,8 +248,8 @@ items:
     verify: auto
     check: github-environments
     severity: high
-    controls: [A.8.2, A.8.31, A.5.3]
-    evidence: [github-environments]
+    controls: [ A.8.2, A.8.31, A.5.3 ]
+    evidence: [ github-environments ]
     status: done
     history:
       - { on: 2026-10-22, by: pnpm checkup, result: pass, note: stg・prod・claude とも main だけ }
@@ -271,7 +266,7 @@ items:
     verify: auto
     check: renovate-installed
     severity: normal
-    controls: [A.8.8, A.5.21]
+    controls: [ A.8.8, A.5.21 ]
     status: open
     history:
       - { on: 2026-10-20, by: checkup, result: fail, note: Renovate の PR が一度も無い }
@@ -288,16 +283,11 @@ items:
     verify: auto
     check: security-features
     severity: high
-    controls: [A.8.8, A.5.17]
-    evidence: [github-security]
+    controls: [ A.8.8, A.5.17 ]
+    evidence: [ github-security ]
     status: done
     history:
-      - {
-          on: 2026-10-22,
-          by: pnpm checkup,
-          result: pass,
-          note: Dependabot の通知・secret scanning ともオン,
-        }
+      - { on: 2026-10-22, by: pnpm checkup, result: pass, note: Dependabot の通知・secret scanning ともオン }
     source: 2026-10-20 の点検
     review_by: 2027-04-20
 
@@ -313,16 +303,12 @@ items:
       text: GitHub・AWS(root と人のアカウント)・Sentry・ドメインの業者の全部で、二段階認証をオンにしましたか
       options:
         - { label: 全部オンにした, means: 半年後にもう一度聞きます }
-        - {
-            label: まだのものがある,
-            means: 残りの設定の手順を出します。来週また聞きます,
-            after: open,
-          }
+        - { label: まだのものがある, means: 残りの設定の手順を出します。来週また聞きます, after: open }
       recommended: 全部オンにした
       irreversible: false
     severity: high
-    controls: [A.8.5, A.5.17]
-    evidence: [aws-iam-summary, aws-iam-users]
+    controls: [ A.8.5, A.5.17 ]
+    evidence: [ aws-iam-summary, aws-iam-users ]
     status: open
     history: []
     source: 2026-10-20 の点検
@@ -340,15 +326,11 @@ items:
       text: AI(Claude Code)を動かす端末で、既定のプロファイル(AWS_PROFILE と ~/.aws/config の default)が本番(prod)でなく、本番のアクセスキーが ~/.aws/credentials に無く、本番の SSO のセッションを使い終わったら切っていますか
       options:
         - { label: 全部そうなっている, means: 次の四半期にもう一度聞きます }
-        - {
-            label: まだの所がある,
-            means: 手引きの「手元の資格情報」の直し方(既定を dev に・鍵を消す・本番の許可セットを1時間に)を出します。来週また聞きます,
-            after: open,
-          }
+        - { label: まだの所がある, means: 手引きの「手元の資格情報」の直し方(既定を dev に・鍵を消す・本番の許可セットを1時間に)を出します。来週また聞きます, after: open }
       recommended: 全部そうなっている
       irreversible: false
     severity: high
-    controls: [A.8.2, A.8.5, A.5.15]
+    controls: [ A.8.2, A.8.5, A.5.15 ]
     status: open
     history: []
     source: docs/scenarios/10-ai-incidents.md の 10-2・10-8(G-59)
@@ -366,15 +348,12 @@ items:
       text: GitHub と AWS の管理者を、2人目の人に任せられますか
       options:
         - { label: 2人目を決めた, means: 2人目を管理者にする手順を出します }
-        - {
-            label: 今は1人しかいない,
-            means: 1人で回す間の備え(引き継ぎの置き場)を docs/runbooks/emergency-access.md の型で作ります。半年ごとに emergency-access が見直しを聞きます,
-          }
+        - { label: 今は1人しかいない, means: 1人で回す間の備え(引き継ぎの置き場)を docs/runbooks/emergency-access.md の型で作ります。半年ごとに emergency-access が見直しを聞きます }
       recommended: 2人目を決めた
       irreversible: false
     severity: normal
-    controls: [A.8.2, A.5.30]
-    evidence: [github-collaborators]
+    controls: [ A.8.2, A.5.30 ]
+    evidence: [ github-collaborators ]
     status: open
     history: []
     source: 2026-10-20 の点検 / docs/runbooks/emergency-access.md(2026-10-29 に、無かった手順書を作って選択肢から結んだ。G-67 で足した)
@@ -392,15 +371,11 @@ items:
       text: docs/runbooks/emergency-access.md の型の一覧(公開しない保管庫に置いた物)は、今のアカウント・請求・二段階認証の機器・緊急のときに開ける人と合っていますか
       options:
         - { label: 合っている, means: 半年後にもう一度聞きます }
-        - {
-            label: まだ作っていない・古い,
-            means: 手順書の 2〜4 で一覧を作り直す手順を出します。来週また聞きます,
-            after: open,
-          }
+        - { label: まだ作っていない・古い, means: 手順書の 2〜4 で一覧を作り直す手順を出します。来週また聞きます, after: open }
       recommended: 合っている
       irreversible: false
     severity: normal
-    controls: [A.5.30, A.8.2]
+    controls: [ A.5.30, A.8.2 ]
     status: open
     history: []
     source: docs/scenarios/11-people-leave.md の 11-5(G-67 で足した。2026-10-29)
@@ -422,7 +397,7 @@ items:
       recommended: GitHub のアプリとメール
       irreversible: false
     severity: normal
-    controls: [A.5.24, A.6.8]
+    controls: [ A.5.24, A.6.8 ]
     status: open
     history: []
     source: 2026-10-20 の点検
@@ -438,15 +413,10 @@ items:
     verify: auto
     check: coverage-total
     severity: normal
-    controls: [A.8.29]
+    controls: [ A.8.29 ]
     status: done
     history:
-      - {
-          on: 2026-10-22,
-          by: pnpm checkup,
-          result: pass,
-          note: PR 15 で API のカバレッジを単体と結合を合わせて測るようにした,
-        }
+      - { on: 2026-10-22, by: pnpm checkup, result: pass, note: PR 15 で API のカバレッジを単体と結合を合わせて測るようにした }
     source: 2026-10-20 の点検
     review_by: 2027-04-20
 
@@ -460,15 +430,10 @@ items:
     verify: auto
     check: attack-runbook
     severity: normal
-    controls: [A.5.24, A.5.26]
+    controls: [ A.5.24, A.5.26 ]
     status: done
     history:
-      - {
-          on: 2026-10-24,
-          by: pnpm checkup,
-          result: pass,
-          note: 手順書 docs/runbooks/attack.md と WAF の waf-hits のアラーム(Terraform。apply は人)を足した,
-        }
+      - { on: 2026-10-24, by: pnpm checkup, result: pass, note: 手順書 docs/runbooks/attack.md と WAF の waf-hits のアラーム(Terraform。apply は人)を足した }
     source: 2026-10-20 の点検
     review_by: 2027-04-20
 
@@ -483,19 +448,12 @@ items:
     question:
       text: docs/runbooks/personal-data-breach.md(漏えいのときの届け出の手順)を読んで、自分の会社の連絡先と担当で回せますか
       options:
-        - {
-            label: 読んで回せると思った,
-            means: 済みにします。1年ごとの法令の見直しでもう一度見ます,
-          }
-        - {
-            label: 直したい所がある,
-            means: 直す所を聞いて、手順書を直す PR を出します。直ったらまた聞きます,
-            after: open,
-          }
+        - { label: 読んで回せると思った, means: 済みにします。1年ごとの法令の見直しでもう一度見ます }
+        - { label: 直したい所がある, means: 直す所を聞いて、手順書を直す PR を出します。直ったらまた聞きます, after: open }
       recommended: 読んで回せると思った
       irreversible: false
     severity: normal
-    controls: [A.5.5, A.5.26, A.5.34]
+    controls: [ A.5.5, A.5.26, A.5.34 ]
     status: open
     history: []
     source: 2026-10-20 の点検
@@ -511,17 +469,12 @@ items:
     verify: auto
     check: fuzz-run
     severity: normal
-    controls: [A.8.29]
-    evidence: [drills]
+    controls: [ A.8.29 ]
+    evidence: [ drills ]
     status: open
     history:
       - { on: 2026-10-20, by: checkup, result: fail, note: 一度も回していない }
-      - {
-          on: 2026-10-24,
-          by: security-fuzz.yml,
-          result: fail,
-          note: 初めて流した(報告を書けずに落ちていたのを直した後)。未ログインは全部通り、ログインした3つの役割で形の違う ID などに 500 が返る所がある。直すのは別の PR,
-        }
+      - { on: 2026-10-24, by: security-fuzz.yml, result: fail, note: 初めて流した(報告を書けずに落ちていたのを直した後)。未ログインは全部通り、ログインした3つの役割で形の違う ID などに 500 が返る所がある。直すのは別の PR }
     source: 2026-10-20 の点検
     review_by: 2027-04-20
 
@@ -540,7 +493,7 @@ items:
       - 弁護士か、規約の確認サービスに見てもらう
       - 直してもらった文を、版を上げて入れる(同意の取り直しが要るかも聞く)
     severity: normal
-    controls: [A.5.31, A.5.34]
+    controls: [ A.5.31, A.5.34 ]
     status: open
     history: []
     source: 2026-10-20 の点検
@@ -560,7 +513,7 @@ items:
       - 診断の日を決め、stg に本番と同じ形の環境を用意する
       - 見つかった物を Issue にして、直してから公開する(中身は公開の Issue に書かない)
     severity: normal
-    controls: [A.8.29, A.5.35]
+    controls: [ A.8.29, A.5.35 ]
     status: open
     history: []
     source: 2026-10-20 の点検
@@ -580,7 +533,7 @@ items:
       - 答えた行が「承認」か「変更」になったことを確かめ、変更は /rework で作り直す
       - 本番に出す前に pnpm decisions --launch が 0 で終わることを確かめる
     severity: normal
-    controls: [A.5.8]
+    controls: [ A.5.8 ]
     status: open
     history: []
     source: docs/designs/0013-decisions-at-adoption.md
@@ -604,7 +557,7 @@ items:
       recommended: ちょうどよい
       irreversible: false
     severity: normal
-    controls: [A.8.32]
+    controls: [ A.8.32 ]
     status: open
     history: []
     source: 2026-10-20 の点検
@@ -620,8 +573,8 @@ items:
     verify: auto
     check: restore-drill
     severity: normal
-    controls: [A.8.13, A.5.30]
-    evidence: [aws-backup, drills]
+    controls: [ A.8.13, A.5.30 ]
+    evidence: [ aws-backup, drills ]
     status: open
     history: []
     source: docs/playbook.md の「毎月・四半期にやること」
@@ -639,14 +592,11 @@ items:
       text: AI の PR のうち、人が直した・差し戻した数を見て、ルールやテストに変えたい失敗はありましたか
       options:
         - { label: 特に無い, means: 来月また見ます }
-        - {
-            label: 変えたい失敗がある,
-            means: どの失敗かを聞いて、ルール・テスト・スキルに変える案を出します,
-          }
+        - { label: 変えたい失敗がある, means: どの失敗かを聞いて、ルール・テスト・スキルに変える案を出します }
       recommended: 特に無い
       irreversible: false
     severity: normal
-    controls: [A.8.25]
+    controls: [ A.8.25 ]
     status: open
     history: []
     source: docs/playbook.md の「毎週やること」(数字・人の介在率)
@@ -664,20 +614,12 @@ items:
       text: Claude の管理画面で、背景の AI のワークスペースと組織に月の上限を置いていて、今月の使用は上限の8割より下ですか
       options:
         - { label: 上限があり、8割より下, means: 来月また聞きます }
-        - {
-            label: 8割を超えた,
-            means: 費用のページの「AI の回数と時間」で重い作業を探し、頼み方か上限を見直す案を出します,
-            after: open,
-          }
-        - {
-            label: 上限を置いていない,
-            means: 手引きの「AI の上限」の 1〜3 の手順を出します。来週また聞きます,
-            after: open,
-          }
+        - { label: 8割を超えた, means: 費用のページの「AI の回数と時間」で重い作業を探し、頼み方か上限を見直す案を出します, after: open }
+        - { label: 上限を置いていない, means: 手引きの「AI の上限」の 1〜3 の手順を出します。来週また聞きます, after: open }
       recommended: 上限があり、8割より下
       irreversible: false
     severity: normal
-    controls: [A.5.37, A.8.6]
+    controls: [ A.5.37, A.8.6 ]
     status: open
     history: []
     source: docs/scenarios/10-ai-incidents.md の 10-6(G-62)
@@ -695,19 +637,12 @@ items:
       text: 運営のコマンド plan-report の overSeats(人数の超過)と priceLockEnding(据え置きの期限)に、組織は出ましたか
       options:
         - { label: どちらも出ていない, means: 来週また聞きます }
-        - {
-            label: 出た(お客さんに連絡した・申込書の変更を受けた),
-            means: 組織の ID と連絡した日だけを台帳に残します,
-          }
-        - {
-            label: 出た(まだ何もしていない),
-            means: 手順書の 4 の表の「どうするか」を今週やる手順を出します,
-            after: open,
-          }
+        - { label: 出た(お客さんに連絡した・申込書の変更を受けた), means: 組織の ID と連絡した日だけを台帳に残します }
+        - { label: 出た(まだ何もしていない), means: 手順書の 4 の表の「どうするか」を今週やる手順を出します, after: open }
       recommended: どちらも出ていない
       irreversible: false
     severity: normal
-    controls: [A.5.31]
+    controls: [ A.5.31 ]
     status: open
     history: []
     source: docs/designs/0047-plans.md の 12. U-3(人数の上限は止めず、運営に知らせる)
@@ -725,20 +660,13 @@ items:
       text: 先月、入った人・辞めた人・役割が変わった人はいましたか
       options:
         - { label: いない, means: 来月また聞きます }
-        - {
-            label: いた(記録がそろっている),
-            means: 手順書の 4 の記録の置き場と日付だけを台帳に残します,
-          }
-        - {
-            label: いた(記録が無い・途中),
-            means: 手順書の 3(辞めた人)か 1(入った人)を今日やる手順を出します,
-            after: open,
-          }
+        - { label: いた(記録がそろっている), means: 手順書の 4 の記録の置き場と日付だけを台帳に残します }
+        - { label: いた(記録が無い・途中), means: 手順書の 3(辞めた人)か 1(入った人)を今日やる手順を出します, after: open }
       recommended: いない
       irreversible: false
     severity: normal
-    controls: [A.6.5, A.5.18, A.5.11]
-    evidence: [github-collaborators, aws-iam-users]
+    controls: [ A.6.5, A.5.18, A.5.11 ]
+    evidence: [ github-collaborators, aws-iam-users ]
     status: open
     history: []
     source: docs/designs/0034-joiner-leaver.md の 6.(G-13 から)
@@ -754,7 +682,7 @@ items:
     verify: auto
     check: kit-upstream
     severity: normal
-    controls: [A.8.8, A.5.21]
+    controls: [ A.8.8, A.5.21 ]
     status: open
     history: []
     source: docs/designs/0067-kit-upstream.md の 6.(G-42 から)
@@ -775,8 +703,8 @@ items:
       - Sentry の Members を見る
       - 辞めた人・要らない権限・90日使っていない鍵を外す(辞めた人が見つかったら docs/runbooks/joiner-leaver.md の 3 をその日に)
     severity: normal
-    controls: [A.5.18, A.8.2, A.5.11]
-    evidence: [github-collaborators, aws-iam-users, aws-iam-roles]
+    controls: [ A.5.18, A.8.2, A.5.11 ]
+    evidence: [ github-collaborators, aws-iam-users, aws-iam-roles ]
     status: open
     history: []
     source: docs/playbook.md の「毎月・四半期にやること」
@@ -798,7 +726,7 @@ items:
       recommended: ずれていない
       irreversible: false
     severity: normal
-    controls: [A.5.15, A.8.3]
+    controls: [ A.5.15, A.8.3 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -820,7 +748,7 @@ items:
       recommended: 見積りどおり
       irreversible: false
     severity: normal
-    controls: [A.8.6]
+    controls: [ A.8.6 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -838,15 +766,11 @@ items:
       text: この3か月、WAF が「止めるはずだった」アクセスに、ふつうの利用者のものはありましたか
       options:
         - { label: 無かった(止めるに切り替える), means: 切り替える PR を出します(配備は人) }
-        - {
-            label: あった,
-            means: 誤って当たった規則を外す案を出し、3か月後にまた聞きます,
-            after: snooze,
-          }
+        - { label: あった, means: 誤って当たった規則を外す案を出し、3か月後にまた聞きます, after: snooze }
       recommended: 無かった(止めるに切り替える)
       irreversible: false
     severity: normal
-    controls: [A.8.20, A.8.21]
+    controls: [ A.8.20, A.8.21 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -862,7 +786,7 @@ items:
     verify: auto
     check: incident-followups
     severity: normal
-    controls: [A.5.27]
+    controls: [ A.5.27 ]
     status: open
     history: []
     source: docs/playbook.md の「毎月・四半期にやること」
@@ -879,19 +803,13 @@ items:
     question:
       text: 夜中や休日に鳴ったアラームを、誰が見ますか
       options:
-        - {
-            label: 当番を置く(3人以上),
-            means: docs/guides/on-call.md の表で回します。呼び出しの道具を入れる手順(委託先の台帳・知らせの道の2本)を出します,
-          }
-        - {
-            label: 営業時間だけ見る,
-            means: SLA を営業時間で約束したままにします。半年後にまた聞きます,
-          }
+        - { label: 当番を置く(3人以上), means: docs/guides/on-call.md の表で回します。呼び出しの道具を入れる手順(委託先の台帳・知らせの道の2本)を出します }
+        - { label: 営業時間だけ見る, means: SLA を営業時間で約束したままにします。半年後にまた聞きます }
         - { label: まだ有料の顧客がいない, means: 3か月後にまた聞きます, after: snooze }
       recommended: 営業時間だけ見る
       irreversible: false
     severity: normal
-    controls: [A.5.24, A.5.26]
+    controls: [ A.5.24, A.5.26 ]
     status: open
     history: []
     source: docs/designs/0031-on-call.md の 6.(G-08 から)
@@ -909,18 +827,12 @@ items:
       text: 国の評価制度の新しい公表物(評価ガイド・解説書・要求事項の改訂)が出たか、取引先から★3・★4 を求められたかを確かめましたか
       options:
         - { label: どちらもまだ, means: 半年後にまた聞きます }
-        - {
-            label: 公表物が出た,
-            means: /checkup-refresh で対応表(docs/compliance/scs.md)を見直す案を出します,
-          }
-        - {
-            label: 取引先に求められた,
-            means: 対応表の★3 の行の「使う人がやること」を1つずつ埋める手順を出します(評価の申し込みは人が決める),
-          }
+        - { label: 公表物が出た, means: /checkup-refresh で対応表(docs/compliance/scs.md)を見直す案を出します }
+        - { label: 取引先に求められた, means: 対応表の★3 の行の「使う人がやること」を1つずつ埋める手順を出します(評価の申し込みは人が決める) }
       recommended: どちらもまだ
       irreversible: false
     severity: normal
-    controls: [A.5.31, A.5.19]
+    controls: [ A.5.31, A.5.19 ]
     status: open
     history: []
     source: docs/designs/0052-scs-mapping.md の 6.(G-25 から)
@@ -940,7 +852,7 @@ items:
       - 1つずつ、新しい鍵を作って Secrets Manager に入れ、配備する
       - 動いたのを確かめてから、古い鍵を無効にする
     severity: normal
-    controls: [A.5.17, A.8.24]
+    controls: [ A.5.17, A.8.24 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -956,7 +868,7 @@ items:
     verify: auto
     check: security-review-record
     severity: normal
-    controls: [A.8.28, A.8.29]
+    controls: [ A.8.28, A.8.29 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -972,7 +884,7 @@ items:
     verify: auto
     check: major-backlog
     severity: normal
-    controls: [A.8.8]
+    controls: [ A.8.8 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -993,7 +905,7 @@ items:
       - 診断の会社に見積りを取り、範囲と日を決める
       - 見つかった物を Issue にして直す(中身は公開の Issue に書かない)
     severity: normal
-    controls: [A.8.29, A.5.35]
+    controls: [ A.8.29, A.5.35 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -1009,7 +921,7 @@ items:
     verify: auto
     check: eol
     severity: normal
-    controls: [A.8.8]
+    controls: [ A.8.8 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -1029,7 +941,7 @@ items:
       - 利用規約・プライバシーポリシー・漏えいの手順書に、直す所があるかを専門家に聞く
       - 直すなら、規約の版を上げる PR にする
     severity: normal
-    controls: [A.5.31, A.5.34]
+    controls: [ A.5.31, A.5.34 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -1048,7 +960,7 @@ items:
       - その人に、1週ぶんの点検(/checkup)と、手順書を1つ通しでやってもらう
       - 詰まった所を手順書か台帳に直す
     severity: normal
-    controls: [A.5.30, A.5.37]
+    controls: [ A.5.30, A.5.37 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -1071,7 +983,7 @@ items:
       recommended: 今の作りのまま
       irreversible: false
     severity: normal
-    controls: [A.8.27]
+    controls: [ A.8.27 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -1093,7 +1005,7 @@ items:
       recommended: できる(2人にする)
       irreversible: false
     severity: normal
-    controls: [A.5.2, A.5.3]
+    controls: [ A.5.2, A.5.3 ]
     status: open
     history: []
     source: docs/designs/0007-checkup.md の 6.(台帳の初版)
@@ -1115,8 +1027,8 @@ items:
       - docs/compliance/policies/ の「要記入」の所を埋め、責任者(基本方針は経営者)の承認をもらう
       - 承認した日を各規程の頭の established に、1年以内の日を next_review に書いて PR にする
     severity: normal
-    controls: [A.5.1, A.5.36, A.5.37]
-    evidence: [compliance-docs]
+    controls: [ A.5.1, A.5.36, A.5.37 ]
+    evidence: [ compliance-docs ]
     area: compliance
     status: open
     history: []
@@ -1133,7 +1045,7 @@ items:
     verify: auto
     check: evidence-collected
     severity: normal
-    controls: [A.5.28, A.5.33]
+    controls: [ A.5.28, A.5.33 ]
     area: compliance
     status: open
     history: []
@@ -1153,7 +1065,7 @@ items:
       - 受けた後に短い確かめをし、8割に届かない人は受け直す
       - 記録の型(training.md の 4.)で1枚にし、非公開の置き場に置く(docs/compliance/records/README.md に置き場を書く)
     severity: normal
-    controls: [A.6.3]
+    controls: [ A.6.3 ]
     area: compliance
     status: open
     history: []
@@ -1173,7 +1085,7 @@ items:
       - 1件ずつ、第三者の認証の新しい版・事故の公表・約款とデータの場所の変更を確かめ、checked_on(確かめた日)を直す(pnpm vendors --write)
       - 使っていない委託先は、vendors.md の 5. の手順でやめる
     severity: normal
-    controls: [A.5.19, A.5.20, A.5.22, A.5.23]
+    controls: [ A.5.19, A.5.20, A.5.22, A.5.23 ]
     area: compliance
     status: open
     history: []
@@ -1194,8 +1106,8 @@ items:
       - 報告の型(internal-audit.md の 4.)で1枚にし、不適合には直す計画を書く
       - 報告を非公開の置き場に置き、マネジメントレビューに出す
     severity: normal
-    controls: [A.5.35, A.5.36]
-    evidence: [checkup-ledger, compliance-docs]
+    controls: [ A.5.35, A.5.36 ]
+    evidence: [ checkup-ledger, compliance-docs ]
     area: compliance
     status: open
     history: []
@@ -1215,7 +1127,7 @@ items:
       - 経営者・責任者・内部監査の責任者で1時間ほど話し、「決めたこと」を決める
       - 議事録を非公開の置き場に置く
     severity: normal
-    controls: [A.5.1, A.5.4]
+    controls: [ A.5.1, A.5.4 ]
     area: compliance
     status: open
     history: []
@@ -1237,8 +1149,8 @@ items:
       - docs/compliance/controls.yaml の適用・除外が今も合っているかを見る(pnpm compliance --write)
       - 直したら版を上げ、last_reviewed に今日・next_review に1年以内の日を書いて PR にする
     severity: normal
-    controls: [A.5.1, A.5.36, A.5.37]
-    evidence: [compliance-docs]
+    controls: [ A.5.1, A.5.36, A.5.37 ]
+    evidence: [ compliance-docs ]
     area: compliance
     status: open
     history: []

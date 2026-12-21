@@ -8,27 +8,6 @@
 # 使っているのにここに無い物は、ページに出ない(Cost Explorer・Actions の API で取れる物は書かない。AI の席・使用料はここに書く)。
 
 items:
-  - {
-      name: Claude(席),
-      what: Claude Code・Claude の席(人数分),
-      monthly_jpy: null,
-      category: ai,
-      bet: core,
-      since: 2026-10,
-    }
-  - {
-      name: Sentry,
-      what: 失敗の知らせ(docs/guides/monitoring.md),
-      monthly_jpy: null,
-      category: other,
-      bet: core,
-      since: 2026-10,
-    }
-  - {
-      name: ドメイン,
-      what: 画面と API のドメイン(年額を12で割る),
-      monthly_jpy: null,
-      category: other,
-      bet: core,
-      since: 2026-10,
-    }
+  - { name: Claude(席), what: Claude Code・Claude の席(人数分), monthly_jpy: null, category: ai, bet: core, since: 2026-10 }
+  - { name: Sentry, what: 失敗の知らせ(docs/guides/monitoring.md), monthly_jpy: null, category: other, bet: core, since: 2026-10 }
+  - { name: ドメイン, what: 画面と API のドメイン(年額を12で割る), monthly_jpy: null, category: other, bet: core, since: 2026-10 }

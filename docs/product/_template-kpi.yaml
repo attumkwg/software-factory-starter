@@ -24,12 +24,7 @@ inputs:
     name: "<例: 使い始めた組織の 4週後の継続率>"
     persona: P-1
     why: "<北極星をどう動かすか>"
-    measure:
-      {
-        how: usage,
-        feature: "<機能フラグの名前>",
-        metric: "<例: 4週後の継続率(usage-report の continued)>",
-      }
+    measure: { how: usage, feature: "<機能フラグの名前>", metric: "<例: 4週後の継続率(usage-report の continued)>" }
     unit: "%"
     target: { value: 60, by: YYYY-MM-DD }
     status: 仮説

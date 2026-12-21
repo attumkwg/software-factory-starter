@@ -116,16 +116,7 @@ vendors:
         data: [internal]
         note: フローログ(IP と通信の量。中身は無い)
       - name: IAM・KMS・Secrets Manager・ACM(鍵と権限)
-        terraform:
-          [
-            aws_iam_*,
-            aws_kms_*,
-            aws_secretsmanager_*,
-            aws_acm_*,
-            aws_caller_identity,
-            aws_region,
-            aws_partition,
-          ]
+        terraform: [aws_iam_*, aws_kms_*, aws_secretsmanager_*, aws_acm_*, aws_caller_identity, aws_region, aws_partition]
         data: [internal]
         note: KMS は要配慮の組織ごとのデータ鍵も包む(modules/sensitive-data。SDK @aws-sdk/client-kms)。渡すのは組織の ID(文脈)とデータ鍵だけで、要配慮の値は渡さない
       - name: Route 53(DNS・外形監視)
@@ -331,3 +322,4 @@ service_packages:
   - "@intercom/*"
   - "@hubspot/*"
   - "@notionhq/*"
+

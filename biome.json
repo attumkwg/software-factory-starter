@@ -134,6 +134,11 @@
       "enabled": false
     }
   },
+  "yaml": {
+    "formatter": {
+      "enabled": false
+    }
+  },
   "assist": {
     "enabled": true,
     "actions": {
