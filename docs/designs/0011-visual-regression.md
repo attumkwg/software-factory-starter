@@ -81,7 +81,7 @@ flowchart LR
 | 利用者 | `pwuser`(root で動かさない)・`init: true` | Playwright の Docker の使い方どおり |
 | 見張り | 3100 に TCP でつながるか(Node の1行)。`docker compose … up -d --wait` で待てる | |
 
-Playwright の版は3か所(`apps/web/package.json` の `@playwright/test`・イメージのタグ・起動のコマンド)にある。**ずれると単体テスト(`e2e/vrt/versions.test.ts`)が落ちる**。Renovate は `playwright` の名前の付く物を1本の PR にまとめ、起動のコマンドの版も上げる(`renovate.json` の customManagers)。
+Playwright の版は4か所(`apps/web/package.json` の `@playwright/test`・イメージのタグ・起動のコマンド・`.devcontainer/Dockerfile` のブラウザを入れるコマンド)にある。**ずれると単体テスト(`e2e/vrt/versions.test.ts`)が落ちる**。Renovate は `playwright` の名前の付く物を1本の PR にまとめ、起動のコマンドと devcontainer のコマンドの版も上げる(`renovate.json` の customManagers)。
 
 ### 5.2 設定(`apps/web/playwright.vrt.config.ts`)
 
@@ -155,7 +155,7 @@ Playwright の版は3か所(`apps/web/package.json` の `@playwright/test`・イ
 | フォークではコメントしない | 5.4 の `comment` の `if` | (手で確かめる: ワークフローの `if` の条件。形は CI の zizmor・actionlint が見る) |
 | 違えば CI が落ちる | 5.2(`maxDiffPixels: 0`・`updateSnapshots: none`)・5.4 の 6 | (手で確かめる: 手元で基準の1枚を別の画面の画像に差し替え、落ちること・差分の3枚とコメントの本文が出ることを確かめた) |
 | 違ったときに3枚の画像を開ける | 5.4 の 5・5.5 | `apps/web/e2e/vrt/report.test.ts`「違う画面…」 |
-| 手元と CI で同じ画像 | 5.1・ADR 0024 | `apps/web/e2e/vrt/versions.test.ts`(ブラウザの版が3か所でそろう)・手元(Windows)で続けて3回撮って同じ・手元で撮った基準で CI が通る(この PR) |
+| 手元と CI で同じ画像 | 5.1・ADR 0024 | `apps/web/e2e/vrt/versions.test.ts`(ブラウザの版が4か所でそろう)・手元(Windows)で続けて3回撮って同じ・手元で撮った基準で CI が通る(この PR) |
 | 基準は明示したときだけ変わる | 5.2・5.4 の 3 と 6 | `apps/web/e2e/vrt/report.test.ts`「ラベルで撮り直した…」 |
 | ふつうの E2E は今までどおり | 1・5.2(別の設定) | (手で確かめる: `playwright.config.ts` の `testIgnore` で VRT を外し、CI の `e2e` が今までどおり通る) |
 | `/design-system` に部品が種類ごとに並ぶ | 3・`pages/DesignSystemPage.tsx` | E2E `apps/web/e2e/design-system.spec.ts` |
