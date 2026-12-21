@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # クラウドの Claude Code(Slack から頼んだ作業が動く所)の環境の「準備の手順」に貼る物(docs/guides/slack.md の 🧍)。
 # 何度流しても同じ。できない物は止めずに書き出し、最後に「何が動くか」を1行ずつ出す(AI がそれを見て、流すテストを決める)。
-#   Node 24(.node-version)・pnpm(packageManager)・依存・Docker(結合テストの testcontainers と E2E)
+#   Node 26(.node-version)・pnpm(packageManager)・依存・Docker(結合テストの testcontainers と E2E)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 want=$(sed 's/^v//' .node-version)
 
-# Node: クラウドの既定は 22 まで。24 が無ければ nvm か n で入れる(nodejs.org に出られる網のときだけ)
+# Node: クラウドの既定は 22 まで。26 が無ければ nvm か n で入れる(nodejs.org に出られる網のときだけ)
 if [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null)" != "${want%%.*}" ]; then
   if [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
     # shellcheck disable=SC1091

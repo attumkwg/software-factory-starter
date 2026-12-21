@@ -7,7 +7,7 @@ await build({
   bundle: true,
   platform: "node",
   format: "esm",
-  target: "node24",
+  target: "node26",
   sourcemap: true,
   // pg の任意のネイティブ版は使わない
   external: ["pg-native"],

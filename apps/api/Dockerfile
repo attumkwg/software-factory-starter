@@ -3,7 +3,7 @@
 # 1つのイメージで API と移行(cli.js migrate)をまかなう。本番もプレビューも同じイメージ。
 # 画面は別のイメージ(apps/web/Dockerfile)。
 
-FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS build
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 # 外への通信を絞った devcontainer の中で作るとき、corepack と pnpm(Node の fetch)にプロキシを使わせる。
 # 空のとき(CI・本番)は何も変わらない(docs/designs/0057-ai-egress.md の 5 ①)
 ARG NODE_USE_ENV_PROXY
@@ -26,7 +26,7 @@ COPY apps/api apps/api
 RUN pnpm --filter @app/api build
 
 # 実行用: シェルもパッケージ管理も無い distroless(攻撃面と Trivy の指摘を減らす)。root では動かさない。
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661
 WORKDIR /app
 # Aurora へは TLS で、証明書も確かめる(sslmode=verify-full)。RDS の CA を Node に足す
 ADD --chmod=644 https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /etc/ssl/certs/rds-global-bundle.pem

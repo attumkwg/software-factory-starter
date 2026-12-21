@@ -226,7 +226,7 @@ describe("大きい組織の書き出し(中身と流し方)", () => {
     });
     expect(res.status).toBe(200);
     expect(res.headers.get("content-encoding")).toBe("gzip");
-    const body = (res.body as ReadableStream<Uint8Array>).pipeThrough(
+    const body = (res.body as ReadableStream<Uint8Array<ArrayBuffer>>).pipeThrough(
       new DecompressionStream("gzip"),
     );
     const data = (await new Response(body).json()) as ExportData;

@@ -69,7 +69,7 @@
 
 ## 🚀 手元での動かし方
 
-前提: **Node.js 24(LTS)**・Docker。pnpm は Node に入っている corepack で入る。
+前提: **Node.js 26(LTS)**・Docker。pnpm は Node に入っている corepack で入る。
 
 ```bash
 corepack enable

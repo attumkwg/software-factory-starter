@@ -1,4 +1,4 @@
-import { createPublicKey, type JsonWebKey, randomUUID, verify } from "node:crypto";
+import { createPublicKey, randomUUID, verify, type webcrypto } from "node:crypto";
 import {
   AdminConfirmSignUpCommand,
   AdminDeleteUserCommand,
@@ -143,7 +143,7 @@ export async function verifiedClaims(idToken: string): Promise<Record<string, un
   const [h = "", p = "", s = ""] = idToken.split(".");
   const header = JSON.parse(Buffer.from(h, "base64url").toString()) as { kid: string; alg: string };
   const { keys } = (await (await fetch(`${issuer}/.well-known/jwks.json`)).json()) as {
-    keys: (JsonWebKey & { kid: string })[];
+    keys: (webcrypto.JsonWebKey & { kid: string })[];
   };
   const jwk = keys.find((k) => k.kid === header.kid);
   expect(jwk, "公開鍵の一覧に kid がある").toBeDefined();
@@ -151,7 +151,7 @@ export async function verifiedClaims(idToken: string): Promise<Record<string, un
   const ok = verify(
     "sha256",
     Buffer.from(`${h}.${p}`),
-    createPublicKey({ key: jwk as JsonWebKey, format: "jwk" }),
+    createPublicKey({ key: jwk as webcrypto.JsonWebKey, format: "jwk" }),
     Buffer.from(s, "base64url"),
   );
   expect(ok, "署名が合う").toBe(true);

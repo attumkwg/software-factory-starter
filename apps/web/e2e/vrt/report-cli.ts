@@ -1,4 +1,4 @@
-// PR のコメントの本文を作って標準出力に出す(.github/workflows/vrt.yml から。Node 24 がそのまま TS を読む)。
+// PR のコメントの本文を作って標準出力に出す(.github/workflows/vrt.yml から。Node 26 がそのまま TS を読む)。
 //   VRT_MODE=compare|update  VRT_PASSED=true|false  HEAD_SHA=<PR の先頭の commit>
 //   GITHUB_REPOSITORY・GITHUB_RUN_ID・GITHUB_SERVER_URL は Actions が入れる
 // apps/web で動かす(test-results-vrt を読み、撮り直したときは git で変わった基準を見る)
