@@ -19,7 +19,7 @@ import { staticTenantCredentials } from "../../src/storage/tenant-credentials.ts
 
 // 版とダイジェストを固定する。docker-compose の files と同じ版・同じダイジェスト(Renovate が1本の PR で両方を上げる。renovate.json の customManagers)
 const OBJECT_STORE_IMAGE =
-  "rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c";
+  "rustfs/rustfs:1.1.0@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620";
 const KEYS = { accessKeyId: "rustfs-test", secretAccessKey: "rustfs-test-secret" };
 const BUCKET = "files-test";
 
