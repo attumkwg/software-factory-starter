@@ -23,7 +23,7 @@
    - prod の承認する人: 🧍 1人の間は自分(流した人)・**自分の承認を許す**(止めると、自分でマージしたデプロイを誰も承認できない。承認は「本番に出す前に一度止まって見る」一手間)。👥 人が増えたら2人以上にして自分の承認を止める。🔒 非公開のリポジトリでは、Pro / Team でも承認する人を置けない(公開か Enterprise だけ)
    - 秘密の値は人が画面で: `claude` に `ANTHROPIC_API_KEY`(claude.yml)・`zap` に `ZAP_SCAN_USERNAME`・`ZAP_SCAN_PASSWORD`(zap-api-scan.yml)。下の 3. の表
 4. **Renovate**(人が画面で): https://github.com/apps/renovate → Install(入っていれば Configure)→ 自分のアカウント → 「Only select repositories」でこのリポジトリだけ → Install。Mend の画面に移ったら GitHub でサインインして規約に同意する
-   - `renovate.json` があるので、最初の設定の PR は出ずにそのまま動く。更新の PR は毎週月曜の朝9時前に最大5本(出てから3日たった版だけ)。脆弱性の直しはいつでも。自動マージはしない
+   - `renovate.json` があるので、最初の設定の PR は出ずにそのまま動く。大きい版でない更新は、毎週月曜の朝9時前に1本にまとまり、必須のチェックが全部緑なら Renovate が自動でマージする(Playwright・CI とインフラの更新・ロックファイルの見直しは別の1本で、人がマージする)。大きい版は Dependency Dashboard で承認したときだけ1つずつ。脆弱性の直しはいつでも([ADR 0095](../adr/0095-renovate-weekly-automerge.md))。リポジトリの設定の「自動マージを使える」が要る
    - 大きい版は PR にならず、Dependency Dashboard の Issue の「Pending Approval」に並ぶ。上げるときにチェックを入れる(Node と Postgres は PR の本文の ⚠️ のとおり、Renovate が読めない所も同じ PR で直す)
    - Mend の画面(https://developer.mend.io)でリポジトリの Mode が「Silent」だと、動いても PR も Dependency Dashboard も出ない。入れた後に Dashboard の Issue が出なければ、Settings で Silent を外す
 5. **Secret scanning と push 保護**(秘密を含む push をその場で止める): 🌐 公開なら無料でオン。🔒 非公開は有料(GitHub Secret Protection)なのでセットアップは飛ばし、CI の gitleaks で代える。CI の gitleaks はどちらでも外さない(履歴の全部を毎回見る・`.gitleaksignore` で理由つきに除外できる)

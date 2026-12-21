@@ -9,8 +9,8 @@
   ],
   "timezone": "Asia/Tokyo",
   "schedule": ["before 9am on monday"],
-  "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
   "labels": ["dependencies"],
   "ignorePaths": [
     "**/node_modules/**",
@@ -96,18 +96,26 @@
       "depNameTemplate": "playwright",
       "datasourceTemplate": "npm",
       "versioningTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "description": "開発環境(.devcontainer/Dockerfile の `npx -y playwright@1.2.3 install`)で入れる E2E のブラウザ。@playwright/test と同じ版にそろえる(apps/web/e2e/vrt/versions.test.ts が見張る)",
+      "managerFilePatterns": ["/^\\.devcontainer/Dockerfile$/"],
+      "matchStrings": ["npx -y playwright@(?<currentValue>\\d+\\.\\d+\\.\\d+) "],
+      "depNameTemplate": "playwright",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "npm"
     }
   ],
   "packageRules": [
     {
-      "description": "開発用の依存の小さい更新はまとめて1本(危険度: 低)",
+      "description": "開発用の依存の小さい更新は危険度: 低(PR は下の「大きい版でない更新」の1本にまとまる)",
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "dev dependencies (minor/patch)",
       "addLabels": ["risk:low"]
     },
     {
-      "description": "本番で動く依存は1つずつ(危険度: 中)",
+      "description": "本番で動く依存は危険度: 中(小さい版・パッチは下の1本にまとまる。大きい版は1つずつ)",
       "matchDepTypes": ["dependencies"],
       "addLabels": ["risk:medium"]
     },
@@ -185,13 +193,41 @@
       ]
     },
     {
-      "description": "Playwright は3か所(apps/web の @playwright/test・docker-compose.vrt.yml のイメージのタグと playwright@)を1本にまとめる。版が違うと VRT のブラウザにつながらない。上げたら pnpm vrt:update で基準を撮り直す(Chromium が変わると描き方が少し変わる)",
+      "description": "大きい版でない更新(小さい版・パッチ・ダイジェスト・固定)は、毎週月曜の朝にまとめて1本にし(認証・暗号・DB の依存も入る。CI・インフラは下で外す)、必須のチェックが全部緑なら Renovate が自動でマージする(ADR 0095)。上の「1本にまとめる」決まり(Postgres・RustFS・Mailpit・Node など)は、この1本の中でそろう",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-non-major",
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "CI の設定(Actions・ワークフローの道具のイメージ・TF_VERSION など)・Terraform・Dockerfile の土台・開発環境の更新は、まとめの1本から外して別の1本にし、自動マージしない(ADR 0095)。Action のタグの乗っ取りで秘密が漏れると戻せない。Terraform は plan が手動なので、plan を流してから人がマージする",
+      "matchFileNames": [".github/**", "infra/**", "**/Dockerfile", ".devcontainer/**"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "ci and infra (non-major)",
+      "groupSlug": "ci-infra-non-major",
+      "automerge": false,
+      "prBodyNotes": [
+        "⚠️ 自動マージしない(ADR 0095)。Action・道具のイメージの変更履歴を見る。Terraform に触るときは Terraform plan(手動)を流してからマージする"
+      ]
+    },
+    {
+      "description": "Node.js の本体は .node-version と Dockerfile の両方にあるので、CI とインフラの1本にそろえる(まとめの1本と分かれないように)",
+      "matchPackageNames": ["node"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "ci and infra (non-major)",
+      "groupSlug": "ci-infra-non-major",
+      "automerge": false
+    },
+    {
+      "description": "Playwright は、まとめの1本から外して自動マージもしない(VRT の基準を撮り直すまで「見た目の比べ」が落ちる)。3か所(apps/web の @playwright/test・docker-compose.vrt.yml のイメージのタグと playwright@)を1本にまとめる。版が違うと VRT のブラウザにつながらない。上げたら pnpm vrt:update で基準を撮り直す(Chromium が変わると描き方が少し変わる)",
       "matchPackageNames": ["@playwright/test", "playwright", "mcr.microsoft.com/playwright"],
       "groupName": "playwright",
+      "automerge": false,
       "prBodyNotes": [
         "⚠️ 同じ PR で `pnpm vrt:update` を流し、変わった基準の画像を見てからコミットする(docs/guides/vrt.md)"
       ]
     }
   ],
-  "vulnerabilityAlerts": { "labels": ["security"], "minimumReleaseAge": null }
+  "vulnerabilityAlerts": { "labels": ["security"], "automerge": true }
 }

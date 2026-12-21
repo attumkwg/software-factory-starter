@@ -37,7 +37,7 @@ labels:
     meaning: 変えたファイルが全部、文書かテストの PR
     who: 自動(labeler)。不具合の Issue には /report-bug が見込みで付ける
     when: PR を開いた・push したとき
-    action: CI が緑なら、ルールセットの承認の数どおりにマージ(1人の間は0人・人が増えて1にしたら1人。自動マージは無い。最初の1〜2か月は中身も見て、AI の見逃しを数える)
+    action: CI が緑なら、ルールセットの承認の数どおりにマージ(1人の間は0人・人が増えて1にしたら1人。自動マージは無い。例外は Renovate の毎週のまとめの1本で ADR 0095。最初の1〜2か月は中身も見て、AI の見逃しを数える)
     used_by: .github/labeler.yml・/report-bug
 
   - name: tests:weakened
@@ -135,8 +135,8 @@ labels:
     group: 依存の更新
     meaning: 部品(ライブラリ・Action・イメージ)の版を上げる PR
     who: 自動(Renovate。renovate.json)
-    when: 更新の PR が出たとき(毎週月曜の朝・最大5本)
-    action: CI が緑で危険度「低」なら、承認の数どおりに人がまとめてマージ(自動マージは入れていない)。大きい版は Dependency Dashboard の Issue で承認してから
+    when: 更新の PR が出たとき(毎週月曜の朝。大きい版でない更新は1本にまとまる)
+    action: 大きい版でない更新のまとめの1本は、必須のチェックが全部緑なら Renovate が自動でマージ(ADR 0095)。Playwright・CI とインフラ・ロックファイルの見直しは別の1本で人がマージ。まとめの1本が赤なら、直しは別の PR で main に(Renovate の枝に push しない)。大きい版は Dependency Dashboard の Issue で承認してから、1つずつ人がマージ
     used_by: renovate.json
   - name: security
     color: b60205
@@ -145,7 +145,7 @@ labels:
     meaning: 既知の脆弱性を直すための依存の更新の PR
     who: 自動(Renovate の脆弱性の直し)
     when: 直った版が出たとき(いつでも。待たない)
-    action: 先にマージする。届くか・ほかに要る直しがあるかは /cve で
+    action: 必須のチェックが緑なら Renovate が自動でマージ(いつでも。ADR 0095)。届くか・ほかに要る直しがあるかは /cve で
     used_by: renovate.json(脆弱性の直し)
 
   # ── 点検の知らせ(キットから作ったリポジトリだけ)──

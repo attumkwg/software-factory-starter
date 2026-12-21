@@ -66,7 +66,7 @@
 | 中 | ふつうの機能・不具合の修正 | 1人 | 「人に判断してほしい所」と、受け入れ条件どおりか |
 | 高 | 認証・認可・権限の表・移行・infra・CI | 2人 | 権限の表の差分・移行の段階・Terraform の plan |
 
-- 承認の数はルールセットで全部の PR に同じ(`.github/setup.yml` の `required_approvals`)。「低」だけ0人にはならず、自動マージも入れていない([concepts/line.md](concepts/line.md) の 5)。
+- 承認の数はルールセットで全部の PR に同じ(`.github/setup.yml` の `required_approvals`)。「低」だけ0人にはならず、自動マージも入れていない(例外は Renovate の毎週のまとめの1本。[ADR 0095](adr/0095-renovate-weekly-automerge.md)。[concepts/line.md](concepts/line.md) の 5)。
 
 レビューの進め方(PMF 前は手で):
 
