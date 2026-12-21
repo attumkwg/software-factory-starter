@@ -96,7 +96,7 @@ Renovate の PR・`/cve` が出す「上げる」PR で、マージの前に確�
 | ほかの本番の依存 | — | 中(`renovate.json` のとおり) |
 | 開発用の依存の小さい更新 | — | 低(`renovate.json` のとおり) |
 
-- `renovate.json` は大きい版だけを `risk:high` にする。**上の5つは小さい版でも「高」として見る**(PR の危険度の欄を「高」にし、人が2人で見る)。
+- `renovate.json` は大きい版だけを `risk:high` にする。上の5つの大きい版・人や AI が手で上げる PR は「高」として見る(PR の危険度の欄を「高」にし、人が2人で見る)。**小さい版は、Renovate の毎週のまとめの1本で、緑なら自動で入る**(持ち主の決定。[ADR 0095](../adr/0095-renovate-weekly-automerge.md))。
 - 確かめること:
   - 変更履歴(リリースノート)に、セキュリティ・既定の値の変更・壊れる変更が無いか。
   - `pnpm test` と `pnpm test:integration`(認証・Cookie・RLS・2社のテストが通るか)。画面の依存なら `pnpm test:e2e` も。
