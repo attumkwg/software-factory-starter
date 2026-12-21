@@ -1,6 +1,6 @@
 # 人も AI も同じ開発環境。外への通信は許可リストのプロキシだけ(docs/designs/0057-ai-egress.md の 5 ①・ADR 0068)。
 # 絞りは起動のたびに egress/egress-up.sh(root)が入れる。ここでは、絞った後に要らなくなる物を先に入れておく。
-FROM mcr.microsoft.com/devcontainers/typescript-node:26-bookworm
+FROM mcr.microsoft.com/devcontainers/typescript-node:26-bookworm@sha256:37a0de6c51d0154ff7035b7471780b379286637207359e1b852704891452bdbd
 
 # 許可リストのプロキシと、firewall の道具
 RUN apt-get update \
