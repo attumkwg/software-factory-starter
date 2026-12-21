@@ -10,7 +10,7 @@
 |---|---|---|---|
 | ALB | Caddy(`/api/*` を API へ・それ以外を画面へ) | `docker compose up` | 証明書・WAF・ヘッダーの細かい扱い |
 | ECS Fargate・Service Connect | docker compose(同じイメージ・サービス名で呼ぶ) | 同上 | タスクの入れ替え・ヘルスチェックの間隔 |
-| Aurora PostgreSQL | postgres:17 のコンテナ | 同上(テストは Testcontainers) | 本物の切り替え(フェイルオーバー)。手元はコンテナの再起動で代える |
+| Aurora PostgreSQL | postgres:19 のコンテナ(Aurora の `engine_version` は 17 のまま。大きい版が手元の方が先に進んでいる。下の注) | 同上(テストは Testcontainers) | 本物の切り替え(フェイルオーバー)。手元はコンテナの再起動で代える。19 で入った機能を使うと Aurora 17 では動かない |
 | Secrets Manager | compose の環境変数(手元専用の値) | 同上 | 秘密の取り出しの権限(IAM) |
 | CloudWatch Logs | 標準出力の JSON | `docker compose logs api` | Logs Insights での探し方 |
 | Cognito | ふだんは**開発用ログイン**(メールだけ)。登録・ログイン・二段階認証・再設定を確かめるときは**偽物の Cognito**(`packages/fake-cognito`)。確認コードのメールは Postfix → Mailpit | `docker compose -f docker-compose.yml -f docker-compose.cognito.yml up --build -d` | SES から届くか・迷惑メールの判定。偽物とのずれは**契約テスト**を stg の本物に流して確かめる(いまは手動。有効にすると週1回) |
@@ -18,6 +18,9 @@
 | KMS(要配慮個人情報のデータ鍵を包む。ADR 0029) | コードに書いた包み鍵(`apps/api/src/sensitive/key-wrapper.ts` の `localKeyWrapper`。秘密ではない)。`SENSITIVE_KMS_KEY_ID` を入れない | `docker compose up`(`SENSITIVE_DATABASE_URL` は compose にある) | 鍵のポリシー・文脈の条件・CloudTrail の記録・鍵の利用のアラーム。stg・prod では手元の包み鍵で起動しない(`config.ts`)。KMS への渡し方は単体テストが偽物の KMS で確かめる |
 | S3(写真・ファイルの置き場。docs/specs/0072-file-storage.md) | **RustFS**(S3 互換・Apache-2.0)のコンテナ `files`。置き場は `files-init`(`dist/cli.js files-local-bucket`)が版を残す設定で作る。API は `files:9000`、ブラウザは `localhost:9000` で届く(署名に入るので、URL はブラウザから届く方で作る)。結合テスト `files-object-store.int.test.ts` も同じ版を Testcontainers で動かす | `docker compose up` | **組織ごとに絞る権限(STS のセッションのポリシー)**は効かない(固定の鍵)。中身はポリシーの単体テスト・効き目は stg(docs/runbooks/file-storage.md の 1)。KMS・ライフサイクル(1日・30日で消える)・CloudTrail も無い。MinIO は公式のイメージの配布をやめたので使わない(設計書 0072 の 11) |
 | SQS・ElastiCache(入れるとき) | ElasticMQ・Valkey のコンテナ | 入れるときに足す | 権限(IAM)・暗号化(KMS) |
+
+> **Postgres の大きい版のずれ**(2026-12-21 から): 手元の compose と結合テストは **19**、本番の Aurora(`infra/terraform/modules/aurora` の `engine_version`)とプレビュー環境のコンテナ(`infra/terraform/modules/preview-env` の既定)は **17** のまま。Aurora にはまだつながないので、持ち主の判断で手元だけ先に上げた(「つなぐ予定が無いので Docker で動くなら上げたい」)。**18・19 で入った書き方(関数・構文・設定)は使わない**(Aurora 17 で動かない)。Aurora を立てる・つなぐ前に、Aurora の版を上げるか、手元を Aurora の版に戻すかを決める。
+> 17 → 19 で、手元の DB のボリュームは `db-data` から `db-data-19` に変わった(19 は 17 のデータを読めず、18 からのイメージはデータを `/var/lib/postgresql` の下に置く)。上げた後の最初の `docker compose up -d db` は空の DB から始まるので、`pnpm db:migrate && pnpm db:seed` をやり直す。前の `db-data` は残る(要らなければ `docker volume rm software-factory-starter_db-data`)。
 
 ## 手元では再現できないもの
 
