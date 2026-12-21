@@ -96,11 +96,11 @@ Renovate の PR・`/cve` が出す「上げる」PR で、マージの前に確�
 | ほかの本番の依存 | — | 中(`renovate.json` のとおり) |
 | 開発用の依存の小さい更新 | — | 低(`renovate.json` のとおり) |
 
-- `renovate.json` は大きい版だけを `risk:high` にする。**上の5つは小さい版でも「高」として見る**(PR の危険度の欄を「高」にし、人が2人で見る)。
+- `renovate.json` は大きい版だけを `risk:high` にする。上の5つの大きい版・人や AI が手で上げる PR は「高」として見る(PR の危険度の欄を「高」にし、人が2人で見る)。**小さい版は、Renovate の毎週のまとめの1本で、緑なら自動で入る**(持ち主の決定。[ADR 0095](../adr/0095-renovate-weekly-automerge.md))。
 - 確かめること:
   - 変更履歴(リリースノート)に、セキュリティ・既定の値の変更・壊れる変更が無いか。
   - `pnpm test` と `pnpm test:integration`(認証・Cookie・RLS・2社のテストが通るか)。画面の依存なら `pnpm test:e2e` も。
   - `pnpm why <名前> -r` で、同じ依存の古い版が残っていないか(残っていれば 5 の 2)。
-  - 公開から日が浅い版を入れていないか(`pnpm-workspace.yaml` の `minimumReleaseAge`。緊急で外すなら理由を PR に)。
+  - 公開から日が浅い版か(公開から待つ決まりは [ADR 0095](../adr/0095-renovate-weekly-automerge.md) でやめた)。乗っ取られた版が出たと分かったら、その版を飛ばす(`renovate.json` の `allowedVersions` か、`package.json` で前の版に固定)。
   - 前の版より出どころの証明(provenance)が落ちていないか(`npm view <名前>@<版> dist.attestations`)。落ちていれば、同じ中身で証明の付いた版を待つか、落ちた事実を PR に書く。
   - 上の5つの下の間接の依存(例: `@tanstack/react-start` の下の `seroval`)も、同じく「高」として見る。
