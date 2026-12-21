@@ -16,7 +16,7 @@
     "@sentry/node": "11.28.0"
   },
   "devDependencies": {
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "vitest": "5.1.2"
   }
 }

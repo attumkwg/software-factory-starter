@@ -22,14 +22,14 @@
 
 ## ① 手元で動かす
 
-要るもの: **Node.js 24**(版の切り替えは mise などで。使う版は `.node-version` に書いてある)・**Docker**。
+要るもの: **Node.js 26**(版の切り替えは mise などで。使う版は `.node-version` に書いてある)・**Docker**。
 
 ```bash
 git clone https://github.com/attumkwg/software-factory-starter my-product && cd my-product
 ```
 
 ```bash
-corepack enable
+npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 ```
 
 ```bash
