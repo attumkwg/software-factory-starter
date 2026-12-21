@@ -21,7 +21,11 @@ inputs:
     name: 期限の前日の夕方までに、現場が更新済みだった割合
     persona: P-9
     why: 予告の材料。古い表のせいで事務が責められなくなる(P-9・P-1)
-    measure: { how: manual, source: 朝のまとめを作るときに、載った期限つきタスクのうち前日 18:30 以降〜当日朝までに更新があった件の割合(組織ごと) }
+    measure:
+      {
+        how: manual,
+        source: 朝のまとめを作るときに、載った期限つきタスクのうち前日 18:30 以降〜当日朝までに更新があった件の割合(組織ごと),
+      }
     unit: "%"
     status: 仮説
     council: docs/product/councils/2026-10-28-kpi.md
@@ -57,7 +61,11 @@ watch:
   - id: K-4
     name: 4週後も使っている組織の割合
     persona: P-10
-    measure: { how: manual, source: 契約開始から28日目の前後7日に、2人以上が更新した組織の数 ÷ その月に始めた組織の数 }
+    measure:
+      {
+        how: manual,
+        source: 契約開始から28日目の前後7日に、2人以上が更新した組織の数 ÷ その月に始めた組織の数,
+      }
     unit: "%"
     status: 仮説
     council: docs/product/councils/2026-10-28-kpi.md
@@ -106,8 +114,22 @@ watch:
 
 # 合議の見込み(足すだけ)。合議の 5 の見込みの幅を写し、期限の後に records と比べて当たり外れを出す(pnpm kpi)
 forecasts:
-  - { date: 2026-10-28, kpi: K-1, council: docs/product/councils/2026-10-28-kpi.md, low: 50, high: 80, by: 2026-12-31 }
-  - { date: 2026-10-28, kpi: K-2, council: docs/product/councils/2026-10-28-kpi.md, low: 60, high: 90, by: 2026-12-31 }
+  - {
+      date: 2026-10-28,
+      kpi: K-1,
+      council: docs/product/councils/2026-10-28-kpi.md,
+      low: 50,
+      high: 80,
+      by: 2026-12-31,
+    }
+  - {
+      date: 2026-10-28,
+      kpi: K-2,
+      council: docs/product/councils/2026-10-28-kpi.md,
+      low: 60,
+      high: 90,
+      by: 2026-12-31,
+    }
 
 # 値の記録(足すだけ。毎週の手順と /bet の結果で1行)。金額の指標(money: true)は value を書かずに reached だけ
 records: []

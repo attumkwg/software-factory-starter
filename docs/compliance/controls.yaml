@@ -397,7 +397,12 @@ controls:
     applies: true
     why: 他社のデータを見せない・権限の外の物を見せない
     how: テナントの分離(RLS)・権限の表と2社のテスト・サポートの代理ログインは期限と記録つき
-    refs: [docs/adr/0001-shared-tables-with-rls.md, docs/authz/matrix.yaml, docs/adr/0014-support-access.md]
+    refs:
+      [
+        docs/adr/0001-shared-tables-with-rls.md,
+        docs/authz/matrix.yaml,
+        docs/adr/0014-support-access.md,
+      ]
   - id: A.8.4
     name: ソースコードへのアクセス
     applies: true

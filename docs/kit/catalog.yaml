@@ -112,17 +112,38 @@ presets:
     why: 確かめる前に、大きな会社の情シス向けの部品・人が増えてからの運用の部品まで抱えると、読む量・CI の時間・点検の項目が増えるだけ。後から足せる物だけを外す(雑にしてはいけない所 = 土台は残す。docs/concepts/stages.md の 1)
     later:
       - { id: sso, add_back_when: お客さんの情シスが「会社のアカウントでログイン」を求めたとき }
-      - { id: scim, add_back_when: SSO を足し、お客さんが人の追加と停止を情シスの道具でしたいと言ったとき }
+      - {
+          id: scim,
+          add_back_when: SSO を足し、お客さんが人の追加と停止を情シスの道具でしたいと言ったとき,
+        }
       - { id: ip-allowlist, add_back_when: お客さんが「社内のネットワークからだけ」を求めたとき }
-      - { id: audit-export, add_back_when: お客さんが監査ログを自分の道具(SIEM)に取り込みたいと言ったとき }
-      - { id: certification-prep, add_back_when: P マーク・ISMS・SOC 2 を取ると決めたとき(/tailor の certification) }
-      - { id: on-call, add_back_when: お金をもらうお客さんが付き、夜中に止まると困るとき(当番を回せる人が2人になったとき) }
+      - {
+          id: audit-export,
+          add_back_when: お客さんが監査ログを自分の道具(SIEM)に取り込みたいと言ったとき,
+        }
+      - {
+          id: certification-prep,
+          add_back_when: P マーク・ISMS・SOC 2 を取ると決めたとき(/tailor の certification),
+        }
+      - {
+          id: on-call,
+          add_back_when: お金をもらうお客さんが付き、夜中に止まると困るとき(当番を回せる人が2人になったとき),
+        }
       - { id: ledger, add_back_when: 税理士に資産と費用を分けた表を渡すとき }
-      - { id: cost-dashboard, add_back_when: AWS と SaaS の月の費用が見積もりから外れ始めたとき・賭けごとの損益を出したいとき }
-      - { id: security-questionnaire, add_back_when: 大きな会社からセキュリティの質問票が届いたとき }
+      - {
+          id: cost-dashboard,
+          add_back_when: AWS と SaaS の月の費用が見積もりから外れ始めたとき・賭けごとの損益を出したいとき,
+        }
+      - {
+          id: security-questionnaire,
+          add_back_when: 大きな会社からセキュリティの質問票が届いたとき,
+        }
       - { id: sales-kit, add_back_when: 営業がデモ・見積・稟議の資料を毎回作り始めたとき }
       - { id: preview-env, add_back_when: PR が週に10件を超え、stg を1つで回すと待ちが出るとき }
-      - { id: verify-pr, add_back_when: preview-env を足し直したとき(PR ごとの画面の確認を AI に回したくなったとき。preview-env に頼っている) }
+      - {
+          id: verify-pr,
+          add_back_when: preview-env を足し直したとき(PR ごとの画面の確認を AI に回したくなったとき。preview-env に頼っている),
+        }
 
 # ── 部品の区分 ────────────────────────────────────────────────────────────
 groups:
@@ -154,7 +175,12 @@ parts:
       - 個人情報保護法 23条(安全管理措置)
       - ISMS 8.3(情報へのアクセス制限)
       - SOC 2 CC6.1
-    where: [apps/api/src/db/tenant.ts, apps/api/drizzle/0001_rls.sql, docs/adr/0001-shared-tables-with-rls.md]
+    where:
+      [
+        apps/api/src/db/tenant.ts,
+        apps/api/drizzle/0001_rls.sql,
+        docs/adr/0001-shared-tables-with-rls.md,
+      ]
 
   - id: organizations
     name: 組織と利用者・ロール
@@ -201,7 +227,13 @@ parts:
     law:
       - ISMS 8.5(セキュアな認証)・5.17(認証情報)
       - SOC 2 CC6.1
-    where: [apps/api/src/auth, apps/web/src/pages/LoginPage.tsx, packages/fake-cognito, docs/adr/0007-cognito-login-server-side.md]
+    where:
+      [
+        apps/api/src/auth,
+        apps/web/src/pages/LoginPage.tsx,
+        packages/fake-cognito,
+        docs/adr/0007-cognito-login-server-side.md,
+      ]
 
   - id: secrets
     name: 秘密の扱い
@@ -233,7 +265,12 @@ parts:
     law:
       - ISMS 8.13(情報のバックアップ)・5.30(事業継続のための ICT の備え)
       - SOC 2 A1.2・A1.3
-    where: [infra/terraform/modules/backup, .github/workflows/restore-drill.yml, docs/runbooks/db-restore.md]
+    where:
+      [
+        infra/terraform/modules/backup,
+        .github/workflows/restore-drill.yml,
+        docs/runbooks/db-restore.md,
+      ]
 
   - id: ci-checks
     name: CI の検査
@@ -249,7 +286,20 @@ parts:
     law:
       - ISMS 8.25(セキュアな開発のライフサイクル)・8.28・8.29・8.8(技術的脆弱性の管理)
       - SOC 2 CC8.1・CC7.1
-    where: [.github/workflows/ci.yml, .semgrep/rules.yml, docs/guides/ci-limits.md, scripts/decisions.mjs, scripts/decision-evidence.mjs, .github/workflows/decision-evidence.yml, scripts/test-weakening.mjs, .github/workflows/test-weakening.yml, scripts/adr.mjs, scripts/self-contained.mjs, scripts/gaps.mjs]
+    where:
+      [
+        .github/workflows/ci.yml,
+        .semgrep/rules.yml,
+        docs/guides/ci-limits.md,
+        scripts/decisions.mjs,
+        scripts/decision-evidence.mjs,
+        .github/workflows/decision-evidence.yml,
+        scripts/test-weakening.mjs,
+        .github/workflows/test-weakening.yml,
+        scripts/adr.mjs,
+        scripts/self-contained.mjs,
+        scripts/gaps.mjs,
+      ]
 
   - id: logging
     name: ログの決まり
@@ -296,7 +346,15 @@ parts:
     law:
       - ISMS 8.32(変更管理)
       - SOC 2 CC8.1
-    where: [.claude/hooks/protected-paths.json, .claude/hooks/guard-edit.mjs, .claude/hooks/guard-bash.mjs, .claude/hooks/guard-secrets-out.mjs, scripts/check-guards.mjs, docs/guides/local-guards.md]
+    where:
+      [
+        .claude/hooks/protected-paths.json,
+        .claude/hooks/guard-edit.mjs,
+        .claude/hooks/guard-bash.mjs,
+        .claude/hooks/guard-secrets-out.mjs,
+        scripts/check-guards.mjs,
+        docs/guides/local-guards.md,
+      ]
 
   - id: github-setup
     name: GitHub の一括のセットアップとラベルの一覧
@@ -312,7 +370,16 @@ parts:
     law:
       - ISMS 8.9(構成管理)・8.32(変更管理)
       - SOC 2 CC8.1
-    where: [.github/setup.yml, .github/labels.yml, scripts/setup/run.mjs, scripts/setup/check.mjs, scripts/checkup/adopt-cli.mjs, docs/guides/github-setup.md, docs/adr/0027-setup-before-use-and-kit-role.md]
+    where:
+      [
+        .github/setup.yml,
+        .github/labels.yml,
+        scripts/setup/run.mjs,
+        scripts/setup/check.mjs,
+        scripts/checkup/adopt-cli.mjs,
+        docs/guides/github-setup.md,
+        docs/adr/0027-setup-before-use-and-kit-role.md,
+      ]
 
   - id: throughput
     name: 流量の受け皿(マージキュー・センサーだけで入れる範囲・AI の PR の上限)
@@ -328,7 +395,18 @@ parts:
     law:
       - ISMS 8.32(変更管理)
       - SOC 2 CC8.1
-    where: [docs/guides/throughput.md, .github/scripts/queue-pr.mjs, .github/scripts/queue-pr-lib.mjs, .github/workflows/pr-work.yml, .github/workflows/high-risk-approvals.yml, .github/workflows/decision-evidence.yml, docs/runbooks/move-to-org.md, docs/specs/0095-throughput.md, docs/adr/0094-sensor-only-merge.md]
+    where:
+      [
+        docs/guides/throughput.md,
+        .github/scripts/queue-pr.mjs,
+        .github/scripts/queue-pr-lib.mjs,
+        .github/workflows/pr-work.yml,
+        .github/workflows/high-risk-approvals.yml,
+        .github/workflows/decision-evidence.yml,
+        docs/runbooks/move-to-org.md,
+        docs/specs/0095-throughput.md,
+        docs/adr/0094-sensor-only-merge.md,
+      ]
 
   - id: column-classification
     name: 列の分類表とログ
@@ -385,7 +463,10 @@ parts:
         - { path: apps/api/src/authz/middleware.ts, what: 書き込みの記録(capture)を外す }
         - { path: apps/api/src/export/routes.ts, what: 書き出しから auditEvents を外す }
         - { path: apps/api/src/db/schema.ts, what: audit の表の読み込みを外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から platform.audit_events を外す }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES から platform.audit_events を外す,
+          }
         - { path: apps/web/src/api.ts, what: 監査ログの呼び出しを外す }
         - { path: apps/web/src/pages/SettingsPage.tsx, what: 監査ログへのリンクを外す }
         - { path: packages/shared/src/schemas.ts, what: 監査ログの型は残してよい(足すだけの決まり) }
@@ -425,14 +506,23 @@ parts:
         - apps/web/e2e/support.spec.ts
         - docs/runbooks/support-access.md
       edit:
-        - { path: apps/api/src/app.ts, what: supportGrantRoutes・supportSessionRoutes・supportTenantId を外す }
+        - {
+            path: apps/api/src/app.ts,
+            what: supportGrantRoutes・supportSessionRoutes・supportTenantId を外す,
+          }
         - { path: apps/api/src/authz/policy.ts, what: NOT_DURING_SUPPORT と代理の規則を外す }
         - { path: apps/api/src/auth/session.ts, what: セッションの support の欄を外す }
         - { path: apps/api/src/config.ts, what: SUPPORT_TENANT_ID を外す }
-        - { path: apps/api/src/domains/organizations/schema.ts, what: support_grants・support_sessions の表を外す }
+        - {
+            path: apps/api/src/domains/organizations/schema.ts,
+            what: support_grants・support_sessions の表を外す,
+          }
         - { path: apps/api/src/domains/organizations/index.ts, what: 代理の書き出しを外す }
         - { path: apps/api/src/db/seed.ts, what: 運営の組織と support@ops.test を外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から support の2つを外す }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES から support の2つを外す,
+          }
         - { path: apps/api/src/export/routes.ts, what: 書き出しから supportGrants を外す }
         - { path: apps/web/src/pages/AppHeader.tsx, what: 代理中の帯とリンクを外す }
         - { path: apps/web/src/permissions.ts, what: 代理の判定を外す }
@@ -468,9 +558,18 @@ parts:
         - apps/api/test/unit/create-tenant.test.ts
         - docs/runbooks/tenant-provisioning.md
       edit:
-        - { path: apps/web/e2e/journey.spec.ts, what: 一周の E2E で、2 の段(運営が組織を作る)を、組織を作る別の道に合わせて直す }
-        - { path: apps/api/src/cli.ts, what: create-tenant のコマンドを外す(中身は apps/api/src/tenant-commands.ts の createTenantCommand) }
-        - { path: infra/terraform/envs/prod/main.tf, what: module.applications と app の applications_store を外す(stg も) }
+        - {
+            path: apps/web/e2e/journey.spec.ts,
+            what: 一周の E2E で、2 の段(運営が組織を作る)を、組織を作る別の道に合わせて直す,
+          }
+        - {
+            path: apps/api/src/cli.ts,
+            what: create-tenant のコマンドを外す(中身は apps/api/src/tenant-commands.ts の createTenantCommand),
+          }
+        - {
+            path: infra/terraform/envs/prod/main.tf,
+            what: module.applications と app の applications_store を外す(stg も),
+          }
         - { path: apps/api/package.json, what: "@aws-sdk/client-s3 を外す(ほかで使っていなければ)" }
       docs: [docs/specs/0026-tenant-provisioning.md, docs/adr/0039-tenant-provisioning-command.md]
 
@@ -497,9 +596,15 @@ parts:
         - apps/web/e2e/export.spec.ts
         - docs/runbooks/offboarding.md
       edit:
-        - { path: apps/web/e2e/journey.spec.ts, what: 一周の E2E で、7 の段(書き出し)と 10 の段(解約)を外す }
+        - {
+            path: apps/web/e2e/journey.spec.ts,
+            what: 一周の E2E で、7 の段(書き出し)と 10 の段(解約)を外す,
+          }
         - { path: apps/api/src/app.ts, what: exportRoutes を外す }
-        - { path: apps/api/src/cli.ts, what: delete-tenant のコマンドを外す(中身は apps/api/src/tenant-commands.ts の deleteTenantCommand) }
+        - {
+            path: apps/api/src/cli.ts,
+            what: delete-tenant のコマンドを外す(中身は apps/api/src/tenant-commands.ts の deleteTenantCommand),
+          }
         - { path: apps/web/src/pages/SettingsPage.tsx, what: 書き出しのボタンを外す }
         - { path: CLAUDE.md, what: 「足したら1行」の表の tenant_id の行を消す }
       matrix: [POST /api/exports]
@@ -539,31 +644,73 @@ parts:
         - docs/domain/files
         - docs/runbooks/file-storage.md
       edit:
-        - { path: apps/web/e2e/journey.spec.ts, what: 一周の E2E で、5 の段の写真(作る・上げる・ready を待つ・解約で消えたか)を外す }
-        - { path: packages/shared/src/files.ts, what: 契約は足すだけなので残してよい(使わなくなるだけ) }
+        - {
+            path: apps/web/e2e/journey.spec.ts,
+            what: 一周の E2E で、5 の段の写真(作る・上げる・ready を待つ・解約で消えたか)を外す,
+          }
+        - {
+            path: packages/shared/src/files.ts,
+            what: 契約は足すだけなので残してよい(使わなくなるだけ),
+          }
         - { path: apps/api/src/app.ts, what: fileRoutes と置き場(files)を外す }
         - { path: apps/api/src/index.ts, what: objectStoreFromConfig を外す }
-        - { path: apps/api/src/config.ts, what: FILES_* の設定と、stg・prod で置き場を必須にする決まりを外す }
-        - { path: apps/api/src/outbox/handlers.ts, what: files.file_uploaded・files.file_deleted の受け手を外す(出来事の名前は topics.ts に残す) }
+        - {
+            path: apps/api/src/config.ts,
+            what: FILES_* の設定と、stg・prod で置き場を必須にする決まりを外す,
+          }
+        - {
+            path: apps/api/src/outbox/handlers.ts,
+            what: files.file_uploaded・files.file_deleted の受け手を外す(出来事の名前は topics.ts に残す),
+          }
         - { path: apps/api/src/domains/dependencies.ts, what: files の行を外す }
-        - { path: apps/api/src/domains/tasks/index.ts, what: taskExists を外す(ほかに使っていなければ) }
+        - {
+            path: apps/api/src/domains/tasks/index.ts,
+            what: taskExists を外す(ほかに使っていなければ),
+          }
         - { path: apps/api/src/db/schema.ts, what: files の表の読み込みを外す }
         - { path: apps/api/src/db/classification.ts, what: files.files の行と fileId を外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES の files.files と、置き場を先に消す所を外す }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES の files.files と、置き場を先に消す所を外す,
+          }
         - { path: apps/api/src/tenant-commands.ts, what: delete-tenant が置き場を読む所を外す }
         - { path: apps/api/src/cli.ts, what: files-local-bucket のコマンドを外す }
-        - { path: apps/api/src/export/stream.ts, what: files の書き出しを外す(ExportSchema の files は足すだけなので空の配列を出す) }
-        - { path: apps/api/src/person-data/plan-person-data.ts, what: files.files.uploaded_by を外す }
-        - { path: apps/api/src/authz/policy.ts, what: file:read・file:write・file:delete と5つの API・canTouchFile を外す }
-        - { path: apps/api/src/audit/actions.ts, what: 3つの API を外す(画面の文 file.* は古い記録を読むため残す) }
-        - { path: apps/api/test/integration/authz-matrix.int.test.ts, what: "{fileId} の置き換えを外す" }
-        - { path: apps/api/test/integration/personal-data-logs.int.test.ts, what: 置き場とファイルの目印を外す }
-        - { path: apps/api/test/integration/personal-data-responses.int.test.ts, what: "{fileId} の置き換えとファイルの目印を外す" }
+        - {
+            path: apps/api/src/export/stream.ts,
+            what: files の書き出しを外す(ExportSchema の files は足すだけなので空の配列を出す),
+          }
+        - {
+            path: apps/api/src/person-data/plan-person-data.ts,
+            what: files.files.uploaded_by を外す,
+          }
+        - {
+            path: apps/api/src/authz/policy.ts,
+            what: file:read・file:write・file:delete と5つの API・canTouchFile を外す,
+          }
+        - {
+            path: apps/api/src/audit/actions.ts,
+            what: 3つの API を外す(画面の文 file.* は古い記録を読むため残す),
+          }
+        - {
+            path: apps/api/test/integration/authz-matrix.int.test.ts,
+            what: "{fileId} の置き換えを外す",
+          }
+        - {
+            path: apps/api/test/integration/personal-data-logs.int.test.ts,
+            what: 置き場とファイルの目印を外す,
+          }
+        - {
+            path: apps/api/test/integration/personal-data-responses.int.test.ts,
+            what: "{fileId} の置き換えとファイルの目印を外す",
+          }
         - { path: apps/api/test/helpers/fixtures.ts, what: createFileFixture と既定の置き場を外す }
         - { path: docs/authz/matrix.yaml, what: ファイルの5行を外す }
         - { path: .semgrep/rules.yml, what: file-storage-only-in-module を外す(rules.ts の見本も) }
         - { path: infra/terraform/envs/stg/main.tf, what: module.files と files_environment を外す }
-        - { path: infra/terraform/envs/prod/main.tf, what: module.files と files_environment を外す }
+        - {
+            path: infra/terraform/envs/prod/main.tf,
+            what: module.files と files_environment を外す,
+          }
         - { path: docker-compose.yml, what: files・files-init と API の FILES_* を外す }
         - { path: .tbls.yml, what: files.files の説明を外す }
         - { path: docs/guides/local-environment.md, what: S3 の行を外す }
@@ -575,7 +722,12 @@ parts:
         - POST /api/files/{fileId}/complete
         - DELETE /api/files/{fileId}
       migration: スキーマ files を消す移行を足す(.claude/skills/db-migration。0023 は書き換えない。置き場の中身は先に手順書で消す)
-      docs: [docs/specs/0072-file-storage.md, docs/adr/0079-files-via-signed-urls-under-tenant-prefix.md, docs/adr/0080-uploaded-files-checked-before-shown.md]
+      docs:
+        [
+          docs/specs/0072-file-storage.md,
+          docs/adr/0079-files-via-signed-urls-under-tenant-prefix.md,
+          docs/adr/0080-uploaded-files-checked-before-shown.md,
+        ]
 
   - id: mfa-required
     name: 組織ごとの二段階認証の必須化
@@ -662,14 +814,23 @@ parts:
         - apps/web/src/routes/invitation.tsx
         - apps/web/e2e/invitations.spec.ts
       edit:
-        - { path: apps/web/e2e/journey.spec.ts, what: 一周の E2E で、4 の段(招待)を外し、職人は別の道で足す }
+        - {
+            path: apps/web/e2e/journey.spec.ts,
+            what: 一周の E2E で、4 の段(招待)を外し、職人は別の道で足す,
+          }
         - { path: apps/api/src/app.ts, what: invitationAcceptRoutes と invitationRoutes を外す }
         - { path: apps/api/src/authz/policy.ts, what: invitation:manage と招待の4行を外す }
         - { path: apps/api/src/audit/actions.ts, what: 招待の3つの名前を外す }
         - { path: apps/api/src/outbox/handlers.ts, what: 招待と開通の案内の受け手を外す }
-        - { path: apps/api/src/onboarding/create-tenant.ts, what: 開通の案内のメールを積むのを外す(手順書の文の型で CS が送る) }
+        - {
+            path: apps/api/src/onboarding/create-tenant.ts,
+            what: 開通の案内のメールを積むのを外す(手順書の文の型で CS が送る),
+          }
         - { path: apps/web/src/pages/SettingsPage.tsx, what: 招待の欄を外す }
-        - { path: apps/api/src/domains/organizations/schema.ts, what: invitations の表を外す移行を足す(表は消す移行で) }
+        - {
+            path: apps/api/src/domains/organizations/schema.ts,
+            what: invitations の表を外す移行を足す(表は消す移行で),
+          }
       matrix:
         - GET /api/invitations
         - POST /api/invitations
@@ -700,11 +861,20 @@ parts:
       edit:
         - { path: apps/api/src/domains/organizations/security-routes.ts, what: memberRoutes を外す }
         - { path: apps/api/src/authz/policy.ts, what: member:manage と5行を外す }
-        - { path: apps/api/src/audit/actions.ts, what: member.sign_out・member.role_change・member.disable・member.enable を外す }
+        - {
+            path: apps/api/src/audit/actions.ts,
+            what: member.sign_out・member.role_change・member.disable・member.enable を外す,
+          }
         - { path: apps/web/src/pages/SettingsPage.tsx, what: 組織の人の欄を外す }
         - { path: apps/web/src/api.ts, what: 組織の人の6つの呼び出しを外す }
-        - { path: apps/web/e2e/journey.spec.ts, what: 一周の E2E で、8 の段(人を外す)を「未」の印に戻す }
-        - { path: apps/api/test/integration/organization-domains.int.test.ts, what: 人の一覧と強制ログアウトの describe を外す }
+        - {
+            path: apps/web/e2e/journey.spec.ts,
+            what: 一周の E2E で、8 の段(人を外す)を「未」の印に戻す,
+          }
+        - {
+            path: apps/api/test/integration/organization-domains.int.test.ts,
+            what: 人の一覧と強制ログアウトの describe を外す,
+          }
       matrix:
         - GET /api/organization/members
         - POST /api/organization/members/{memberId}/sign-out
@@ -736,7 +906,10 @@ parts:
       edit:
         - { path: apps/api/src/authz/middleware.ts, what: ipAllowedFor の確かめを外す }
         - { path: apps/api/src/auth/login.ts, what: refuseOutsideIpAllowlist を外す }
-        - { path: apps/api/src/domains/organizations/security-routes.ts, what: ipAllowlistRoutes を外す }
+        - {
+            path: apps/api/src/domains/organizations/security-routes.ts,
+            what: ipAllowlistRoutes を外す,
+          }
         - { path: apps/api/src/authz/policy.ts, what: ip_allowlist:manage と2行を外す }
         - { path: apps/api/src/audit/actions.ts, what: ip_allowlist.update を外す }
         - { path: packages/shared/src/feature-flags.ts, what: ip-allowlist を外す }
@@ -778,20 +951,32 @@ parts:
         - apps/web/src/pages/auth/SsoStep.tsx
         - apps/web/e2e/cognito-sso.spec.ts
       edit:
-        - { path: apps/api/src/domains/organizations/security-routes.ts, what: domainRoutes・ssoRoutes を外す }
+        - {
+            path: apps/api/src/domains/organizations/security-routes.ts,
+            what: domainRoutes・ssoRoutes を外す,
+          }
         - { path: apps/api/src/auth/routes.ts, what: addSsoRoutes を外す }
         - { path: apps/api/src/authz/middleware.ts, what: refuseUntilReady の SSO の2行を外す }
         - { path: apps/api/src/auth/login.ts, what: passwordAllowedIn と finishLogin の via を外す }
         - { path: apps/api/src/cli.ts, what: sso-connect・sso-disconnect を外す }
-        - { path: infra/terraform/envs/stg/cognito.tf, what: OAuth の4行と lifecycle を外す(prod も) }
-        - { path: apps/api/src/auth/domain-verify-routes.ts, what: DNS で確かめる API を外す(securityRoutes をつなぐだけにする) }
+        - {
+            path: infra/terraform/envs/stg/cognito.tf,
+            what: OAuth の4行と lifecycle を外す(prod も),
+          }
+        - {
+            path: apps/api/src/auth/domain-verify-routes.ts,
+            what: DNS で確かめる API を外す(securityRoutes をつなぐだけにする),
+          }
         - { path: apps/api/src/authz/policy.ts, what: sso:manage・domain:verify と8行を外す }
         - { path: apps/api/src/audit/actions.ts, what: domain.*・sso.* を外す }
         - { path: packages/shared/src/feature-flags.ts, what: sso を外す }
         - { path: apps/web/src/pages/SettingsPage.tsx, what: 会社のドメインと SSO の欄を外す }
         - { path: apps/web/src/pages/LoginPage.tsx, what: 「会社のアカウントでログイン」の段を外す }
         - { path: apps/api/src/db/seed.ts, what: 種データの Initech(SSO の組織)を外す }
-        - { path: docker-compose.cognito.yml, what: COGNITO_OAUTH_*・FAKE_COGNITO_SAML_PROVIDERS を外す }
+        - {
+            path: docker-compose.cognito.yml,
+            what: COGNITO_OAUTH_*・FAKE_COGNITO_SAML_PROVIDERS を外す,
+          }
       migration: 表 organizations.domains・sso_connections と列 users.sso_exempt・関数 auth_find_sso_*(移行 0021)を、使わなくしてから消す(拡張 → 縮小の縮小)
       matrix:
         - POST /api/auth/sso/start
@@ -827,8 +1012,14 @@ parts:
         - apps/api/test/unit/scim-protocol.test.ts
         - apps/web/src/pages/settings/ScimTokensCard.tsx
       edit:
-        - { path: apps/api/src/app.ts, what: scimRoutes・SCIM の Error の形・csrf の SCIM の除外を外す }
-        - { path: apps/api/src/domains/organizations/security-routes.ts, what: scimTokenRoutes を外す }
+        - {
+            path: apps/api/src/app.ts,
+            what: scimRoutes・SCIM の Error の形・csrf の SCIM の除外を外す,
+          }
+        - {
+            path: apps/api/src/domains/organizations/security-routes.ts,
+            what: scimTokenRoutes を外す,
+          }
         - { path: apps/api/src/authz/policy.ts, what: scim:manage と9行を外す }
         - { path: apps/api/src/audit/actions.ts, what: scim_token.*・scim.* を外す }
         - { path: packages/shared/src/feature-flags.ts, what: scim を外す }
@@ -900,7 +1091,10 @@ parts:
         - { path: apps/api/src/auth/account-routes.ts, what: mfa の API を外す }
         - { path: apps/api/src/auth/routes.ts, what: ログインの二段階目を外す }
         - { path: apps/web/src/pages/AccountPage.tsx, what: カードを外す }
-        - { path: packages/fake-cognito/src/totp.ts, what: 偽物の TOTP は残してよい(契約テストのため) }
+        - {
+            path: packages/fake-cognito/src/totp.ts,
+            what: 偽物の TOTP は残してよい(契約テストのため),
+          }
       migration: 列 organizations.users.mfa_enabled を、使わなくしてから消す
       matrix:
         - POST /api/auth/mfa
@@ -929,7 +1123,10 @@ parts:
         - apps/api/test/integration/outbox.int.test.ts
       edit:
         - { path: apps/api/src/index.ts, what: 送り出しの起動を外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から platform.outbox を外す }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES から platform.outbox を外す,
+          }
       migration: 表 platform.outbox を消す移行を足す
       docs: [docs/adr/0006-outbox.md]
 
@@ -961,7 +1158,10 @@ parts:
         - { path: apps/api/src/index.ts, what: createMailer を外す }
         - { path: apps/api/src/outbox/handlers.ts, what: メールの宛先を外す }
         - { path: apps/api/src/domains/tasks/notifications.ts, what: タスク完了のメールを外す }
-        - { path: apps/api/src/domains/organizations/notifications.ts, what: お知らせのメールを外す }
+        - {
+            path: apps/api/src/domains/organizations/notifications.ts,
+            what: お知らせのメールを外す,
+          }
         - { path: apps/api/src/config.ts, what: MAIL_SMTP_URL・MAIL_FROM を外す }
         - { path: docker-compose.yml, what: mail と mailpit を外す }
       terraform:
@@ -1065,13 +1265,21 @@ parts:
     remove:
       delete: [docs/guides/on-call.md]
       edit:
-        - { path: docs/checkup/todo.yaml, what: oncall-rota を status retired にする(消さない)。pnpm checkup --write-readme・pnpm compliance --write }
+        - {
+            path: docs/checkup/todo.yaml,
+            what: oncall-rota を status retired にする(消さない)。pnpm checkup --write-readme・pnpm compliance --write,
+          }
         - { path: docs/runbooks/alarms.md, what: 頭の on-call.md へのリンクを外す }
         - { path: docs/guides/monitoring.md, what: on-call.md へのリンクを外す }
         - { path: docs/runbooks/incident.md, what: 2 の当番の1行を外す }
         - { path: docs/legal/sla.md, what: 6 の on-call.md へのリンクを外す }
         - { path: docs/README.md, what: guides の行から当番の決まりを外す }
-      docs: [docs/specs/0031-on-call.md, docs/designs/0031-on-call.md, docs/adr/0042-on-call-wake-only-for-customer-impact.md]
+      docs:
+        [
+          docs/specs/0031-on-call.md,
+          docs/designs/0031-on-call.md,
+          docs/adr/0042-on-call-wake-only-for-customer-impact.md,
+        ]
 
   - id: waf
     name: WAF
@@ -1113,9 +1321,13 @@ parts:
     remove:
       delete: [infra/terraform/modules/app-front, docs/runbooks/cloudfront-origin.md]
       edit:
-        - { path: infra/terraform/envs/stg/variables.tf, what: app_cloudfront の既定を false にする(または変数ごと外し、main.tf の app_front・waf_front・origin・app_ipv6 と client_ip_environment を外す) }
+        - {
+            path: infra/terraform/envs/stg/variables.tf,
+            what: app_cloudfront の既定を false にする(または変数ごと外し、main.tf の app_front・waf_front・origin・app_ipv6 と client_ip_environment を外す),
+          }
         - { path: infra/terraform/envs/prod/variables.tf, what: stg と同じ }
-      docs: [docs/specs/0058-cloudfront-in-front-of-app.md, docs/adr/0070-cloudfront-in-front-of-alb.md]
+      docs:
+        [docs/specs/0058-cloudfront-in-front-of-app.md, docs/adr/0070-cloudfront-in-front-of-alb.md]
 
   - id: cost-dashboard
     name: 費用のページ(何にいくら)
@@ -1139,21 +1351,62 @@ parts:
         - infra/terraform/modules/cost-watch
       edit:
         - { path: package.json, what: cost と、test:scripts の scripts/cost を外す }
-        - { path: infra/terraform/envs/prod/main.tf, what: module.cost_watch・module.cost_reports を外す(タグの provider の別名は残してよい) }
-        - { path: infra/terraform/envs/prod/github.tf, what: 役割 …-cost と data.aws_iam_policy_document.cost を外す }
+        - {
+            path: infra/terraform/envs/prod/main.tf,
+            what: module.cost_watch・module.cost_reports を外す(タグの provider の別名は残してよい),
+          }
+        - {
+            path: infra/terraform/envs/prod/github.tf,
+            what: 役割 …-cost と data.aws_iam_policy_document.cost を外す,
+          }
         - { path: infra/terraform/envs/prod/outputs.tf, what: cost_bucket を外す }
         - { path: infra/terraform/envs/stg/main.tf, what: module.cost_watch を外す }
-        - { path: infra/terraform/envs/stg/github.tf, what: 役割 …-cost と data.aws_iam_policy_document.cost を外す }
-        - { path: infra/terraform/envs/preview/base/github.tf, what: 役割 preview-cost と data.aws_iam_policy_document.cost を外す }
-        - { path: infra/terraform/modules/alerts/main.tf, what: publishers の costalerts.amazonaws.com を外す }
-        - { path: .claude/hooks/protected-paths.json, what: scripts/cost/** を外す(.claude/settings.json・.github/labeler.yml・.github/CODEOWNERS も) }
+        - {
+            path: infra/terraform/envs/stg/github.tf,
+            what: 役割 …-cost と data.aws_iam_policy_document.cost を外す,
+          }
+        - {
+            path: infra/terraform/envs/preview/base/github.tf,
+            what: 役割 preview-cost と data.aws_iam_policy_document.cost を外す,
+          }
+        - {
+            path: infra/terraform/modules/alerts/main.tf,
+            what: publishers の costalerts.amazonaws.com を外す,
+          }
+        - {
+            path: .claude/hooks/protected-paths.json,
+            what: scripts/cost/** を外す(.claude/settings.json・.github/labeler.yml・.github/CODEOWNERS も),
+          }
         - { path: docs/CLAUDE.md, what: 費用のページの行を外す }
         - { path: infra/CLAUDE.md, what: タグ Component と Bet の行を外す }
         - { path: docs/guides/automation.md, what: cost.yml の行を外す }
         - { path: docs/README.md, what: guides の費用のページを外す }
-        - { path: docs/guides/bets-and-assets.md, what: 月1回の集計(/ledger)と PL の行を「まだ無い」に戻す }
+        - {
+            path: docs/guides/bets-and-assets.md,
+            what: 月1回の集計(/ledger)と PL の行を「まだ無い」に戻す,
+          }
         - { path: scripts/bets-lib.mjs, what: isBetId の書き出しは残してよい }
-      docs: [docs/specs/0019-evidence-soa-and-cost.md, docs/designs/0019-evidence-soa-and-cost.md, docs/adr/0032-evidence-and-cost-outside-the-repo.md, docs/specs/0020-people-time-and-bet-pl.md, docs/designs/0020-people-time-and-bet-pl.md, docs/adr/0033-people-time-and-bet-pl.md, docs/specs/0042-tenant-cost.md, docs/designs/0042-tenant-cost.md, docs/adr/0053-tenant-cost-by-size-bands.md, docs/specs/0043-acquisition-cost.md, docs/designs/0043-acquisition-cost.md, docs/adr/0054-acquisition-cost-from-manual-inputs.md, docs/specs/0044-actual-hours.md, docs/designs/0044-actual-hours.md, docs/adr/0055-actual-hours-weekly-record.md, docs/specs/0054-plans-and-bet-budgets.md, docs/designs/0054-plans-and-bet-budgets.md, docs/adr/0065-bet-budgets-from-private-inputs.md]
+      docs:
+        [
+          docs/specs/0019-evidence-soa-and-cost.md,
+          docs/designs/0019-evidence-soa-and-cost.md,
+          docs/adr/0032-evidence-and-cost-outside-the-repo.md,
+          docs/specs/0020-people-time-and-bet-pl.md,
+          docs/designs/0020-people-time-and-bet-pl.md,
+          docs/adr/0033-people-time-and-bet-pl.md,
+          docs/specs/0042-tenant-cost.md,
+          docs/designs/0042-tenant-cost.md,
+          docs/adr/0053-tenant-cost-by-size-bands.md,
+          docs/specs/0043-acquisition-cost.md,
+          docs/designs/0043-acquisition-cost.md,
+          docs/adr/0054-acquisition-cost-from-manual-inputs.md,
+          docs/specs/0044-actual-hours.md,
+          docs/designs/0044-actual-hours.md,
+          docs/adr/0055-actual-hours-weekly-record.md,
+          docs/specs/0054-plans-and-bet-budgets.md,
+          docs/designs/0054-plans-and-bet-budgets.md,
+          docs/adr/0065-bet-budgets-from-private-inputs.md,
+        ]
 
   - id: security-baseline
     name: GuardDuty と Security Hub
@@ -1232,7 +1485,11 @@ parts:
       ci:
         - { file: .github/workflows/ci.yml, job: e2e }
         - { file: .github/workflows/ci.yml, job: image, what: 行列から web を外す }
-      docs: [docs/adr/0002-design-system-react-aria.md, docs/adr/0003-ssr-tanstack-start-separate-service.md]
+      docs:
+        [
+          docs/adr/0002-design-system-react-aria.md,
+          docs/adr/0003-ssr-tanstack-start-separate-service.md,
+        ]
 
   - id: noindex-mobile
     name: 検索に載せない(noindex)とスマホの幅の E2E
@@ -1249,12 +1506,20 @@ parts:
     remove:
       delete: [apps/web/e2e/not-found.spec.ts, apps/web/e2e/narrow-screens.spec.ts]
       edit:
-        - { path: apps/web/server/app.ts, what: x-robots-tag と /robots.txt を外す(載せるページを決めるのは公開のページの側で) }
+        - {
+            path: apps/web/server/app.ts,
+            what: x-robots-tag と /robots.txt を外す(載せるページを決めるのは公開のページの側で),
+          }
         - { path: apps/web/server/index.ts, what: appEnv を外す }
         - { path: apps/web/server/app.test.ts, what: 検索の決まりのテストを外す }
         - { path: apps/web/playwright.config.ts, what: スマホの幅(mobile)の組を外す }
         - { path: apps/web/e2e/helpers.ts, what: 横のはみ出しの確かめを外す }
-      docs: [docs/specs/0015-web-noindex-mobile.md, docs/designs/0015-web-noindex-mobile.md, docs/designs/0010-web-head-ogp.md]
+      docs:
+        [
+          docs/specs/0015-web-noindex-mobile.md,
+          docs/designs/0015-web-noindex-mobile.md,
+          docs/designs/0010-web-head-ogp.md,
+        ]
 
   - id: vrt
     name: 見た目の回帰テスト(VRT)と部品の一覧ページ
@@ -1283,17 +1548,34 @@ parts:
       edit:
         - { path: package.json, what: vrt・vrt:update を外す }
         - { path: apps/web/package.json, what: vrt・vrt:update を外す }
-        - { path: apps/web/playwright.config.ts, what: testIgnore の vrt/** と MOBILE_SPECS の design-system.spec.ts を外す }
+        - {
+            path: apps/web/playwright.config.ts,
+            what: testIgnore の vrt/** と MOBILE_SPECS の design-system.spec.ts を外す,
+          }
         - { path: apps/web/vite.config.ts, what: test.include の e2e/vrt を外す }
         - { path: .gitignore, what: test-results-vrt などの3行を外す }
-        - { path: renovate.json, what: Playwright をまとめる決まりと、docker-compose.vrt.yml の playwright@ を上げる決まりを外す }
+        - {
+            path: renovate.json,
+            what: Playwright をまとめる決まりと、docker-compose.vrt.yml の playwright@ を上げる決まりを外す,
+          }
         - { path: CLAUDE.md, what: pnpm vrt の行を外す }
         - { path: apps/web/CLAUDE.md, what: 見た目の回帰テストの行を外す }
-        - { path: docs/design-system.md, what: 部品の一覧ページの節と、VRT の行・手順の 5 と 7 を外す }
-        - { path: README.md, what: pnpm vrt・vrt.yml・必須のチェックの「見た目の比べ」・ラベル vrt:update を外す }
+        - {
+            path: docs/design-system.md,
+            what: 部品の一覧ページの節と、VRT の行・手順の 5 と 7 を外す,
+          }
+        - {
+            path: README.md,
+            what: pnpm vrt・vrt.yml・必須のチェックの「見た目の比べ」・ラベル vrt:update を外す,
+          }
         - { path: docs/guides/automation.md, what: vrt.yml の行を外す }
         - { path: .github/pull_request_template.md, what: 「📸 スクショ」の VRT の所を外す }
-      docs: [docs/specs/0011-visual-regression.md, docs/designs/0011-visual-regression.md, docs/adr/0024-vrt-browser-in-docker.md]
+      docs:
+        [
+          docs/specs/0011-visual-regression.md,
+          docs/designs/0011-visual-regression.md,
+          docs/adr/0024-vrt-browser-in-docker.md,
+        ]
 
   - id: seo
     name: 公開のページと SEO の型
@@ -1358,8 +1640,14 @@ parts:
       edit:
         - { path: .github/workflows/ci.yml, what: pnpm vendors の段を外す }
         - { path: package.json, what: vendors と test:scripts の vendors.test.mjs を外す }
-        - { path: .claude/hooks/protected-paths.json, what: docs/compliance/vendors.yaml を外す(labeler.yml・CODEOWNERS も。pnpm guards) }
-        - { path: docs/compliance/README.md, what: 台帳の行を外す(AI に渡すデータの決まり ai-data.md は残す) }
+        - {
+            path: .claude/hooks/protected-paths.json,
+            what: docs/compliance/vendors.yaml を外す(labeler.yml・CODEOWNERS も。pnpm guards),
+          }
+        - {
+            path: docs/compliance/README.md,
+            what: 台帳の行を外す(AI に渡すデータの決まり ai-data.md は残す),
+          }
       docs: [docs/security.md, docs/compliance/ai-data.md]
 
   - id: sensitive-isolation
@@ -1405,11 +1693,27 @@ parts:
         - apps/web/e2e/person-erase.ts
         - docs/runbooks/person-data.md
       edit:
-        - { path: apps/api/src/cli.ts, what: person-data のコマンドを外す(中身は apps/api/src/tenant-commands.ts の personDataCommand) }
-        - { path: docs/legal/data-processing.md, what: 5-2 の手順書への道しるべを外す(分担の既定は残す) }
-        - { path: apps/api/src/audit/actions.ts, what: MANUAL_AUDIT_ACTIONS の personErase を外す(画面の文 apps/web/src/audit-labels.ts の person.erase は古い記録のために残す) }
+        - {
+            path: apps/api/src/cli.ts,
+            what: person-data のコマンドを外す(中身は apps/api/src/tenant-commands.ts の personDataCommand),
+          }
+        - {
+            path: docs/legal/data-processing.md,
+            what: 5-2 の手順書への道しるべを外す(分担の既定は残す),
+          }
+        - {
+            path: apps/api/src/audit/actions.ts,
+            what: MANUAL_AUDIT_ACTIONS の personErase を外す(画面の文 apps/web/src/audit-labels.ts の person.erase は古い記録のために残す),
+          }
         - { path: apps/web/e2e/journey.spec.ts, what: 9 の段(erasePerson)を外す }
-      docs: [docs/specs/0048-person-data.md, docs/adr/0059-person-data-dry-run-first.md, docs/specs/0089-person-erase.md, docs/designs/0085-person-erase.md, docs/adr/0088-person-erase-same-list-as-dry-run.md]
+      docs:
+        [
+          docs/specs/0048-person-data.md,
+          docs/adr/0059-person-data-dry-run-first.md,
+          docs/specs/0089-person-erase.md,
+          docs/designs/0085-person-erase.md,
+          docs/adr/0088-person-erase-same-list-as-dry-run.md,
+        ]
 
   # ── 決まりごと ─────────────────────────────────────────────────────────
   - id: terms-consent
@@ -1450,19 +1754,31 @@ parts:
         - docs/runbooks/legal-notice.md
       edit:
         - { path: apps/api/src/app.ts, what: legalRoutes と legalVersions を外す }
-        - { path: apps/api/src/authz/middleware.ts, what: 同意待ちの関所(legalStatusOf・terms_acceptance_required)を外す }
-        - { path: apps/api/src/authz/policy.ts, what: legal:accept と同意待ちの間に通る API の一覧を外す }
+        - {
+            path: apps/api/src/authz/middleware.ts,
+            what: 同意待ちの関所(legalStatusOf・terms_acceptance_required)を外す,
+          }
+        - {
+            path: apps/api/src/authz/policy.ts,
+            what: legal:accept と同意待ちの間に通る API の一覧を外す,
+          }
         - { path: apps/api/src/auth/cognito-routes.ts, what: 登録の確認で同意を記録する所を外す }
         - { path: apps/api/src/cli.ts, what: legal-notify のコマンドを外す }
         - { path: apps/api/src/db/schema.ts, what: legal の表の読み込みを外す }
         - { path: apps/api/src/db/seed.ts, what: 同意の種データを外す }
-        - { path: apps/api/src/db/classification.ts, what: legal.consents・legal.notices の行と noticeId を外す }
+        - {
+            path: apps/api/src/db/classification.ts,
+            what: legal.consents・legal.notices の行と noticeId を外す,
+          }
         - { path: apps/api/src/domains/dependencies.ts, what: legal の行を外す }
         - { path: apps/api/src/audit/actions.ts, what: legal.consent を外す }
         - { path: apps/api/src/outbox/topics.ts, what: legal.change_notified を外す }
         - { path: apps/api/src/outbox/handlers.ts, what: legal.change_notified の受け手を外す }
         - { path: apps/api/src/export/routes.ts, what: 書き出しから legalConsents を外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から legal.notices・legal.consents を外す }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES から legal.notices・legal.consents を外す,
+          }
         - { path: apps/web/src/routes/_app.tsx, what: 同意の画面へ回す所を外す }
         - { path: apps/web/src/pages/AppHeader.tsx, what: LegalNotices・LegalLinks を外す }
         - { path: apps/web/src/pages/SignUpPage.tsx, what: 同意のチェックを外す }
@@ -1470,7 +1786,12 @@ parts:
         - { path: packages/shared/src/legal.ts, what: 型と版の一覧は残してよい(足すだけの決まり) }
       migration: スキーマ legal(表 legal.consents・legal.notices)を消す移行を足す(.claude/skills/db-migration。0010 は書き換えない)
       matrix: [POST /api/legal/consents]
-      docs: [docs/specs/0009-legal-consent.md, docs/adr/0022-legal-documents-and-consent.md, docs/guides/legal-documents.md]
+      docs:
+        [
+          docs/specs/0009-legal-consent.md,
+          docs/adr/0022-legal-documents-and-consent.md,
+          docs/guides/legal-documents.md,
+        ]
 
   - id: contract-templates
     name: お客さんに出す取り決めの型(申込書・SLA・個人データの取り扱い)
@@ -1499,7 +1820,12 @@ parts:
         - { path: docs/reference.md, what: legal/ の行を外す }
         - { path: docs/guides/data-retention.md, what: 頭の docs/legal/ へのリンクを外す }
         - { path: docs/runbooks/incident.md, what: 振り返りの型の SLA の行を外す }
-      docs: [docs/specs/0028-contract-templates.md, docs/designs/0028-contract-templates.md, docs/adr/0041-contract-templates-fixed-and-negotiable.md]
+      docs:
+        [
+          docs/specs/0028-contract-templates.md,
+          docs/designs/0028-contract-templates.md,
+          docs/adr/0041-contract-templates-fixed-and-negotiable.md,
+        ]
 
   - id: certification-prep
     name: 認証の準備(P マーク・ISMS・SOC 2)
@@ -1532,19 +1858,48 @@ parts:
         - scripts/checkup/checks/policies-review.mjs
         - scripts/checkup/compliance.test.mjs
       edit:
-        - { path: docs/checkup/todo.yaml, what: area が compliance の項目を status retired にする(消さない)。ほかの項目の controls と evidence の欄は残してよい }
-        - { path: package.json, what: compliance・evidence と、test:scripts の scripts/compliance・scripts/evidence を外す }
+        - {
+            path: docs/checkup/todo.yaml,
+            what: area が compliance の項目を status retired にする(消さない)。ほかの項目の controls と evidence の欄は残してよい,
+          }
+        - {
+            path: package.json,
+            what: compliance・evidence と、test:scripts の scripts/compliance・scripts/evidence を外す,
+          }
         - { path: .github/workflows/ci.yml, what: 認証の準備(pnpm compliance)の段を外す }
-        - { path: infra/terraform/envs/prod/main.tf, what: module.evidence を外す(置き場の中身は Object Lock の期間が過ぎるまで消えない) }
-        - { path: infra/terraform/envs/prod/github.tf, what: 役割 …-evidence と data.aws_iam_policy_document.evidence を外す }
-        - { path: infra/terraform/envs/prod/variables.tf, what: evidence_lock_mode・evidence_retention_years を外す }
+        - {
+            path: infra/terraform/envs/prod/main.tf,
+            what: module.evidence を外す(置き場の中身は Object Lock の期間が過ぎるまで消えない),
+          }
+        - {
+            path: infra/terraform/envs/prod/github.tf,
+            what: 役割 …-evidence と data.aws_iam_policy_document.evidence を外す,
+          }
+        - {
+            path: infra/terraform/envs/prod/variables.tf,
+            what: evidence_lock_mode・evidence_retention_years を外す,
+          }
         - { path: infra/terraform/envs/prod/outputs.tf, what: evidence_bucket を外す }
-        - { path: .claude/hooks/protected-paths.json, what: scripts/evidence/** を外す(.claude/settings.json・.github/labeler.yml・.github/CODEOWNERS も) }
-        - { path: docs/compliance/README.md, what: 1. の controls.yaml・soa.md・policies・records・点検の台帳・毎月の証跡の行と、4.〜7. を外す(委託先の台帳・AI に渡すデータ・管理操作の記録は vendor-ledger の物なので残す) }
+        - {
+            path: .claude/hooks/protected-paths.json,
+            what: scripts/evidence/** を外す(.claude/settings.json・.github/labeler.yml・.github/CODEOWNERS も),
+          }
+        - {
+            path: docs/compliance/README.md,
+            what: 1. の controls.yaml・soa.md・policies・records・点検の台帳・毎月の証跡の行と、4.〜7. を外す(委託先の台帳・AI に渡すデータ・管理操作の記録は vendor-ledger の物なので残す),
+          }
         - { path: CLAUDE.md, what: /compliance-check の所を外す }
-        - { path: docs/CLAUDE.md, what: docs/compliance/ の行の認証の準備の所を外す(委託先の台帳の行は残す) }
+        - {
+            path: docs/CLAUDE.md,
+            what: docs/compliance/ の行の認証の準備の所を外す(委託先の台帳の行は残す),
+          }
         - { path: docs/guides/automation.md, what: evidence.yml の行を外す }
-      docs: [docs/specs/0019-evidence-soa-and-cost.md, docs/designs/0019-evidence-soa-and-cost.md, docs/adr/0032-evidence-and-cost-outside-the-repo.md]
+      docs:
+        [
+          docs/specs/0019-evidence-soa-and-cost.md,
+          docs/designs/0019-evidence-soa-and-cost.md,
+          docs/adr/0032-evidence-and-cost-outside-the-repo.md,
+        ]
 
   - id: billing
     name: 請求と決済
@@ -1621,7 +1976,15 @@ parts:
     law:
       - ISMS 8.20(ネットワークのセキュリティ)
       - SOC 2 CC6.6
-    where: [.devcontainer/egress/egress-up.sh, .devcontainer/egress/allowlist.txt, .github/scripts/block-container-egress.sh, .claude/hooks/record-outbound.mjs, scripts/outbound.mjs, docs/guides/unattended-ai.md]
+    where:
+      [
+        .devcontainer/egress/egress-up.sh,
+        .devcontainer/egress/allowlist.txt,
+        .github/scripts/block-container-egress.sh,
+        .claude/hooks/record-outbound.mjs,
+        scripts/outbound.mjs,
+        docs/guides/unattended-ai.md,
+      ]
     remove:
       delete:
         - .devcontainer/egress
@@ -1631,8 +1994,14 @@ parts:
         - scripts/outbound.mjs
         - docs/guides/unattended-ai.md
       edit:
-        - { path: .devcontainer/Dockerfile, what: tinyproxy・iptables・egress の写し・sudo の1行を外す }
-        - { path: .devcontainer/devcontainer.json, what: プロキシの環境変数・postStartCommand・runArgs の NET_ADMIN を外す }
+        - {
+            path: .devcontainer/Dockerfile,
+            what: tinyproxy・iptables・egress の写し・sudo の1行を外す,
+          }
+        - {
+            path: .devcontainer/devcontainer.json,
+            what: プロキシの環境変数・postStartCommand・runArgs の NET_ADMIN を外す,
+          }
         - { path: apps/api/Dockerfile, what: ARG NODE_USE_ENV_PROXY を外す }
         - { path: apps/web/Dockerfile, what: ARG NODE_USE_ENV_PROXY を外す }
         - { path: docker-compose.yml, what: build の args NODE_USE_ENV_PROXY を外す }
@@ -1645,10 +2014,27 @@ parts:
         - { path: docs/guides/local-guards.md, what: 人が見ていない所で回すときの節を外す }
         - { path: docs/security.md, what: AI-2 を「未」に戻す }
       ci:
-        - { file: .github/workflows/ci.yml, job: integration, what: 「Docker のコンテナから外への通信を止める」を外す }
-        - { file: .github/workflows/ci.yml, job: e2e, what: 「Docker のコンテナから外への通信を止める」を外す(偽物の Cognito を先に作る行は残してよい) }
-        - { file: .github/workflows/claude.yml, job: claude, what: 「Docker のコンテナから外への通信を止める」と disallowedTools の WebFetch・WebSearch を外す }
-      docs: [docs/specs/0057-ai-egress.md, docs/adr/0068-ai-egress-by-where-it-runs.md, docs/adr/0069-background-ai-runs-integration-tests.md]
+        - {
+            file: .github/workflows/ci.yml,
+            job: integration,
+            what: 「Docker のコンテナから外への通信を止める」を外す,
+          }
+        - {
+            file: .github/workflows/ci.yml,
+            job: e2e,
+            what: 「Docker のコンテナから外への通信を止める」を外す(偽物の Cognito を先に作る行は残してよい),
+          }
+        - {
+            file: .github/workflows/claude.yml,
+            job: claude,
+            what: 「Docker のコンテナから外への通信を止める」と disallowedTools の WebFetch・WebSearch を外す,
+          }
+      docs:
+        [
+          docs/specs/0057-ai-egress.md,
+          docs/adr/0068-ai-egress-by-where-it-runs.md,
+          docs/adr/0069-background-ai-runs-integration-tests.md,
+        ]
 
   - id: claude-actions
     name: GitHub の上の Claude(背景エージェント)
@@ -1673,8 +2059,17 @@ parts:
         - .github/scripts/ai-open-prs.test.mjs
       edit:
         - { path: docs/guides/automation.md, what: claude の行を外す }
-        - { path: package.json, what: test:scripts の ai-input-authors.test.mjs・ai-open-prs.test.mjs を外す }
-      docs: [docs/specs/0060-background-ai-inputs.md, docs/designs/0060-background-ai-inputs.md, docs/specs/0063-ai-cost-and-volume.md, docs/designs/0063-ai-cost-and-volume.md]
+        - {
+            path: package.json,
+            what: test:scripts の ai-input-authors.test.mjs・ai-open-prs.test.mjs を外す,
+          }
+      docs:
+        [
+          docs/specs/0060-background-ai-inputs.md,
+          docs/designs/0060-background-ai-inputs.md,
+          docs/specs/0063-ai-cost-and-volume.md,
+          docs/designs/0063-ai-cost-and-volume.md,
+        ]
 
   - id: dynamic-scans
     name: 攻撃の形の検査(Schemathesis・ZAP)
@@ -1725,12 +2120,18 @@ parts:
         - scripts/vulns.test.mjs
       edit:
         - { path: package.json, what: vulns を外す・test:scripts から vulns.test.mjs を外す }
-        - { path: .github/workflows/vuln-scan.yml, what: Issue の本文の /cve の2行と、頭のコメントの /cve を外す }
+        - {
+            path: .github/workflows/vuln-scan.yml,
+            what: Issue の本文の /cve の2行と、頭のコメントの /cve を外す,
+          }
         - { path: CLAUDE.md, what: /cve の所を外す }
         - { path: docs/reference.md, what: 「コマンドの全部」の pnpm vulns の行を外す }
         - { path: docs/security.md, what: /cve の行を外す }
         - { path: docs/playbook.md, what: 脆弱性の行を外す }
-        - { path: scripts/checkup/checks/vulns.mjs, what: 消し、台帳(docs/checkup/todo.yaml)の w-vuln を引退(retired)にする(点検を残すとき) }
+        - {
+            path: scripts/checkup/checks/vulns.mjs,
+            what: 消し、台帳(docs/checkup/todo.yaml)の w-vuln を引退(retired)にする(点検を残すとき),
+          }
 
   - id: security-questionnaire
     name: セキュリティの質問票の下書き(/security-questionnaire)
@@ -1825,37 +2226,84 @@ parts:
         - docs/runbooks/pre-registrations.md
         - docs/domain/growth
       edit:
-        - { path: apps/web/e2e/journey.spec.ts, what: 一周の E2E で、1 の段(事前登録)と、2 の段の --from-pre-registration を外す(申し込みの JSON に会社名とメールを書く) }
+        - {
+            path: apps/web/e2e/journey.spec.ts,
+            what: 一周の E2E で、1 の段(事前登録)と、2 の段の --from-pre-registration を外す(申し込みの JSON に会社名とメールを書く),
+          }
         - { path: CLAUDE.md, what: apps/site の行を外す }
-        - { path: infra/terraform/envs/stg/main.tf, what: module public_site と public_site_environment を外す(prod も同じ) }
-        - { path: infra/terraform/envs/stg/github.tf, what: public_site_deploy と source_policy_documents を外す(prod も同じ) }
-        - { path: infra/terraform/envs/stg/variables.tf, what: public_site_domain を外す(outputs.tf の public_site も。prod も同じ) }
-        - { path: infra/terraform/modules/waf/main.tf, what: rate-limit-public-entrances と public_rate_limit を外す }
+        - {
+            path: infra/terraform/envs/stg/main.tf,
+            what: module public_site と public_site_environment を外す(prod も同じ),
+          }
+        - {
+            path: infra/terraform/envs/stg/github.tf,
+            what: public_site_deploy と source_policy_documents を外す(prod も同じ),
+          }
+        - {
+            path: infra/terraform/envs/stg/variables.tf,
+            what: public_site_domain を外す(outputs.tf の public_site も。prod も同じ),
+          }
+        - {
+            path: infra/terraform/modules/waf/main.tf,
+            what: rate-limit-public-entrances と public_rate_limit を外す,
+          }
         - { path: .github/workflows/deploy.yml, what: 公開の LP を置く手順を外す(stg と prod) }
         - { path: docs/guides/manual-setup.md, what: STG_SITE_* / PROD_SITE_* の行を外す }
         - { path: docs/reference.md, what: apps/site の木を外す }
-        - { path: apps/api/src/app.ts, what: /api/public/* の守り(CORS)と publicGrowthRoutes を外す }
+        - {
+            path: apps/api/src/app.ts,
+            what: /api/public/* の守り(CORS)と publicGrowthRoutes を外す,
+          }
         - { path: apps/api/src/index.ts, what: アウトボックスの受け手の publicSite を外す }
         - { path: apps/api/src/config.ts, what: PUBLIC_SITE_URL を外す }
         - { path: apps/api/src/authz/policy.ts, what: /api/public/* の4行を外す }
         - { path: docs/authz/matrix.yaml, what: /api/public/* の4行を外す }
         - { path: apps/api/src/cli.ts, what: pre-registrations-* のコマンドを外す }
-        - { path: apps/api/src/tenant-commands.ts, what: create-tenant の --from-pre-registration を外す(onboarding/from-pre-registration.ts と test/unit/from-pre-registration.test.ts も消す) }
-        - { path: apps/api/src/outbox/topics.ts, what: growth.pre_registration_received を外す(足すだけの決まりなので、積んだ物が残っていないか確かめてから) }
-        - { path: apps/api/src/outbox/handlers.ts, what: growth.pre_registration_received の受け手を外す }
+        - {
+            path: apps/api/src/tenant-commands.ts,
+            what: create-tenant の --from-pre-registration を外す(onboarding/from-pre-registration.ts と test/unit/from-pre-registration.test.ts も消す),
+          }
+        - {
+            path: apps/api/src/outbox/topics.ts,
+            what: growth.pre_registration_received を外す(足すだけの決まりなので、積んだ物が残っていないか確かめてから),
+          }
+        - {
+            path: apps/api/src/outbox/handlers.ts,
+            what: growth.pre_registration_received の受け手を外す,
+          }
         - { path: apps/api/src/db/schema.ts, what: growth の表の読み込みを外す }
-        - { path: apps/api/src/db/classification.ts, what: growth.* の行と、出来事・監査ログの details のキーを外す }
+        - {
+            path: apps/api/src/db/classification.ts,
+            what: growth.* の行と、出来事・監査ログの details のキーを外す,
+          }
         - { path: apps/api/src/domains/dependencies.ts, what: growth を外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から growth.* を外す }
-        - { path: apps/api/src/audit/actions.ts, what: MANUAL_AUDIT_ACTIONS の preRegistration* を外す(記録の名前は残してよい) }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES から growth.* を外す,
+          }
+        - {
+            path: apps/api/src/audit/actions.ts,
+            what: MANUAL_AUDIT_ACTIONS の preRegistration* を外す(記録の名前は残してよい),
+          }
         - { path: packages/shared/src/index.ts, what: pre-registration.ts の書き出しを外す }
-        - { path: packages/logging/src/fields.ts, what: ALWAYS_REDACTED の organizationName は残してよい }
+        - {
+            path: packages/logging/src/fields.ts,
+            what: ALWAYS_REDACTED の organizationName は残してよい,
+          }
         - { path: docs/guides/data-retention.md, what: 集客のスキーマ growth の行を外す }
         - { path: docs/domain/glossary.md, what: 事前登録・確認のメール・来た所の行を外す }
         - { path: docs/guides/prototypes.md, what: 公開の LP へのつなぎの一言を外す }
-        - { path: docs/guides/legal-documents.md, what: プライバシーポリシーに書くことの LP の行を外す }
+        - {
+            path: docs/guides/legal-documents.md,
+            what: プライバシーポリシーに書くことの LP の行を外す,
+          }
         - { path: .claude/skills/prototype/SKILL.md, what: 公開の LP へのつなぎの一言を外す }
-      docs: [docs/specs/0025-public-landing-page.md, docs/designs/0025-public-landing-page.md, docs/adr/0038-public-landing-page.md]
+      docs:
+        [
+          docs/specs/0025-public-landing-page.md,
+          docs/designs/0025-public-landing-page.md,
+          docs/adr/0038-public-landing-page.md,
+        ]
 
   # ── 進め方 ────────────────────────────────────────────────────────────
   - id: kickoff
@@ -1906,7 +2354,11 @@ parts:
         - { path: .claude/skills/kickoff/SKILL.md, what: /bet へのつなぎを外す }
         - { path: docs/playbook.md, what: 賭けの振り返りを外す }
       ci:
-        - { file: .github/workflows/ci.yml, job: fast, what: 「賭けの記録」の手順から pnpm bets を外す(pnpm test:scripts は脆弱性の記録のテストも回すので、cve-triage を残すなら残す) }
+        - {
+            file: .github/workflows/ci.yml,
+            job: fast,
+            what: 「賭けの記録」の手順から pnpm bets を外す(pnpm test:scripts は脆弱性の記録のテストも回すので、cve-triage を残すなら残す),
+          }
 
   - id: positioning
     name: 約束と売り文句(/positioning)
@@ -1920,7 +2372,12 @@ parts:
     if_removed: LP・チラシ・ブランドの色が、それぞれ別の言葉から作られて合わなくなる。売り文句の根拠(どの話・どの結果か)が残らない
     depends_on: [kickoff, bets]
     law: [景品表示法 5条(根拠の無い優良・有利の表示。言わないことの案に入れる)]
-    where: [.claude/skills/positioning/SKILL.md, docs/product/_template-positioning.md, docs/guides/before-pmf.md]
+    where:
+      [
+        .claude/skills/positioning/SKILL.md,
+        docs/product/_template-positioning.md,
+        docs/guides/before-pmf.md,
+      ]
     remove:
       delete: [.claude/skills/positioning, docs/product/_template-positioning.md]
       edit:
@@ -1942,9 +2399,23 @@ parts:
     if_removed: 色を約束と相手から決める段取りが無くなり、比を目で決めることになる(トークン・axe・VRT は残る)
     depends_on: [positioning, vrt]
     law: [商標法(名前は商標を確かめるまで仮。当てはめは弁理士)]
-    where: [.claude/skills/brand/SKILL.md, docs/product/_template-brand.md, scripts/contrast.mjs, scripts/contrast-lib.mjs, scripts/contrast.test.mjs]
+    where:
+      [
+        .claude/skills/brand/SKILL.md,
+        docs/product/_template-brand.md,
+        scripts/contrast.mjs,
+        scripts/contrast-lib.mjs,
+        scripts/contrast.test.mjs,
+      ]
     remove:
-      delete: [.claude/skills/brand, docs/product/_template-brand.md, scripts/contrast.mjs, scripts/contrast-lib.mjs, scripts/contrast.test.mjs]
+      delete:
+        [
+          .claude/skills/brand,
+          docs/product/_template-brand.md,
+          scripts/contrast.mjs,
+          scripts/contrast-lib.mjs,
+          scripts/contrast.test.mjs,
+        ]
       edit:
         - { path: package.json, what: contrast を外す・test:scripts から contrast.test.mjs を外す }
         - { path: CLAUDE.md, what: /brand の所を外す }
@@ -1969,7 +2440,14 @@ parts:
     if_removed: デモの組織を毎回手で掃除する。見積と申込書と開通でプランの版がずれる。稟議の資料を毎回ばらばらに集める
     depends_on: [provisioning, plans, contract-templates]
     law: []
-    where: [docs/guides/sales.md, apps/api/src/demo/reset.ts, .github/workflows/demo-reset.yml, scripts/sales-pack.mjs, docs/legal/quote.md]
+    where:
+      [
+        docs/guides/sales.md,
+        apps/api/src/demo/reset.ts,
+        .github/workflows/demo-reset.yml,
+        scripts/sales-pack.mjs,
+        docs/legal/quote.md,
+      ]
     remove:
       delete:
         - apps/api/src/demo
@@ -1982,13 +2460,24 @@ parts:
         - docs/legal/quote.md
       edit:
         - { path: apps/api/src/cli.ts, what: demo-reset のコマンドを外す }
-        - { path: apps/api/src/audit/actions.ts, what: demoReset は残してよい(古い記録を読むため。apps/web/src/audit-labels.ts も) }
-        - { path: package.json, what: sales:pack と、test:scripts の scripts/sales-pack.test.mjs を外す }
+        - {
+            path: apps/api/src/audit/actions.ts,
+            what: demoReset は残してよい(古い記録を読むため。apps/web/src/audit-labels.ts も),
+          }
+        - {
+            path: package.json,
+            what: sales:pack と、test:scripts の scripts/sales-pack.test.mjs を外す,
+          }
         - { path: docs/legal/README.md, what: 見積書の行を外す }
         - { path: docs/guides/manual-setup.md, what: DEMO_TENANT_ID の行を外す }
         - { path: docs/reference.md, what: demo-reset.yml の行を外す }
         - { path: docs/reference.md, what: 「コマンドの全部」の pnpm sales:pack の行を外す }
-      docs: [docs/specs/0053-sales-kit.md, docs/designs/0053-sales-kit.md, docs/adr/0064-sales-kit-demo-on-stg.md]
+      docs:
+        [
+          docs/specs/0053-sales-kit.md,
+          docs/designs/0053-sales-kit.md,
+          docs/adr/0064-sales-kit-demo-on-stg.md,
+        ]
 
   - id: plans
     name: 契約のプランの表
@@ -2015,12 +2504,24 @@ parts:
         - { path: apps/api/src/app.ts, what: plans(AppDeps と c.set)と planRoutes を外す }
         - { path: apps/api/src/env.ts, what: plans を外す }
         - { path: apps/api/src/cli.ts, what: plan・plan-report のコマンドを外す }
-        - { path: apps/api/src/feature-flags/repository.ts, what: 状態 plan とプランの機能を外す(packages/shared/src/feature-flags.ts も) }
+        - {
+            path: apps/api/src/feature-flags/repository.ts,
+            what: 状態 plan とプランの機能を外す(packages/shared/src/feature-flags.ts も),
+          }
         - { path: docs/checkup/todo.yaml, what: plan-seats を status retired に(消さない) }
-        - { path: apps/api/src/onboarding/create-tenant.ts, what: 申し込みの plan・seats・priceList・priceLockedUntil を外す }
+        - {
+            path: apps/api/src/onboarding/create-tenant.ts,
+            what: 申し込みの plan・seats・priceList・priceLockedUntil を外す,
+          }
         - { path: apps/api/src/db/schema.ts, what: plans の表の読み込みを外す(表は消す移行で) }
-        - { path: apps/api/src/db/classification.ts, what: platform.tenant_plans の行と監査ログの details の plan・priceList を外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から platform.tenant_plans を外す }
+        - {
+            path: apps/api/src/db/classification.ts,
+            what: platform.tenant_plans の行と監査ログの details の plan・priceList を外す,
+          }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES から platform.tenant_plans を外す,
+          }
         - { path: apps/web/src/pages/InvitationsPage.tsx, what: プランと人数の行を外す }
         - { path: docs/legal/order-form.md, what: プラン・人数の欄を「欄だけ」に戻す }
       matrix: [GET /api/organization/plan]
@@ -2051,20 +2552,42 @@ parts:
       edit:
         - { path: apps/api/src/app.ts, what: featureFlags(AppDeps と c.set)を外す }
         - { path: apps/api/src/env.ts, what: featureFlags を外す }
-        - { path: apps/api/src/domains/organizations/routes.ts, what: GET /api/me の features を外す }
+        - {
+            path: apps/api/src/domains/organizations/routes.ts,
+            what: GET /api/me の features を外す,
+          }
         - { path: apps/api/src/cli.ts, what: feature-flag のコマンドを外す }
         - { path: apps/api/src/db/schema.ts, what: feature-flags の表の読み込みを外す }
-        - { path: apps/api/src/db/classification.ts, what: platform.feature_flags の行と監査ログの details の flag を外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から platform.feature_flags を外す }
-        - { path: apps/api/src/audit/actions.ts, what: MANUAL_AUDIT_ACTIONS の featureFlagEnable / featureFlagDisable を外す(記録の名前は残してよい) }
+        - {
+            path: apps/api/src/db/classification.ts,
+            what: platform.feature_flags の行と監査ログの details の flag を外す,
+          }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES から platform.feature_flags を外す,
+          }
+        - {
+            path: apps/api/src/audit/actions.ts,
+            what: MANUAL_AUDIT_ACTIONS の featureFlagEnable / featureFlagDisable を外す(記録の名前は残してよい),
+          }
         - { path: apps/api/test/helpers/fixtures.ts, what: createTestApp の featureFlags を外す }
-        - { path: apps/web/src/audit-labels.ts, what: feature_flag の文は残してよい(古い記録を読むため) }
+        - {
+            path: apps/web/src/audit-labels.ts,
+            what: feature_flag の文は残してよい(古い記録を読むため),
+          }
         - { path: packages/shared/src/index.ts, what: feature-flags.ts の export を外す }
-        - { path: packages/shared/src/schemas.ts, what: MeSchema の features は残してよい(足すだけの決まり) }
+        - {
+            path: packages/shared/src/schemas.ts,
+            what: MeSchema の features は残してよい(足すだけの決まり),
+          }
         - { path: .tbls.yml, what: platform.feature_flags の説明を外す }
         - { path: CLAUDE.md, what: apps/api の行の「機能フラグ」を外す }
       migration: 表 platform.feature_flags を消す移行を足す(.claude/skills/db-migration。0011 は書き換えない)
-      docs: [docs/specs/0012-feature-flags-and-usage.md, docs/adr/0025-feature-flags-and-usage-records.md]
+      docs:
+        [
+          docs/specs/0012-feature-flags-and-usage.md,
+          docs/adr/0025-feature-flags-and-usage-records.md,
+        ]
 
   - id: usage-records
     name: 利用の記録
@@ -2089,16 +2612,30 @@ parts:
         - apps/api/test/integration/tenant-shares.int.test.ts
         - docs/runbooks/usage-records.md
       edit:
-        - { path: apps/api/src/cli.ts, what: usage-report・tenant-shares・usage-purge のコマンドを外す }
+        - {
+            path: apps/api/src/cli.ts,
+            what: usage-report・tenant-shares・usage-purge のコマンドを外す,
+          }
         - { path: apps/api/src/db/schema.ts, what: usage の表の読み込みを外す }
         - { path: apps/api/src/db/classification.ts, what: platform.feature_usage の行を外す }
-        - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から platform.feature_usage を外す }
+        - {
+            path: apps/api/src/offboarding/delete-tenant.ts,
+            what: TENANT_TABLES から platform.feature_usage を外す,
+          }
         - { path: docs/guides/feature-flags.md, what: 「使われたかを測る」の節を外す }
         - { path: docs/guides/data-retention.md, what: 利用の記録を外す }
         - { path: .tbls.yml, what: platform.feature_usage の説明を外す }
-        - { path: apps/api/CLAUDE.md, what: recordUsage の文(機能フラグの行と PMF の兆しの行)を外す }
+        - {
+            path: apps/api/CLAUDE.md,
+            what: recordUsage の文(機能フラグの行と PMF の兆しの行)を外す,
+          }
       migration: 表 platform.feature_usage と関数 operator_tenant_ids を消す移行を足す(.claude/skills/db-migration。0012 は書き換えない)
-      docs: [docs/specs/0012-feature-flags-and-usage.md, docs/specs/0022-usage-retention.md, docs/adr/0025-feature-flags-and-usage-records.md]
+      docs:
+        [
+          docs/specs/0012-feature-flags-and-usage.md,
+          docs/specs/0022-usage-retention.md,
+          docs/adr/0025-feature-flags-and-usage-records.md,
+        ]
 
   - id: pmf-survey
     name: 「無くなったら困るか」を聞く
@@ -2113,7 +2650,13 @@ parts:
     depends_on: [feature-flags, usage-records, offboarding, column-classification, audit-log]
     law:
       - 個人情報保護法 17条・21条(利用目的の特定と通知・公表。プライバシーポリシーに書く)
-    where: [apps/api/src/pmf-survey, apps/web/src/pages/PmfSurvey.tsx, packages/shared/src/pmf-survey.ts, docs/runbooks/pmf-survey.md]
+    where:
+      [
+        apps/api/src/pmf-survey,
+        apps/web/src/pages/PmfSurvey.tsx,
+        packages/shared/src/pmf-survey.ts,
+        docs/runbooks/pmf-survey.md,
+      ]
     remove:
       delete:
         - apps/api/src/pmf-survey
@@ -2122,15 +2665,27 @@ parts:
         - packages/shared/src/pmf-survey.test.ts
         - docs/runbooks/pmf-survey.md
       edit:
-        - { path: packages/shared/src/feature-flags.ts, what: FEATURE_FLAGS の pmf-survey を外す(名前は使い回さない) }
-        - { path: packages/shared/src/pmf-survey.ts, what: 契約は足すだけなので残してよい(使わなくなるだけ) }
+        - {
+            path: packages/shared/src/feature-flags.ts,
+            what: FEATURE_FLAGS の pmf-survey を外す(名前は使い回さない),
+          }
+        - {
+            path: packages/shared/src/pmf-survey.ts,
+            what: 契約は足すだけなので残してよい(使わなくなるだけ),
+          }
         - { path: apps/api/src/app.ts, what: pmfSurveyRoutes を外す }
         - { path: apps/api/src/cli.ts, what: pmf-survey-report・pmf-survey-purge のコマンドを外す }
         - { path: apps/api/src/db/schema.ts, what: pmf-survey の表の読み込みを外す }
-        - { path: apps/api/src/db/classification.ts, what: platform.pmf_survey_asked・pmf_survey_counts の行を外す }
+        - {
+            path: apps/api/src/db/classification.ts,
+            what: platform.pmf_survey_asked・pmf_survey_counts の行を外す,
+          }
         - { path: apps/api/src/offboarding/delete-tenant.ts, what: TENANT_TABLES から2つの表を外す }
         - { path: apps/api/src/authz/policy.ts, what: pmf_survey:answer と2つの API を外す }
-        - { path: apps/api/src/audit/actions.ts, what: POST /api/pmf-survey を外す(画面の文 pmf_survey.respond は古い記録を読むため残す) }
+        - {
+            path: apps/api/src/audit/actions.ts,
+            what: POST /api/pmf-survey を外す(画面の文 pmf_survey.respond は古い記録を読むため残す),
+          }
         - { path: docs/authz/matrix.yaml, what: /api/pmf-survey の2行を外す }
         - { path: apps/web/src/routes/_app/index.tsx, what: 聞くかの読み込みを外す }
         - { path: apps/web/src/pages/ProjectsPage.tsx, what: PmfSurvey を外す }
@@ -2172,18 +2727,44 @@ parts:
     if_removed: 任せる範囲を広げる判断と、仕様の詰まりを、感覚でしか見られない
     depends_on: [github-setup, harness]
     law: []
-    where: [scripts/metrics/run.mjs, .github/workflows/metrics.yml, .github/workflows/ai-label.yml, docs/guides/metrics.md]
+    where:
+      [
+        scripts/metrics/run.mjs,
+        .github/workflows/metrics.yml,
+        .github/workflows/ai-label.yml,
+        docs/guides/metrics.md,
+      ]
     remove:
-      delete: [scripts/metrics, .github/workflows/metrics.yml, .github/workflows/ai-label.yml, docs/guides/metrics.md]
+      delete:
+        [
+          scripts/metrics,
+          .github/workflows/metrics.yml,
+          .github/workflows/ai-label.yml,
+          docs/guides/metrics.md,
+        ]
       edit:
         - { path: package.json, what: metrics と、test:scripts の scripts/metrics を外す }
         - { path: .github/labels.yml, what: ai:assisted を外す(pnpm setup:labels で手引きも) }
-        - { path: scripts/cost/source-people.mjs, what: ai:assisted で見分ける行と AI_LABEL の import を外す(本文の印だけに戻す) }
-        - { path: docs/runbooks/incident.md, what: 振り返りの「戻るまで」「変更が原因」の2行は残してよい }
-        - { path: docs/playbook.md, what: 毎週やることの「数字」の使うものを GitHub の Insights に戻す }
+        - {
+            path: scripts/cost/source-people.mjs,
+            what: ai:assisted で見分ける行と AI_LABEL の import を外す(本文の印だけに戻す),
+          }
+        - {
+            path: docs/runbooks/incident.md,
+            what: 振り返りの「戻るまで」「変更が原因」の2行は残してよい,
+          }
+        - {
+            path: docs/playbook.md,
+            what: 毎週やることの「数字」の使うものを GitHub の Insights に戻す,
+          }
         - { path: docs/reference.md, what: ai-label.yml・metrics.yml の行と pnpm metrics を外す }
         - { path: docs/reference.md, what: 「コマンドの全部」の pnpm metrics の行を外す }
-      docs: [docs/specs/0035-delivery-metrics.md, docs/designs/0035-delivery-metrics.md, docs/adr/0046-metrics-from-labels-and-repo-records.md]
+      docs:
+        [
+          docs/specs/0035-delivery-metrics.md,
+          docs/designs/0035-delivery-metrics.md,
+          docs/adr/0046-metrics-from-labels-and-repo-records.md,
+        ]
 
   - id: acceptance
     name: 受け入れの点数と書き戻し(/accept)
@@ -2197,11 +2778,30 @@ parts:
     if_removed: 受け入れが人の記憶だけに残り、仕様の書き漏らしが次の仕様に持ち越される
     depends_on: [harness]
     law: []
-    where: [.claude/skills/accept/SKILL.md, scripts/acceptance.mjs, docs/guides/acceptance.md, docs/acceptance/_template.md, docs/domain/resolved-questions.md]
+    where:
+      [
+        .claude/skills/accept/SKILL.md,
+        scripts/acceptance.mjs,
+        docs/guides/acceptance.md,
+        docs/acceptance/_template.md,
+        docs/domain/resolved-questions.md,
+      ]
     remove:
-      delete: [.claude/skills/accept, scripts/acceptance.mjs, scripts/acceptance-lib.mjs, scripts/acceptance.test.mjs, docs/guides/acceptance.md, docs/acceptance, docs/domain/resolved-questions.md]
+      delete:
+        [
+          .claude/skills/accept,
+          scripts/acceptance.mjs,
+          scripts/acceptance-lib.mjs,
+          scripts/acceptance.test.mjs,
+          docs/guides/acceptance.md,
+          docs/acceptance,
+          docs/domain/resolved-questions.md,
+        ]
       edit:
-        - { path: package.json, what: acceptance と、test:scripts の scripts/acceptance.test.mjs を外す }
+        - {
+            path: package.json,
+            what: acceptance と、test:scripts の scripts/acceptance.test.mjs を外す,
+          }
         - { path: .claude/skills/new-feature/SKILL.md, what: 解決済みの論点を読む所を外す }
         - { path: .claude/skills/design/SKILL.md, what: 解決済みの論点を読む所を外す }
         - { path: docs/concepts/line.md, what: 2 の受け入れの行は残してよい }
@@ -2220,11 +2820,31 @@ parts:
     if_removed: 画面の確認が人の手だけになる。AI に確かめさせたときに「通った」を信じすぎる
     depends_on: [preview-env]
     law: []
-    where: [.claude/skills/verify-pr/SKILL.md, scripts/verify-lint.mjs, apps/web/e2e/verify-fixture.ts, apps/web/playwright.verify.config.ts, docs/guides/verify-pr.md]
+    where:
+      [
+        .claude/skills/verify-pr/SKILL.md,
+        scripts/verify-lint.mjs,
+        apps/web/e2e/verify-fixture.ts,
+        apps/web/playwright.verify.config.ts,
+        docs/guides/verify-pr.md,
+      ]
     remove:
-      delete: [.claude/skills/verify-pr, scripts/verify-lint.mjs, scripts/verify-lint-lib.mjs, scripts/verify-lint.test.mjs, apps/web/e2e/verify-fixture.ts, apps/web/e2e/verify, apps/web/playwright.verify.config.ts, docs/guides/verify-pr.md]
+      delete:
+        [
+          .claude/skills/verify-pr,
+          scripts/verify-lint.mjs,
+          scripts/verify-lint-lib.mjs,
+          scripts/verify-lint.test.mjs,
+          apps/web/e2e/verify-fixture.ts,
+          apps/web/e2e/verify,
+          apps/web/playwright.verify.config.ts,
+          docs/guides/verify-pr.md,
+        ]
       edit:
-        - { path: package.json, what: verify:lint と、test:scripts の scripts/verify-lint.test.mjs を外す }
+        - {
+            path: package.json,
+            what: verify:lint と、test:scripts の scripts/verify-lint.test.mjs を外す,
+          }
         - { path: apps/web/package.json, what: verify を外す }
         - { path: apps/web/playwright.config.ts, what: testIgnore の verify/** を外す }
         - { path: .gitignore, what: e2e/verify と test-results-verify を外す }
@@ -2233,7 +2853,12 @@ parts:
         - { path: docs/reference.md, what: ⑤ 検証の PR の動作確認を外す }
         - { path: .claude/skills/accept/SKILL.md, what: /verify-pr を指す所を外す }
         - { path: docs/guides/acceptance.md, what: /verify-pr を指す所を外す }
-      docs: [docs/specs/0076-verify-pr.md, docs/designs/0076-verify-pr.md, docs/adr/0081-verify-scripts-not-tests.md]
+      docs:
+        [
+          docs/specs/0076-verify-pr.md,
+          docs/designs/0076-verify-pr.md,
+          docs/adr/0081-verify-scripts-not-tests.md,
+        ]
 
   - id: persona-kpi
     name: ペルソナ → KPI → 計測 → 資産の線(pnpm kpi)
@@ -2247,23 +2872,64 @@ parts:
     if_removed: 賭けの線はあるが、プロダクト全体のどの数を動かしたかが残らない。資産の根拠が合格の線だけになる
     depends_on: []
     law: []
-    where: [docs/product/_template-personas.md, docs/product/_template-kpi.yaml, docs/product/personas.md, docs/product/kpi.yaml, scripts/kpi.mjs, scripts/kpi-lib.mjs, scripts/loop-lib.mjs, scripts/roi.mjs, scripts/roi-lib.mjs, docs/guides/kpi.md]
+    where:
+      [
+        docs/product/_template-personas.md,
+        docs/product/_template-kpi.yaml,
+        docs/product/personas.md,
+        docs/product/kpi.yaml,
+        scripts/kpi.mjs,
+        scripts/kpi-lib.mjs,
+        scripts/loop-lib.mjs,
+        scripts/roi.mjs,
+        scripts/roi-lib.mjs,
+        docs/guides/kpi.md,
+      ]
     remove:
-      delete: [docs/product/_template-personas.md, docs/product/_template-kpi.yaml, docs/product/personas.md, docs/product/kpi.yaml, scripts/kpi.mjs, scripts/kpi-lib.mjs, scripts/kpi.test.mjs, scripts/loop-lib.mjs, scripts/loop.test.mjs, scripts/roi.mjs, scripts/roi-lib.mjs, scripts/roi.test.mjs, docs/guides/kpi.md]
+      delete:
+        [
+          docs/product/_template-personas.md,
+          docs/product/_template-kpi.yaml,
+          docs/product/personas.md,
+          docs/product/kpi.yaml,
+          scripts/kpi.mjs,
+          scripts/kpi-lib.mjs,
+          scripts/kpi.test.mjs,
+          scripts/loop-lib.mjs,
+          scripts/loop.test.mjs,
+          scripts/roi.mjs,
+          scripts/roi-lib.mjs,
+          scripts/roi.test.mjs,
+          docs/guides/kpi.md,
+        ]
       edit:
-        - { path: package.json, what: kpi と、test:scripts の scripts/kpi.test.mjs・scripts/roi.test.mjs・scripts/loop.test.mjs を外す }
+        - {
+            path: package.json,
+            what: kpi と、test:scripts の scripts/kpi.test.mjs・scripts/roi.test.mjs・scripts/loop.test.mjs を外す,
+          }
         - { path: docs/playbook.md, what: 毎週の KPI と合議の行を外す }
         - { path: .github/workflows/ci.yml, what: pnpm kpi を外す }
         - { path: .github/workflows/metrics.yml, what: 「北極星と ROI」の段(pnpm kpi --roi)を外す }
-        - { path: scripts/bets.mjs, what: readLinks と betLinkProblems を外す(bets-lib.mjs の persona・kpi の読み取りも) }
-        - { path: docs/product/bets/_template.md, what: ペルソナと動かす KPI の行を外す(見本の B-0001・B-0002 も) }
+        - {
+            path: scripts/bets.mjs,
+            what: readLinks と betLinkProblems を外す(bets-lib.mjs の persona・kpi の読み取りも),
+          }
+        - {
+            path: docs/product/bets/_template.md,
+            what: ペルソナと動かす KPI の行を外す(見本の B-0001・B-0002 も),
+          }
         - { path: docs/specs/_template.md, what: なぜ作るかのペルソナと動かす KPI を外す }
         - { path: .github/pull_request_template.md, what: 動かす KPI の行を外す }
         - { path: .claude/skills/kickoff/SKILL.md, what: A の 8.5 と OK の後の 1.5 を外す }
         - { path: .claude/skills/bet/SKILL.md, what: A の 3.5 を外す }
         - { path: docs/guides/bets-and-assets.md, what: 資産の根拠の KPI の行を外す }
         - { path: docs/README.md, what: personas と kpi の行を外す }
-      docs: [docs/specs/0081-persona-kpi.md, docs/designs/0081-persona-kpi.md, docs/specs/0094-roi-total-and-north-star.md]
+      docs:
+        [
+          docs/specs/0081-persona-kpi.md,
+          docs/designs/0081-persona-kpi.md,
+          docs/specs/0094-roi-total-and-north-star.md,
+        ]
 
   - id: persona-council
     name: 業界ごとのペルソナと合議(/persona・/council)
@@ -2277,15 +2943,38 @@ parts:
     if_removed: KPI と機能の判断が、作り手1人の思いつきになる。止める人・周りの人の反対に、出してから気づく
     depends_on: [persona-kpi]
     law: []
-    where: [.claude/skills/persona/SKILL.md, .claude/skills/council/SKILL.md, scripts/council-lib.mjs, docs/product/_template-industry.md, docs/product/industry.md, docs/product/councils/_template.md, docs/product/councils/2026-10-28-kpi.md]
+    where:
+      [
+        .claude/skills/persona/SKILL.md,
+        .claude/skills/council/SKILL.md,
+        scripts/council-lib.mjs,
+        docs/product/_template-industry.md,
+        docs/product/industry.md,
+        docs/product/councils/_template.md,
+        docs/product/councils/2026-10-28-kpi.md,
+      ]
     remove:
-      delete: [.claude/skills/persona, .claude/skills/council, scripts/council-lib.mjs, docs/product/_template-industry.md, docs/product/industry.md, docs/product/councils]
+      delete:
+        [
+          .claude/skills/persona,
+          .claude/skills/council,
+          scripts/council-lib.mjs,
+          docs/product/_template-industry.md,
+          docs/product/industry.md,
+          docs/product/councils,
+        ]
       edit:
         - { path: scripts/kpi.mjs, what: 立場の地図と合議の記録の確かめ(council-lib の4つ)を外す }
         - { path: scripts/kpi.test.mjs, what: 立場の地図と合議の記録のテストを外す }
-        - { path: docs/product/_template-personas.md, what: 立場・決める力・根拠・客層の行を任意に戻す }
+        - {
+            path: docs/product/_template-personas.md,
+            what: 立場・決める力・根拠・客層の行を任意に戻す,
+          }
         - { path: docs/product/kpi.yaml, what: council の行を外す }
-        - { path: .claude/skills/kickoff/SKILL.md, what: A の 8.5 と OK の後の 1.5 の /persona・/council を外す }
+        - {
+            path: .claude/skills/kickoff/SKILL.md,
+            what: A の 8.5 と OK の後の 1.5 の /persona・/council を外す,
+          }
         - { path: .claude/skills/bet/SKILL.md, what: psf の前の /council を外す }
         - { path: docs/guides/kpi.md, what: 1 の業界の前提と 2 の合議を外す }
       docs: [docs/specs/0082-persona-council.md, docs/designs/0082-persona-council.md]
@@ -2302,23 +2991,66 @@ parts:
     if_removed: 書いた AI の申告だけでマージに回り、自分の抜け(足していないテスト・文の足し忘れ)が受け入れや本番まで残る
     depends_on: []
     law: []
-    where: [.claude/agents/reviewer.md, .claude/skills/review-pr/SKILL.md, docs/review-viewpoints.md, docs/guides/human-review.md, scripts/pr-merge-lib.mjs, scripts/pr-merge-when-green.mjs, scripts/review-viewpoints.test.mjs, docs/guides/ux-review.md, scripts/ux-screens.mjs, scripts/ux-screens-lib.mjs, scripts/ux-screens.test.mjs, CLAUDE.md]
+    where:
+      [
+        .claude/agents/reviewer.md,
+        .claude/skills/review-pr/SKILL.md,
+        docs/review-viewpoints.md,
+        docs/guides/human-review.md,
+        scripts/pr-merge-lib.mjs,
+        scripts/pr-merge-when-green.mjs,
+        scripts/review-viewpoints.test.mjs,
+        docs/guides/ux-review.md,
+        scripts/ux-screens.mjs,
+        scripts/ux-screens-lib.mjs,
+        scripts/ux-screens.test.mjs,
+        CLAUDE.md,
+      ]
     remove:
-      delete: [.claude/agents/reviewer.md, scripts/review-viewpoints.test.mjs, docs/guides/ux-review.md, scripts/ux-screens.mjs, scripts/ux-screens-lib.mjs, scripts/ux-screens.test.mjs]
+      delete:
+        [
+          .claude/agents/reviewer.md,
+          scripts/review-viewpoints.test.mjs,
+          docs/guides/ux-review.md,
+          scripts/ux-screens.mjs,
+          scripts/ux-screens-lib.mjs,
+          scripts/ux-screens.test.mjs,
+        ]
       edit:
         - { path: scripts/pr-merge-lib.mjs, what: REVIEW_MARK・reviewedShaOf・reviewState を外す }
         - { path: scripts/pr-merge-when-green.mjs, what: reviewed() の2か所を外す }
         - { path: scripts/pr-merge.test.mjs, what: レビューの記録のテストを外す }
-        - { path: package.json, what: test:scripts の scripts/review-viewpoints.test.mjs・scripts/ux-screens.test.mjs と、ux:screens を外す }
-        - { path: .claude/hooks/protected-paths.json, what: reviewer.md と review-viewpoints.md の2行を外す(labeler.yml・CODEOWNERS も) }
-        - { path: .claude/skills/slack-request/SKILL.md, what: 3 の /review-pr と所見の並べ方を外す }
+        - {
+            path: package.json,
+            what: test:scripts の scripts/review-viewpoints.test.mjs・scripts/ux-screens.test.mjs と、ux:screens を外す,
+          }
+        - {
+            path: .claude/hooks/protected-paths.json,
+            what: reviewer.md と review-viewpoints.md の2行を外す(labeler.yml・CODEOWNERS も),
+          }
+        - {
+            path: .claude/skills/slack-request/SKILL.md,
+            what: 3 の /review-pr と所見の並べ方を外す,
+          }
         - { path: docs/concepts/human-decisions.md, what: レビューの所見の行を外す }
         - { path: .claude/skills/review-pr/SKILL.md, what: 1.5・7・7.5 を外す }
-        - { path: docs/review-viewpoints.md, what: 「👥 レビューの人格」と「画面の使いやすさ(UX)」の節を外す }
+        - {
+            path: docs/review-viewpoints.md,
+            what: 「👥 レビューの人格」と「画面の使いやすさ(UX)」の節を外す,
+          }
         - { path: docs/design-system.md, what: 確かめる仕組みの「使いやすさ」の行を外す }
         - { path: docs/guides/human-review.md, what: 7 を外す }
-        - { path: CLAUDE.md, what: 必ず守るの「AI が出した PR は、マージに回す前に /review-pr」の1文を外す }
-      docs: [docs/specs/0096-review-by-other-ai.md, docs/designs/0092-review-by-other-ai.md, docs/specs/0099-ux-reviewer.md, docs/designs/0098-ux-reviewer.md]
+        - {
+            path: CLAUDE.md,
+            what: 必ず守るの「AI が出した PR は、マージに回す前に /review-pr」の1文を外す,
+          }
+      docs:
+        [
+          docs/specs/0096-review-by-other-ai.md,
+          docs/designs/0092-review-by-other-ai.md,
+          docs/specs/0099-ux-reviewer.md,
+          docs/designs/0098-ux-reviewer.md,
+        ]
 
   - id: usability-test
     name: 使いやすさを確かめるテスト(初見の利用者テストと、機械で見る決まり)
@@ -2332,14 +3064,38 @@ parts:
     if_removed: 初めての人のつまずき(どこに置けばいいか分からない・押しても何も起きない)が、受け入れか本番まで見つからない。押した瞬間に消える「消す」が増えても止まらない
     depends_on: [review-by-other-ai]
     law: []
-    where: [.claude/agents/first-time-user.md, .claude/skills/usability-test/SKILL.md, docs/ux/usability-tasks.yaml, docs/ux/usability, apps/web/e2e/usability/browse.ts, apps/web/e2e/usability/server.ts, apps/web/e2e/usability/browse-lib.ts, apps/web/e2e/usability/browse-lib.test.ts, apps/web/src/ux-rules.test.ts, apps/web/e2e/ux-rules.spec.ts]
+    where:
+      [
+        .claude/agents/first-time-user.md,
+        .claude/skills/usability-test/SKILL.md,
+        docs/ux/usability-tasks.yaml,
+        docs/ux/usability,
+        apps/web/e2e/usability/browse.ts,
+        apps/web/e2e/usability/server.ts,
+        apps/web/e2e/usability/browse-lib.ts,
+        apps/web/e2e/usability/browse-lib.test.ts,
+        apps/web/src/ux-rules.test.ts,
+        apps/web/e2e/ux-rules.spec.ts,
+      ]
     remove:
-      delete: [.claude/agents/first-time-user.md, .claude/skills/usability-test/SKILL.md, docs/ux/usability-tasks.yaml, docs/ux/usability, apps/web/e2e/usability, apps/web/src/ux-rules.test.ts, apps/web/e2e/ux-rules.spec.ts]
+      delete:
+        [
+          .claude/agents/first-time-user.md,
+          .claude/skills/usability-test/SKILL.md,
+          docs/ux/usability-tasks.yaml,
+          docs/ux/usability,
+          apps/web/e2e/usability,
+          apps/web/src/ux-rules.test.ts,
+          apps/web/e2e/ux-rules.spec.ts,
+        ]
       edit:
         - { path: package.json, what: ux:browse を外す }
         - { path: apps/web/package.json, what: ux:browse を外す }
         - { path: apps/web/vite.config.ts, what: test.include の e2e/usability を外す }
-        - { path: docs/review-viewpoints.md, what: 「画面の使いやすさ(UX)」の機械で確かめている所から ux-rules と初見の利用者テストを外す }
+        - {
+            path: docs/review-viewpoints.md,
+            what: 「画面の使いやすさ(UX)」の機械で確かめている所から ux-rules と初見の利用者テストを外す,
+          }
         - { path: docs/guides/ux-review.md, what: 10 の今の機械の検査と 11 を外す }
       docs: [docs/specs/0100-usability-test.md, docs/designs/0099-usability-test.md]
 
@@ -2355,9 +3111,22 @@ parts:
     if_removed: 合議や話し合いが条件を集めるだけで、誰も「やる / やらない」を言わない。熱意で何にでも意義を見つける
     depends_on: [persona-kpi]
     law: []
-    where: [.claude/agents/purpose-judge.md, scripts/verdict-lib.mjs, docs/product/verdicts/_template.md, docs/kit/verdicts, docs/guides/kpi.md]
+    where:
+      [
+        .claude/agents/purpose-judge.md,
+        scripts/verdict-lib.mjs,
+        docs/product/verdicts/_template.md,
+        docs/kit/verdicts,
+        docs/guides/kpi.md,
+      ]
     remove:
-      delete: [.claude/agents/purpose-judge.md, scripts/verdict-lib.mjs, scripts/verdict.test.mjs, docs/product/verdicts]
+      delete:
+        [
+          .claude/agents/purpose-judge.md,
+          scripts/verdict-lib.mjs,
+          scripts/verdict.test.mjs,
+          docs/product/verdicts,
+        ]
       edit:
         - { path: scripts/kpi.mjs, what: 意義の判断の記録を読む所(verdict-lib)を外す }
         - { path: package.json, what: test:scripts の scripts/verdict.test.mjs を外す }
@@ -2382,10 +3151,22 @@ parts:
     law: []
     where: [scripts/progress.mjs, scripts/progress-lib.mjs, .github/workflows/progress.yml]
     remove:
-      delete: [scripts/progress.mjs, scripts/progress-lib.mjs, scripts/progress.test.mjs, .github/workflows/progress.yml]
+      delete:
+        [
+          scripts/progress.mjs,
+          scripts/progress-lib.mjs,
+          scripts/progress.test.mjs,
+          .github/workflows/progress.yml,
+        ]
       edit:
-        - { path: package.json, what: progress と、test:scripts の scripts/progress.test.mjs を外す }
-        - { path: .claude/skills/new-feature/SKILL.md, what: 5 の「待つ」と pnpm progress の文を外す }
+        - {
+            path: package.json,
+            what: progress と、test:scripts の scripts/progress.test.mjs を外す,
+          }
+        - {
+            path: .claude/skills/new-feature/SKILL.md,
+            what: 5 の「待つ」と pnpm progress の文を外す,
+          }
         - { path: .claude/skills/accept/SKILL.md, what: 0 の「親 Issue」の行を外す }
         - { path: docs/acceptance/_template.md, what: 「親 Issue」の行を外す }
       docs: [docs/specs/0086-progress-control.md]
@@ -2401,17 +3182,43 @@ parts:
     if_removed: 人が決めることがスキルと手引きに散らばり、どれが仕組みで止まるか分からない。判断待ちが PR の中に埋もれる
     depends_on: []
     law: []
-    where: [docs/concepts/human-decisions.md, scripts/human-queue.mjs, scripts/human-queue-lib.mjs, .github/workflows/human-queue.yml]
+    where:
+      [
+        docs/concepts/human-decisions.md,
+        scripts/human-queue.mjs,
+        scripts/human-queue-lib.mjs,
+        .github/workflows/human-queue.yml,
+      ]
     remove:
-      delete: [docs/concepts/human-decisions.md, scripts/human-queue.mjs, scripts/human-queue-lib.mjs, scripts/human-queue.test.mjs, .github/workflows/human-queue.yml]
+      delete:
+        [
+          docs/concepts/human-decisions.md,
+          scripts/human-queue.mjs,
+          scripts/human-queue-lib.mjs,
+          scripts/human-queue.test.mjs,
+          .github/workflows/human-queue.yml,
+        ]
       edit:
-        - { path: package.json, what: queue と、test:scripts の scripts/human-queue.test.mjs を外す }
+        - {
+            path: package.json,
+            what: queue と、test:scripts の scripts/human-queue.test.mjs を外す,
+          }
         - { path: scripts/bets.mjs, what: PR の本文の問いの数(prQuestionProblems)を外す }
-        - { path: scripts/pr-merge-when-green.mjs, what: 会話の答えの記録(answerComment・answeredAtOf・hasAnswer)を外す }
+        - {
+            path: scripts/pr-merge-when-green.mjs,
+            what: 会話の答えの記録(answerComment・answeredAtOf・hasAnswer)を外す,
+          }
         - { path: .github/labels.yml, what: needs-human を外す(pnpm setup:labels) }
         - { path: docs/concepts/README.md, what: human-decisions.md の行を外す }
-        - { path: .github/scripts/ai-open-prs.test.mjs, what: human-queue-lib.mjs との突き合わせ(QUEUE_LABELS・prQuestions)を外す }
-      docs: [docs/specs/0085-human-decisions-queue.md, docs/adr/0085-conversation-answers-merge-high-risk.md]
+        - {
+            path: .github/scripts/ai-open-prs.test.mjs,
+            what: human-queue-lib.mjs との突き合わせ(QUEUE_LABELS・prQuestions)を外す,
+          }
+      docs:
+        [
+          docs/specs/0085-human-decisions-queue.md,
+          docs/adr/0085-conversation-answers-merge-high-risk.md,
+        ]
   - id: slack-requests
     name: Slack で頼むと PR → 返事でマージ(/slack-request)
     group: process
@@ -2424,20 +3231,55 @@ parts:
     if_removed: 頼むたびに手元の Claude Code で対話し、答えは GitHub のコメント、マージは人が押す
     depends_on: []
     law: []
-    where: [.claude/skills/slack-request/SKILL.md, scripts/pr-merge-when-green.mjs, scripts/pr-merge-lib.mjs, scripts/cloud-setup.sh, docs/guides/slack.md]
+    where:
+      [
+        .claude/skills/slack-request/SKILL.md,
+        scripts/pr-merge-when-green.mjs,
+        scripts/pr-merge-lib.mjs,
+        scripts/cloud-setup.sh,
+        docs/guides/slack.md,
+      ]
     remove:
-      delete: [.claude/skills/slack-request, scripts/pr-merge-when-green.mjs, scripts/pr-merge-lib.mjs, scripts/pr-merge.test.mjs, scripts/cloud-setup.sh]
+      delete:
+        [
+          .claude/skills/slack-request,
+          scripts/pr-merge-when-green.mjs,
+          scripts/pr-merge-lib.mjs,
+          scripts/pr-merge.test.mjs,
+          scripts/cloud-setup.sh,
+        ]
       edit:
-        - { path: package.json, what: pr:merge-when-green と、test:scripts の scripts/pr-merge.test.mjs を外す }
-        - { path: .claude/hooks/guard-bash.mjs, what: checkMerge の KIT_AI_MERGE とスクリプトの例外を外す(マージは全部止める)。テストも }
-        - { path: scripts/decisions-lib.mjs, what: 会話の答え(conversationAnswerOf・soloFrom・conversationAnswerProblems)を外す。decision-evidence.mjs とテストも }
+        - {
+            path: package.json,
+            what: pr:merge-when-green と、test:scripts の scripts/pr-merge.test.mjs を外す,
+          }
+        - {
+            path: .claude/hooks/guard-bash.mjs,
+            what: checkMerge の KIT_AI_MERGE とスクリプトの例外を外す(マージは全部止める)。テストも,
+          }
+        - {
+            path: scripts/decisions-lib.mjs,
+            what: 会話の答え(conversationAnswerOf・soloFrom・conversationAnswerProblems)を外す。decision-evidence.mjs とテストも,
+          }
         - { path: CLAUDE.md, what: 会話の答えの1文・/slack-request の行・マージの例外を外す }
         - { path: docs/guides/slack.md, what: 「🧍 1人の間のおすすめ」を外す }
         - { path: docs/guides/human-review.md, what: 2 の会話の答えの例外を外す }
         - { path: docs/scenarios/gaps.md, what: 条件 8 と G-124 }
-        - { path: .github/scripts/ai-open-prs.test.mjs, what: pr-merge-lib.mjs との突き合わせ(sensorsOnlyFrom)を外す }
-        - { path: .github/setup.yml, what: ai_merge(センサーだけで入れる範囲)を外す。docs/guides/throughput.md の 4 も }
-      docs: [docs/specs/0080-slack-requests.md, docs/designs/0080-slack-requests.md, docs/adr/0082-solo-conversation-answers-and-ai-merge.md, docs/adr/0086-ai-merge-is-the-owners-choice.md]
+        - {
+            path: .github/scripts/ai-open-prs.test.mjs,
+            what: pr-merge-lib.mjs との突き合わせ(sensorsOnlyFrom)を外す,
+          }
+        - {
+            path: .github/setup.yml,
+            what: ai_merge(センサーだけで入れる範囲)を外す。docs/guides/throughput.md の 4 も,
+          }
+      docs:
+        [
+          docs/specs/0080-slack-requests.md,
+          docs/designs/0080-slack-requests.md,
+          docs/adr/0082-solo-conversation-answers-and-ai-merge.md,
+          docs/adr/0086-ai-merge-is-the-owners-choice.md,
+        ]
 
   - id: checkup
     name: 点検(/checkup)
@@ -2452,11 +3294,30 @@ parts:
     depends_on: [harness, cve-triage]
     law:
       - ISMS 9.1(監視・測定)・5.36(順守の確認)
-    where: [docs/checkup/todo.yaml, docs/checkup/README.md, scripts/checkup/run.mjs, .claude/skills/checkup/SKILL.md, .claude/skills/checkup-refresh/SKILL.md, .github/workflows/checkup.yml, docs/designs/0007-checkup.md]
+    where:
+      [
+        docs/checkup/todo.yaml,
+        docs/checkup/README.md,
+        scripts/checkup/run.mjs,
+        .claude/skills/checkup/SKILL.md,
+        .claude/skills/checkup-refresh/SKILL.md,
+        .github/workflows/checkup.yml,
+        docs/designs/0007-checkup.md,
+      ]
     remove:
-      delete: [docs/checkup, scripts/checkup, .claude/skills/checkup, .claude/skills/checkup-refresh, .github/workflows/checkup.yml]
+      delete:
+        [
+          docs/checkup,
+          scripts/checkup,
+          .claude/skills/checkup,
+          .claude/skills/checkup-refresh,
+          .github/workflows/checkup.yml,
+        ]
       edit:
-        - { path: package.json, what: checkup・checkup:answer を外す・test:scripts から scripts/checkup/*.test.mjs を外す }
+        - {
+            path: package.json,
+            what: checkup・checkup:answer を外す・test:scripts から scripts/checkup/*.test.mjs を外す,
+          }
         - { path: docs/playbook.md, what: 点検の台帳を指す1行を外す }
         - { path: docs/guides/automation.md, what: checkup.yml の行を外す }
       docs: [docs/specs/0007-checkup.md, docs/designs/0007-checkup.md]

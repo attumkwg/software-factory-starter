@@ -11,9 +11,7 @@ import { emailChanges } from "./schema.ts";
 export type NoMail = { skip: string };
 
 export type AccountNotice =
-  | "organizations.password_changed"
-  | "organizations.mfa_enabled"
-  | "organizations.mfa_disabled";
+  "organizations.password_changed" | "organizations.mfa_enabled" | "organizations.mfa_disabled";
 
 const NOTICES: Record<AccountNotice, { subject: string; body: string; warn: boolean }> = {
   "organizations.password_changed": {
