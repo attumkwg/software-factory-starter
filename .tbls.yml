@@ -2,6 +2,7 @@
 # 先に docker compose up -d(DB と移行)を済ませておく。CI には入れていない。
 # 中身(どの表が何か)の正は docs/domain/。ここには短い説明と、そこへの道しるべだけを書く。
 dsn: postgres://app_owner:app_owner@db:5432/app?sslmode=disable
+desc: "手元の docker compose の Postgres(docker-compose.yml の db。今は 19。作ったときの版は schema.json の database_version)から作った。本番の Aurora の版は infra/terraform/modules/aurora の engine_version(今は 17)で、手元と違う(Issue #249)。版を上げたらこの1行も直す"
 docPath: docs/db
 format:
   adjust: true

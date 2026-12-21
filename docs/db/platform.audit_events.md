@@ -22,12 +22,19 @@
 
 ## Constraints
 
-| Name                                        | Type        | Definition                                                                        |
-| ------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
-| audit_events_actor_kind_check               | CHECK       | CHECK ((actor_kind = ANY (ARRAY['user'::text, 'support'::text, 'system'::text]))) |
-| audit_events_outcome_check                  | CHECK       | CHECK ((outcome = ANY (ARRAY['allowed'::text, 'denied'::text])))                  |
-| audit_events_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)               |
-| audit_events_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                  |
+| Name                                        | Type        | Definition                                                                                                |
+| ------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| audit_events_action_not_null                | n           | NOT NULL action                                                                                           |
+| audit_events_actor_kind_check               | CHECK       | CHECK ((actor_kind = ANY (ARRAY['user'::text, 'support'::text, 'system'::text, 'scim'::text]))) NOT VALID |
+| audit_events_actor_kind_not_null            | n           | NOT NULL actor_kind                                                                                       |
+| audit_events_details_not_null               | n           | NOT NULL details                                                                                          |
+| audit_events_id_not_null                    | n           | NOT NULL id                                                                                               |
+| audit_events_occurred_at_not_null           | n           | NOT NULL occurred_at                                                                                      |
+| audit_events_outcome_check                  | CHECK       | CHECK ((outcome = ANY (ARRAY['allowed'::text, 'denied'::text])))                                          |
+| audit_events_outcome_not_null               | n           | NOT NULL outcome                                                                                          |
+| audit_events_tenant_id_not_null             | n           | NOT NULL tenant_id                                                                                        |
+| audit_events_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)                                       |
+| audit_events_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                                          |
 
 ## Indexes
 

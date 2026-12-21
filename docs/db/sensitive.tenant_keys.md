@@ -15,9 +15,13 @@
 
 ## Constraints
 
-| Name             | Type        | Definition              |
-| ---------------- | ----------- | ----------------------- |
-| tenant_keys_pkey | PRIMARY KEY | PRIMARY KEY (tenant_id) |
+| Name                             | Type        | Definition              |
+| -------------------------------- | ----------- | ----------------------- |
+| tenant_keys_created_at_not_null  | n           | NOT NULL created_at     |
+| tenant_keys_kms_key_id_not_null  | n           | NOT NULL kms_key_id     |
+| tenant_keys_tenant_id_not_null   | n           | NOT NULL tenant_id      |
+| tenant_keys_wrapped_key_not_null | n           | NOT NULL wrapped_key    |
+| tenant_keys_pkey                 | PRIMARY KEY | PRIMARY KEY (tenant_id) |
 
 ## Indexes
 

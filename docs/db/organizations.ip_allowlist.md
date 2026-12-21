@@ -18,6 +18,11 @@
 
 | Name                                        | Type        | Definition                                                                        |
 | ------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| ip_allowlist_cidr_not_null                  | n           | NOT NULL cidr                                                                     |
+| ip_allowlist_created_at_not_null            | n           | NOT NULL created_at                                                               |
+| ip_allowlist_created_by_not_null            | n           | NOT NULL created_by                                                               |
+| ip_allowlist_id_not_null                    | n           | NOT NULL id                                                                       |
+| ip_allowlist_tenant_id_not_null             | n           | NOT NULL tenant_id                                                                |
 | ip_allowlist_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)               |
 | ip_allowlist_created_by_fkey                | FOREIGN KEY | FOREIGN KEY (tenant_id, created_by) REFERENCES organizations.users(tenant_id, id) |
 | ip_allowlist_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                  |

@@ -17,6 +17,10 @@
 
 | Name                                         | Type        | Definition                                                          |
 | -------------------------------------------- | ----------- | ------------------------------------------------------------------- |
+| feature_flags_enabled_at_not_null            | n           | NOT NULL enabled_at                                                 |
+| feature_flags_flag_not_null                  | n           | NOT NULL flag                                                       |
+| feature_flags_id_not_null                    | n           | NOT NULL id                                                         |
+| feature_flags_tenant_id_not_null             | n           | NOT NULL tenant_id                                                  |
 | feature_flags_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id) |
 | feature_flags_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                    |
 | feature_flags_tenant_flag_key                | UNIQUE      | UNIQUE (tenant_id, flag)                                            |

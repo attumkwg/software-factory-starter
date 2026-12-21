@@ -18,6 +18,11 @@
 
 | Name                                             | Type        | Definition                                                          |
 | ------------------------------------------------ | ----------- | ------------------------------------------------------------------- |
+| pmf_survey_counts_answer_not_null                | n           | NOT NULL answer                                                     |
+| pmf_survey_counts_count_not_null                 | n           | NOT NULL count                                                      |
+| pmf_survey_counts_id_not_null                    | n           | NOT NULL id                                                         |
+| pmf_survey_counts_round_not_null                 | n           | NOT NULL round                                                      |
+| pmf_survey_counts_tenant_id_not_null             | n           | NOT NULL tenant_id                                                  |
 | pmf_survey_counts_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id) |
 | pmf_survey_counts_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                    |
 | pmf_survey_counts_answer_key                     | UNIQUE      | UNIQUE (tenant_id, round, answer)                                   |

@@ -20,6 +20,12 @@
 
 | Name                                   | Type        | Definition                                                                        |
 | -------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| domains_created_at_not_null            | n           | NOT NULL created_at                                                               |
+| domains_created_by_not_null            | n           | NOT NULL created_by                                                               |
+| domains_domain_not_null                | n           | NOT NULL domain                                                                   |
+| domains_id_not_null                    | n           | NOT NULL id                                                                       |
+| domains_tenant_id_not_null             | n           | NOT NULL tenant_id                                                                |
+| domains_verify_token_not_null          | n           | NOT NULL verify_token                                                             |
 | domains_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)               |
 | domains_created_by_fkey                | FOREIGN KEY | FOREIGN KEY (tenant_id, created_by) REFERENCES organizations.users(tenant_id, id) |
 | domains_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                                  |

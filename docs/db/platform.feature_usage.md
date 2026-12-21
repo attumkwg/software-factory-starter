@@ -18,6 +18,11 @@
 
 | Name                                         | Type        | Definition                                                                     |
 | -------------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| feature_usage_day_not_null                   | n           | NOT NULL day                                                                   |
+| feature_usage_feature_not_null               | n           | NOT NULL feature                                                               |
+| feature_usage_id_not_null                    | n           | NOT NULL id                                                                    |
+| feature_usage_tenant_id_not_null             | n           | NOT NULL tenant_id                                                             |
+| feature_usage_user_id_not_null               | n           | NOT NULL user_id                                                               |
 | feature_usage_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)            |
 | feature_usage_user_fkey                      | FOREIGN KEY | FOREIGN KEY (tenant_id, user_id) REFERENCES organizations.users(tenant_id, id) |
 | feature_usage_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                               |

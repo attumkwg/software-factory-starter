@@ -1,5 +1,6 @@
 {
   "name": "app",
+  "desc": "手元の docker compose の Postgres(docker-compose.yml の db。今は 19。作ったときの版は schema.json の database_version)から作った。本番の Aurora の版は infra/terraform/modules/aurora の engine_version(今は 17)で、手元と違う(Issue #249)。版を上げたらこの1行も直す",
   "tables": [
     {
       "name": "projects.projects",
@@ -64,6 +65,56 @@
         }
       ],
       "constraints": [
+        {
+          "name": "projects_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "projects.projects",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "projects_created_by_not_null",
+          "type": "n",
+          "def": "NOT NULL created_by",
+          "table": "projects.projects",
+          "referenced_table": "",
+          "columns": [
+            "created_by"
+          ]
+        },
+        {
+          "name": "projects_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "projects.projects",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "projects_name_not_null",
+          "type": "n",
+          "def": "NOT NULL name",
+          "table": "projects.projects",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "projects_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "projects.projects",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
         {
           "name": "projects_pkey",
           "type": "PRIMARY KEY",
@@ -192,6 +243,76 @@
       ],
       "constraints": [
         {
+          "name": "tasks_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "tasks.tasks",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "tasks_done_not_null",
+          "type": "n",
+          "def": "NOT NULL done",
+          "table": "tasks.tasks",
+          "referenced_table": "",
+          "columns": [
+            "done"
+          ]
+        },
+        {
+          "name": "tasks_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "tasks.tasks",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "tasks_project_id_not_null",
+          "type": "n",
+          "def": "NOT NULL project_id",
+          "table": "tasks.tasks",
+          "referenced_table": "",
+          "columns": [
+            "project_id"
+          ]
+        },
+        {
+          "name": "tasks_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "tasks.tasks",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "tasks_title_not_null",
+          "type": "n",
+          "def": "NOT NULL title",
+          "table": "tasks.tasks",
+          "referenced_table": "",
+          "columns": [
+            "title"
+          ]
+        },
+        {
+          "name": "tasks_updated_at_not_null",
+          "type": "n",
+          "def": "NOT NULL updated_at",
+          "table": "tasks.tasks",
+          "referenced_table": "",
+          "columns": [
+            "updated_at"
+          ]
+        },
+        {
           "name": "tasks_project_fkey",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id, project_id) REFERENCES projects.projects(tenant_id, id) ON DELETE CASCADE",
@@ -265,6 +386,13 @@
           "nullable": false,
           "default": "false",
           "comment": "全員に二段階認証を必須にするか(管理者が入れ・切る。運営の組織は最初から true で切れない)"
+        },
+        {
+          "name": "task_completed_mail",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true",
+          "comment": "タスクが完了したメールを送るか(管理者が止め・戻す。送る直前に読む。docs/specs/0093-task-mail-switch.md)"
         }
       ],
       "indexes": [
@@ -278,6 +406,66 @@
         }
       ],
       "constraints": [
+        {
+          "name": "tenants_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "organizations.tenants",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "tenants_mfa_required_not_null",
+          "type": "n",
+          "def": "NOT NULL mfa_required",
+          "table": "organizations.tenants",
+          "referenced_table": "",
+          "columns": [
+            "mfa_required"
+          ]
+        },
+        {
+          "name": "tenants_name_not_null",
+          "type": "n",
+          "def": "NOT NULL name",
+          "table": "organizations.tenants",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "tenants_task_completed_mail_not_null",
+          "type": "n",
+          "def": "NOT NULL task_completed_mail",
+          "table": "organizations.tenants",
+          "referenced_table": "",
+          "columns": [
+            "task_completed_mail"
+          ]
+        },
+        {
+          "name": "tenants_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.tenants",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "tenants_time_zone_not_null",
+          "type": "n",
+          "def": "NOT NULL time_zone",
+          "table": "organizations.tenants",
+          "referenced_table": "",
+          "columns": [
+            "time_zone"
+          ]
+        },
         {
           "name": "tenants_pkey",
           "type": "PRIMARY KEY",
@@ -358,6 +546,18 @@
           "nullable": false,
           "default": "false",
           "comment": "SSO を必須にした組織の緊急用のアカウント(パスワード+二段階認証で入れる管理者。1組織 2人まで。管理者のときだけ効く)"
+        },
+        {
+          "name": "disabled_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "comment": "SCIM(情シスの道具)で止めた時刻。止めた人は関所もログインも通らない(行と監査ログは残す)"
+        },
+        {
+          "name": "scim_external_id",
+          "type": "text",
+          "nullable": true,
+          "comment": "情シスの道具の側の人の ID(SCIM の externalId)"
         }
       ],
       "indexes": [
@@ -398,6 +598,86 @@
         }
       ],
       "constraints": [
+        {
+          "name": "users_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "organizations.users",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "users_email_not_null",
+          "type": "n",
+          "def": "NOT NULL email",
+          "table": "organizations.users",
+          "referenced_table": "",
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "users_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.users",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "users_mfa_enabled_not_null",
+          "type": "n",
+          "def": "NOT NULL mfa_enabled",
+          "table": "organizations.users",
+          "referenced_table": "",
+          "columns": [
+            "mfa_enabled"
+          ]
+        },
+        {
+          "name": "users_name_not_null",
+          "type": "n",
+          "def": "NOT NULL name",
+          "table": "organizations.users",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "users_role_not_null",
+          "type": "n",
+          "def": "NOT NULL role",
+          "table": "organizations.users",
+          "referenced_table": "",
+          "columns": [
+            "role"
+          ]
+        },
+        {
+          "name": "users_sso_exempt_not_null",
+          "type": "n",
+          "def": "NOT NULL sso_exempt",
+          "table": "organizations.users",
+          "referenced_table": "",
+          "columns": [
+            "sso_exempt"
+          ]
+        },
+        {
+          "name": "users_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.users",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
         {
           "name": "users_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
@@ -521,6 +801,76 @@
       ],
       "constraints": [
         {
+          "name": "outbox_attempts_not_null",
+          "type": "n",
+          "def": "NOT NULL attempts",
+          "table": "platform.outbox",
+          "referenced_table": "",
+          "columns": [
+            "attempts"
+          ]
+        },
+        {
+          "name": "outbox_available_at_not_null",
+          "type": "n",
+          "def": "NOT NULL available_at",
+          "table": "platform.outbox",
+          "referenced_table": "",
+          "columns": [
+            "available_at"
+          ]
+        },
+        {
+          "name": "outbox_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "platform.outbox",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "outbox_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "platform.outbox",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "outbox_payload_not_null",
+          "type": "n",
+          "def": "NOT NULL payload",
+          "table": "platform.outbox",
+          "referenced_table": "",
+          "columns": [
+            "payload"
+          ]
+        },
+        {
+          "name": "outbox_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "platform.outbox",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "outbox_topic_not_null",
+          "type": "n",
+          "def": "NOT NULL topic",
+          "table": "platform.outbox",
+          "referenced_table": "",
+          "columns": [
+            "topic"
+          ]
+        },
+        {
           "name": "outbox_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -633,13 +983,63 @@
       ],
       "constraints": [
         {
+          "name": "audit_events_action_not_null",
+          "type": "n",
+          "def": "NOT NULL action",
+          "table": "platform.audit_events",
+          "referenced_table": "",
+          "columns": [
+            "action"
+          ]
+        },
+        {
           "name": "audit_events_actor_kind_check",
           "type": "CHECK",
-          "def": "CHECK ((actor_kind = ANY (ARRAY['user'::text, 'support'::text, 'system'::text])))",
+          "def": "CHECK ((actor_kind = ANY (ARRAY['user'::text, 'support'::text, 'system'::text, 'scim'::text]))) NOT VALID",
           "table": "platform.audit_events",
           "referenced_table": "",
           "columns": [
             "actor_kind"
+          ]
+        },
+        {
+          "name": "audit_events_actor_kind_not_null",
+          "type": "n",
+          "def": "NOT NULL actor_kind",
+          "table": "platform.audit_events",
+          "referenced_table": "",
+          "columns": [
+            "actor_kind"
+          ]
+        },
+        {
+          "name": "audit_events_details_not_null",
+          "type": "n",
+          "def": "NOT NULL details",
+          "table": "platform.audit_events",
+          "referenced_table": "",
+          "columns": [
+            "details"
+          ]
+        },
+        {
+          "name": "audit_events_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "platform.audit_events",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "audit_events_occurred_at_not_null",
+          "type": "n",
+          "def": "NOT NULL occurred_at",
+          "table": "platform.audit_events",
+          "referenced_table": "",
+          "columns": [
+            "occurred_at"
           ]
         },
         {
@@ -650,6 +1050,26 @@
           "referenced_table": "",
           "columns": [
             "outcome"
+          ]
+        },
+        {
+          "name": "audit_events_outcome_not_null",
+          "type": "n",
+          "def": "NOT NULL outcome",
+          "table": "platform.audit_events",
+          "referenced_table": "",
+          "columns": [
+            "outcome"
+          ]
+        },
+        {
+          "name": "audit_events_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "platform.audit_events",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
           ]
         },
         {
@@ -769,6 +1189,66 @@
       ],
       "constraints": [
         {
+          "name": "support_grants_code_hash_not_null",
+          "type": "n",
+          "def": "NOT NULL code_hash",
+          "table": "organizations.support_grants",
+          "referenced_table": "",
+          "columns": [
+            "code_hash"
+          ]
+        },
+        {
+          "name": "support_grants_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "organizations.support_grants",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "support_grants_expires_at_not_null",
+          "type": "n",
+          "def": "NOT NULL expires_at",
+          "table": "organizations.support_grants",
+          "referenced_table": "",
+          "columns": [
+            "expires_at"
+          ]
+        },
+        {
+          "name": "support_grants_granted_by_not_null",
+          "type": "n",
+          "def": "NOT NULL granted_by",
+          "table": "organizations.support_grants",
+          "referenced_table": "",
+          "columns": [
+            "granted_by"
+          ]
+        },
+        {
+          "name": "support_grants_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.support_grants",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "support_grants_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.support_grants",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
           "name": "support_grants_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -885,6 +1365,86 @@
       ],
       "constraints": [
         {
+          "name": "support_sessions_expires_at_not_null",
+          "type": "n",
+          "def": "NOT NULL expires_at",
+          "table": "organizations.support_sessions",
+          "referenced_table": "",
+          "columns": [
+            "expires_at"
+          ]
+        },
+        {
+          "name": "support_sessions_grant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL grant_id",
+          "table": "organizations.support_sessions",
+          "referenced_table": "",
+          "columns": [
+            "grant_id"
+          ]
+        },
+        {
+          "name": "support_sessions_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.support_sessions",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "support_sessions_staff_email_not_null",
+          "type": "n",
+          "def": "NOT NULL staff_email",
+          "table": "organizations.support_sessions",
+          "referenced_table": "",
+          "columns": [
+            "staff_email"
+          ]
+        },
+        {
+          "name": "support_sessions_staff_name_not_null",
+          "type": "n",
+          "def": "NOT NULL staff_name",
+          "table": "organizations.support_sessions",
+          "referenced_table": "",
+          "columns": [
+            "staff_name"
+          ]
+        },
+        {
+          "name": "support_sessions_staff_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL staff_user_id",
+          "table": "organizations.support_sessions",
+          "referenced_table": "",
+          "columns": [
+            "staff_user_id"
+          ]
+        },
+        {
+          "name": "support_sessions_started_at_not_null",
+          "type": "n",
+          "def": "NOT NULL started_at",
+          "table": "organizations.support_sessions",
+          "referenced_table": "",
+          "columns": [
+            "started_at"
+          ]
+        },
+        {
+          "name": "support_sessions_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.support_sessions",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
           "name": "support_sessions_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -989,6 +1549,66 @@
         }
       ],
       "constraints": [
+        {
+          "name": "email_changes_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.email_changes",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "email_changes_new_email_not_null",
+          "type": "n",
+          "def": "NOT NULL new_email",
+          "table": "organizations.email_changes",
+          "referenced_table": "",
+          "columns": [
+            "new_email"
+          ]
+        },
+        {
+          "name": "email_changes_previous_email_not_null",
+          "type": "n",
+          "def": "NOT NULL previous_email",
+          "table": "organizations.email_changes",
+          "referenced_table": "",
+          "columns": [
+            "previous_email"
+          ]
+        },
+        {
+          "name": "email_changes_requested_at_not_null",
+          "type": "n",
+          "def": "NOT NULL requested_at",
+          "table": "organizations.email_changes",
+          "referenced_table": "",
+          "columns": [
+            "requested_at"
+          ]
+        },
+        {
+          "name": "email_changes_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.email_changes",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "email_changes_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "organizations.email_changes",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
         {
           "name": "email_changes_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
@@ -1104,6 +1724,86 @@
       ],
       "constraints": [
         {
+          "name": "consents_accepted_at_not_null",
+          "type": "n",
+          "def": "NOT NULL accepted_at",
+          "table": "legal.consents",
+          "referenced_table": "",
+          "columns": [
+            "accepted_at"
+          ]
+        },
+        {
+          "name": "consents_capacity_not_null",
+          "type": "n",
+          "def": "NOT NULL capacity",
+          "table": "legal.consents",
+          "referenced_table": "",
+          "columns": [
+            "capacity"
+          ]
+        },
+        {
+          "name": "consents_document_not_null",
+          "type": "n",
+          "def": "NOT NULL document",
+          "table": "legal.consents",
+          "referenced_table": "",
+          "columns": [
+            "document"
+          ]
+        },
+        {
+          "name": "consents_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "legal.consents",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "consents_source_not_null",
+          "type": "n",
+          "def": "NOT NULL source",
+          "table": "legal.consents",
+          "referenced_table": "",
+          "columns": [
+            "source"
+          ]
+        },
+        {
+          "name": "consents_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "legal.consents",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "consents_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "legal.consents",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
+        {
+          "name": "consents_version_not_null",
+          "type": "n",
+          "def": "NOT NULL version",
+          "table": "legal.consents",
+          "referenced_table": "",
+          "columns": [
+            "version"
+          ]
+        },
+        {
           "name": "consents_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -1217,6 +1917,66 @@
       ],
       "constraints": [
         {
+          "name": "notices_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "legal.notices",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "notices_document_not_null",
+          "type": "n",
+          "def": "NOT NULL document",
+          "table": "legal.notices",
+          "referenced_table": "",
+          "columns": [
+            "document"
+          ]
+        },
+        {
+          "name": "notices_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "legal.notices",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "notices_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "legal.notices",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "notices_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "legal.notices",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
+        {
+          "name": "notices_version_not_null",
+          "type": "n",
+          "def": "NOT NULL version",
+          "table": "legal.notices",
+          "referenced_table": "",
+          "columns": [
+            "version"
+          ]
+        },
+        {
           "name": "notices_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -1319,6 +2079,46 @@
       ],
       "constraints": [
         {
+          "name": "feature_flags_enabled_at_not_null",
+          "type": "n",
+          "def": "NOT NULL enabled_at",
+          "table": "platform.feature_flags",
+          "referenced_table": "",
+          "columns": [
+            "enabled_at"
+          ]
+        },
+        {
+          "name": "feature_flags_flag_not_null",
+          "type": "n",
+          "def": "NOT NULL flag",
+          "table": "platform.feature_flags",
+          "referenced_table": "",
+          "columns": [
+            "flag"
+          ]
+        },
+        {
+          "name": "feature_flags_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "platform.feature_flags",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "feature_flags_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "platform.feature_flags",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
           "name": "feature_flags_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -1420,6 +2220,56 @@
       ],
       "constraints": [
         {
+          "name": "feature_usage_day_not_null",
+          "type": "n",
+          "def": "NOT NULL day",
+          "table": "platform.feature_usage",
+          "referenced_table": "",
+          "columns": [
+            "day"
+          ]
+        },
+        {
+          "name": "feature_usage_feature_not_null",
+          "type": "n",
+          "def": "NOT NULL feature",
+          "table": "platform.feature_usage",
+          "referenced_table": "",
+          "columns": [
+            "feature"
+          ]
+        },
+        {
+          "name": "feature_usage_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "platform.feature_usage",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "feature_usage_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "platform.feature_usage",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "feature_usage_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "platform.feature_usage",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
+        {
           "name": "feature_usage_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -1512,6 +2362,46 @@
         }
       ],
       "constraints": [
+        {
+          "name": "tenant_keys_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "sensitive.tenant_keys",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "tenant_keys_kms_key_id_not_null",
+          "type": "n",
+          "def": "NOT NULL kms_key_id",
+          "table": "sensitive.tenant_keys",
+          "referenced_table": "",
+          "columns": [
+            "kms_key_id"
+          ]
+        },
+        {
+          "name": "tenant_keys_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "sensitive.tenant_keys",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "tenant_keys_wrapped_key_not_null",
+          "type": "n",
+          "def": "NOT NULL wrapped_key",
+          "table": "sensitive.tenant_keys",
+          "referenced_table": "",
+          "columns": [
+            "wrapped_key"
+          ]
+        },
         {
           "name": "tenant_keys_pkey",
           "type": "PRIMARY KEY",
@@ -1629,6 +2519,76 @@
         }
       ],
       "constraints": [
+        {
+          "name": "invitations_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "organizations.invitations",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "invitations_email_not_null",
+          "type": "n",
+          "def": "NOT NULL email",
+          "table": "organizations.invitations",
+          "referenced_table": "",
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "invitations_expires_at_not_null",
+          "type": "n",
+          "def": "NOT NULL expires_at",
+          "table": "organizations.invitations",
+          "referenced_table": "",
+          "columns": [
+            "expires_at"
+          ]
+        },
+        {
+          "name": "invitations_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.invitations",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "invitations_invited_by_not_null",
+          "type": "n",
+          "def": "NOT NULL invited_by",
+          "table": "organizations.invitations",
+          "referenced_table": "",
+          "columns": [
+            "invited_by"
+          ]
+        },
+        {
+          "name": "invitations_role_not_null",
+          "type": "n",
+          "def": "NOT NULL role",
+          "table": "organizations.invitations",
+          "referenced_table": "",
+          "columns": [
+            "role"
+          ]
+        },
+        {
+          "name": "invitations_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.invitations",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
         {
           "name": "invitations_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
@@ -1754,6 +2714,56 @@
       ],
       "constraints": [
         {
+          "name": "tenant_plans_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "platform.tenant_plans",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "tenant_plans_effective_on_not_null",
+          "type": "n",
+          "def": "NOT NULL effective_on",
+          "table": "platform.tenant_plans",
+          "referenced_table": "",
+          "columns": [
+            "effective_on"
+          ]
+        },
+        {
+          "name": "tenant_plans_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "platform.tenant_plans",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "tenant_plans_plan_not_null",
+          "type": "n",
+          "def": "NOT NULL plan",
+          "table": "platform.tenant_plans",
+          "referenced_table": "",
+          "columns": [
+            "plan"
+          ]
+        },
+        {
+          "name": "tenant_plans_price_list_not_null",
+          "type": "n",
+          "def": "NOT NULL price_list",
+          "table": "platform.tenant_plans",
+          "referenced_table": "",
+          "columns": [
+            "price_list"
+          ]
+        },
+        {
           "name": "tenant_plans_seats_positive",
           "type": "CHECK",
           "def": "CHECK (((seats IS NULL) OR (seats \u003e 0)))",
@@ -1761,6 +2771,16 @@
           "referenced_table": "",
           "columns": [
             "seats"
+          ]
+        },
+        {
+          "name": "tenant_plans_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "platform.tenant_plans",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
           ]
         },
         {
@@ -1842,6 +2862,56 @@
         }
       ],
       "constraints": [
+        {
+          "name": "pmf_survey_asked_day_not_null",
+          "type": "n",
+          "def": "NOT NULL day",
+          "table": "platform.pmf_survey_asked",
+          "referenced_table": "",
+          "columns": [
+            "day"
+          ]
+        },
+        {
+          "name": "pmf_survey_asked_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "platform.pmf_survey_asked",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "pmf_survey_asked_round_not_null",
+          "type": "n",
+          "def": "NOT NULL round",
+          "table": "platform.pmf_survey_asked",
+          "referenced_table": "",
+          "columns": [
+            "round"
+          ]
+        },
+        {
+          "name": "pmf_survey_asked_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "platform.pmf_survey_asked",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "pmf_survey_asked_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "platform.pmf_survey_asked",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
         {
           "name": "pmf_survey_asked_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
@@ -1949,6 +3019,56 @@
       ],
       "constraints": [
         {
+          "name": "pmf_survey_counts_answer_not_null",
+          "type": "n",
+          "def": "NOT NULL answer",
+          "table": "platform.pmf_survey_counts",
+          "referenced_table": "",
+          "columns": [
+            "answer"
+          ]
+        },
+        {
+          "name": "pmf_survey_counts_count_not_null",
+          "type": "n",
+          "def": "NOT NULL count",
+          "table": "platform.pmf_survey_counts",
+          "referenced_table": "",
+          "columns": [
+            "count"
+          ]
+        },
+        {
+          "name": "pmf_survey_counts_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "platform.pmf_survey_counts",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "pmf_survey_counts_round_not_null",
+          "type": "n",
+          "def": "NOT NULL round",
+          "table": "platform.pmf_survey_counts",
+          "referenced_table": "",
+          "columns": [
+            "round"
+          ]
+        },
+        {
+          "name": "pmf_survey_counts_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "platform.pmf_survey_counts",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
           "name": "pmf_survey_counts_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -2055,6 +3175,96 @@
         }
       ],
       "constraints": [
+        {
+          "name": "lp_daily_counts_confirmations_not_null",
+          "type": "n",
+          "def": "NOT NULL confirmations",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "confirmations"
+          ]
+        },
+        {
+          "name": "lp_daily_counts_day_not_null",
+          "type": "n",
+          "def": "NOT NULL day",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "day"
+          ]
+        },
+        {
+          "name": "lp_daily_counts_path_not_null",
+          "type": "n",
+          "def": "NOT NULL path",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "path"
+          ]
+        },
+        {
+          "name": "lp_daily_counts_registrations_not_null",
+          "type": "n",
+          "def": "NOT NULL registrations",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "registrations"
+          ]
+        },
+        {
+          "name": "lp_daily_counts_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "lp_daily_counts_utm_campaign_not_null",
+          "type": "n",
+          "def": "NOT NULL utm_campaign",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "utm_campaign"
+          ]
+        },
+        {
+          "name": "lp_daily_counts_utm_medium_not_null",
+          "type": "n",
+          "def": "NOT NULL utm_medium",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "utm_medium"
+          ]
+        },
+        {
+          "name": "lp_daily_counts_utm_source_not_null",
+          "type": "n",
+          "def": "NOT NULL utm_source",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "utm_source"
+          ]
+        },
+        {
+          "name": "lp_daily_counts_views_not_null",
+          "type": "n",
+          "def": "NOT NULL views",
+          "table": "growth.lp_daily_counts",
+          "referenced_table": "",
+          "columns": [
+            "views"
+          ]
+        },
         {
           "name": "lp_daily_counts_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
@@ -2237,6 +3447,156 @@
       ],
       "constraints": [
         {
+          "name": "pre_registrations_company_size_not_null",
+          "type": "n",
+          "def": "NOT NULL company_size",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "company_size"
+          ]
+        },
+        {
+          "name": "pre_registrations_confirm_sent_at_not_null",
+          "type": "n",
+          "def": "NOT NULL confirm_sent_at",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "confirm_sent_at"
+          ]
+        },
+        {
+          "name": "pre_registrations_consent_text_version_not_null",
+          "type": "n",
+          "def": "NOT NULL consent_text_version",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "consent_text_version"
+          ]
+        },
+        {
+          "name": "pre_registrations_consented_at_not_null",
+          "type": "n",
+          "def": "NOT NULL consented_at",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "consented_at"
+          ]
+        },
+        {
+          "name": "pre_registrations_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "pre_registrations_delete_after_not_null",
+          "type": "n",
+          "def": "NOT NULL delete_after",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "delete_after"
+          ]
+        },
+        {
+          "name": "pre_registrations_email_not_null",
+          "type": "n",
+          "def": "NOT NULL email",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "pre_registrations_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "pre_registrations_landing_path_not_null",
+          "type": "n",
+          "def": "NOT NULL landing_path",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "landing_path"
+          ]
+        },
+        {
+          "name": "pre_registrations_organization_name_not_null",
+          "type": "n",
+          "def": "NOT NULL organization_name",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "organization_name"
+          ]
+        },
+        {
+          "name": "pre_registrations_status_not_null",
+          "type": "n",
+          "def": "NOT NULL status",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "pre_registrations_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "pre_registrations_utm_campaign_not_null",
+          "type": "n",
+          "def": "NOT NULL utm_campaign",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "utm_campaign"
+          ]
+        },
+        {
+          "name": "pre_registrations_utm_medium_not_null",
+          "type": "n",
+          "def": "NOT NULL utm_medium",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "utm_medium"
+          ]
+        },
+        {
+          "name": "pre_registrations_utm_source_not_null",
+          "type": "n",
+          "def": "NOT NULL utm_source",
+          "table": "growth.pre_registrations",
+          "referenced_table": "",
+          "columns": [
+            "utm_source"
+          ]
+        },
+        {
           "name": "pre_registrations_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -2354,6 +3714,66 @@
       ],
       "constraints": [
         {
+          "name": "domains_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "organizations.domains",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "domains_created_by_not_null",
+          "type": "n",
+          "def": "NOT NULL created_by",
+          "table": "organizations.domains",
+          "referenced_table": "",
+          "columns": [
+            "created_by"
+          ]
+        },
+        {
+          "name": "domains_domain_not_null",
+          "type": "n",
+          "def": "NOT NULL domain",
+          "table": "organizations.domains",
+          "referenced_table": "",
+          "columns": [
+            "domain"
+          ]
+        },
+        {
+          "name": "domains_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.domains",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "domains_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.domains",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "domains_verify_token_not_null",
+          "type": "n",
+          "def": "NOT NULL verify_token",
+          "table": "organizations.domains",
+          "referenced_table": "",
+          "columns": [
+            "verify_token"
+          ]
+        },
+        {
           "name": "domains_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -2456,6 +3876,56 @@
         }
       ],
       "constraints": [
+        {
+          "name": "ip_allowlist_cidr_not_null",
+          "type": "n",
+          "def": "NOT NULL cidr",
+          "table": "organizations.ip_allowlist",
+          "referenced_table": "",
+          "columns": [
+            "cidr"
+          ]
+        },
+        {
+          "name": "ip_allowlist_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "organizations.ip_allowlist",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "ip_allowlist_created_by_not_null",
+          "type": "n",
+          "def": "NOT NULL created_by",
+          "table": "organizations.ip_allowlist",
+          "referenced_table": "",
+          "columns": [
+            "created_by"
+          ]
+        },
+        {
+          "name": "ip_allowlist_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.ip_allowlist",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ip_allowlist_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.ip_allowlist",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
         {
           "name": "ip_allowlist_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
@@ -2564,6 +4034,56 @@
       ],
       "constraints": [
         {
+          "name": "sso_connections_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "organizations.sso_connections",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "sso_connections_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.sso_connections",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sso_connections_provider_name_not_null",
+          "type": "n",
+          "def": "NOT NULL provider_name",
+          "table": "organizations.sso_connections",
+          "referenced_table": "",
+          "columns": [
+            "provider_name"
+          ]
+        },
+        {
+          "name": "sso_connections_required_not_null",
+          "type": "n",
+          "def": "NOT NULL required",
+          "table": "organizations.sso_connections",
+          "referenced_table": "",
+          "columns": [
+            "required"
+          ]
+        },
+        {
+          "name": "sso_connections_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.sso_connections",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
           "name": "sso_connections_tenant_id_tenants_tenant_id_fk",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
@@ -2585,6 +4105,469 @@
           "columns": [
             "id"
           ]
+        }
+      ]
+    },
+    {
+      "name": "organizations.scim_tokens",
+      "type": "BASE TABLE",
+      "comment": "SCIM の鍵(docs/specs/0056-sso-scim-ip-audit-export.md の段2)。情シスの道具が人を作る・止めるのに使う。鍵そのものは持たない(SHA-256 だけ)。鍵から組織を引くのは auth_find_scim_token 関数だけ。生きている鍵は1組織 2つまで",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "token_hash",
+          "type": "text",
+          "nullable": false,
+          "comment": "鍵の SHA-256(16進)。全体で一意"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "last_used_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "comment": "情シスの道具が最後に使った時刻"
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "comment": "取り消した時刻(戻らない。取り消した鍵は 401)"
+        },
+        {
+          "name": "revoked_by",
+          "type": "uuid",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "scim_tokens_pkey",
+          "def": "CREATE UNIQUE INDEX scim_tokens_pkey ON organizations.scim_tokens USING btree (id)",
+          "table": "organizations.scim_tokens",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "scim_tokens_tenant_id_id_key",
+          "def": "CREATE UNIQUE INDEX scim_tokens_tenant_id_id_key ON organizations.scim_tokens USING btree (tenant_id, id)",
+          "table": "organizations.scim_tokens",
+          "columns": [
+            "tenant_id",
+            "id"
+          ]
+        },
+        {
+          "name": "scim_tokens_token_hash_key",
+          "def": "CREATE UNIQUE INDEX scim_tokens_token_hash_key ON organizations.scim_tokens USING btree (token_hash)",
+          "table": "organizations.scim_tokens",
+          "columns": [
+            "token_hash"
+          ]
+        },
+        {
+          "name": "scim_tokens_tenant_idx",
+          "def": "CREATE INDEX scim_tokens_tenant_idx ON organizations.scim_tokens USING btree (tenant_id)",
+          "table": "organizations.scim_tokens",
+          "columns": [
+            "tenant_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "scim_tokens_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "scim_tokens_created_by_not_null",
+          "type": "n",
+          "def": "NOT NULL created_by",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "",
+          "columns": [
+            "created_by"
+          ]
+        },
+        {
+          "name": "scim_tokens_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "scim_tokens_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "scim_tokens_token_hash_not_null",
+          "type": "n",
+          "def": "NOT NULL token_hash",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "",
+          "columns": [
+            "token_hash"
+          ]
+        },
+        {
+          "name": "scim_tokens_tenant_id_tenants_tenant_id_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "organizations.tenants",
+          "columns": [
+            "tenant_id"
+          ],
+          "referenced_columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "scim_tokens_created_by_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (tenant_id, created_by) REFERENCES organizations.users(tenant_id, id)",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "organizations.users",
+          "columns": [
+            "tenant_id",
+            "created_by"
+          ],
+          "referenced_columns": [
+            "tenant_id",
+            "id"
+          ]
+        },
+        {
+          "name": "scim_tokens_revoked_by_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (tenant_id, revoked_by) REFERENCES organizations.users(tenant_id, id)",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "organizations.users",
+          "columns": [
+            "tenant_id",
+            "revoked_by"
+          ],
+          "referenced_columns": [
+            "tenant_id",
+            "id"
+          ]
+        },
+        {
+          "name": "scim_tokens_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "scim_tokens_tenant_id_id_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (tenant_id, id)",
+          "table": "organizations.scim_tokens",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id",
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "files.files",
+      "type": "BASE TABLE",
+      "comment": "写真・ファイルの目録(中身は置き場の S3)。docs/domain/files",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "task_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "uploaded_by",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "上げた人(同じ組織の users。外部キーは張らない)"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "content_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "byte_size",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "stored_byte_size",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "default": "'pending'::text",
+          "comment": "pending(上げる準備)/ ready(確かめて書き直した)/ rejected(断った)"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "ready_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "files_pkey",
+          "def": "CREATE UNIQUE INDEX files_pkey ON files.files USING btree (id)",
+          "table": "files.files",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "files_tenant_id_task_id_created_at_id_idx",
+          "def": "CREATE INDEX files_tenant_id_task_id_created_at_id_idx ON files.files USING btree (tenant_id, task_id, created_at, id)",
+          "table": "files.files",
+          "columns": [
+            "tenant_id",
+            "task_id",
+            "created_at",
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "files_byte_size_check",
+          "type": "CHECK",
+          "def": "CHECK (((byte_size \u003e= 1) AND (byte_size \u003c= 20971520)))",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "byte_size"
+          ]
+        },
+        {
+          "name": "files_byte_size_not_null",
+          "type": "n",
+          "def": "NOT NULL byte_size",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "byte_size"
+          ]
+        },
+        {
+          "name": "files_content_type_check",
+          "type": "CHECK",
+          "def": "CHECK ((content_type = ANY (ARRAY['image/jpeg'::text, 'image/png'::text, 'image/webp'::text, 'application/pdf'::text])))",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "content_type"
+          ]
+        },
+        {
+          "name": "files_content_type_not_null",
+          "type": "n",
+          "def": "NOT NULL content_type",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "content_type"
+          ]
+        },
+        {
+          "name": "files_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "files_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "files_name_check",
+          "type": "CHECK",
+          "def": "CHECK (((char_length(name) \u003e= 1) AND (char_length(name) \u003c= 200)))",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "files_name_not_null",
+          "type": "n",
+          "def": "NOT NULL name",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "files_status_check",
+          "type": "CHECK",
+          "def": "CHECK ((status = ANY (ARRAY['pending'::text, 'ready'::text, 'rejected'::text])))",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "files_status_not_null",
+          "type": "n",
+          "def": "NOT NULL status",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "files_task_id_not_null",
+          "type": "n",
+          "def": "NOT NULL task_id",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "task_id"
+          ]
+        },
+        {
+          "name": "files_tenant_id_not_null",
+          "type": "n",
+          "def": "NOT NULL tenant_id",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "files_uploaded_by_not_null",
+          "type": "n",
+          "def": "NOT NULL uploaded_by",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "uploaded_by"
+          ]
+        },
+        {
+          "name": "files_task_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (task_id) REFERENCES tasks.tasks(id) ON DELETE CASCADE",
+          "table": "files.files",
+          "referenced_table": "tasks.tasks",
+          "columns": [
+            "task_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "files_tenant_id_tenants_tenant_id_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)",
+          "table": "files.files",
+          "referenced_table": "organizations.tenants",
+          "columns": [
+            "tenant_id"
+          ],
+          "referenced_columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "files_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "files.files",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "files_enqueue_object_deletion",
+          "def": "CREATE TRIGGER files_enqueue_object_deletion AFTER DELETE ON files.files FOR EACH ROW EXECUTE FUNCTION files.enqueue_object_deletion()"
         }
       ]
     }
@@ -3042,6 +5025,75 @@
       ],
       "parent_cardinality": "exactly_one",
       "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)"
+    },
+    {
+      "table": "organizations.scim_tokens",
+      "columns": [
+        "tenant_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "organizations.tenants",
+      "parent_columns": [
+        "tenant_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)"
+    },
+    {
+      "table": "organizations.scim_tokens",
+      "columns": [
+        "tenant_id",
+        "created_by"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "organizations.users",
+      "parent_columns": [
+        "tenant_id",
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (tenant_id, created_by) REFERENCES organizations.users(tenant_id, id)"
+    },
+    {
+      "table": "organizations.scim_tokens",
+      "columns": [
+        "tenant_id",
+        "revoked_by"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "organizations.users",
+      "parent_columns": [
+        "tenant_id",
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (tenant_id, revoked_by) REFERENCES organizations.users(tenant_id, id)"
+    },
+    {
+      "table": "files.files",
+      "columns": [
+        "task_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "tasks.tasks",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (task_id) REFERENCES tasks.tasks(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "files.files",
+      "columns": [
+        "tenant_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "organizations.tenants",
+      "parent_columns": [
+        "tenant_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)"
     }
   ],
   "functions": [
@@ -3158,6 +5210,24 @@
       "return_type": "record",
       "arguments": "p_provider_name text, p_email text",
       "type": "FUNCTION"
+    },
+    {
+      "name": "public.auth_find_scim_token",
+      "return_type": "record",
+      "arguments": "p_hash text",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.scim_create_user",
+      "return_type": "uuid",
+      "arguments": "p_tenant_id uuid, p_user_id uuid, p_email text, p_name text, p_external_id text",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "files.enqueue_object_deletion",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
     }
   ],
   "enums": [
@@ -3172,7 +5242,7 @@
   ],
   "driver": {
     "name": "postgres",
-    "database_version": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "database_version": "PostgreSQL 19.0 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
     "meta": {
       "current_schema": "public",
       "search_paths": [

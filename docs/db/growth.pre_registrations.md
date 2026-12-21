@@ -32,6 +32,21 @@
 
 | Name                                             | Type        | Definition                                                          |
 | ------------------------------------------------ | ----------- | ------------------------------------------------------------------- |
+| pre_registrations_company_size_not_null          | n           | NOT NULL company_size                                               |
+| pre_registrations_confirm_sent_at_not_null       | n           | NOT NULL confirm_sent_at                                            |
+| pre_registrations_consent_text_version_not_null  | n           | NOT NULL consent_text_version                                       |
+| pre_registrations_consented_at_not_null          | n           | NOT NULL consented_at                                               |
+| pre_registrations_created_at_not_null            | n           | NOT NULL created_at                                                 |
+| pre_registrations_delete_after_not_null          | n           | NOT NULL delete_after                                               |
+| pre_registrations_email_not_null                 | n           | NOT NULL email                                                      |
+| pre_registrations_id_not_null                    | n           | NOT NULL id                                                         |
+| pre_registrations_landing_path_not_null          | n           | NOT NULL landing_path                                               |
+| pre_registrations_organization_name_not_null     | n           | NOT NULL organization_name                                          |
+| pre_registrations_status_not_null                | n           | NOT NULL status                                                     |
+| pre_registrations_tenant_id_not_null             | n           | NOT NULL tenant_id                                                  |
+| pre_registrations_utm_campaign_not_null          | n           | NOT NULL utm_campaign                                               |
+| pre_registrations_utm_medium_not_null            | n           | NOT NULL utm_medium                                                 |
+| pre_registrations_utm_source_not_null            | n           | NOT NULL utm_source                                                 |
 | pre_registrations_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id) |
 | pre_registrations_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                    |
 | pre_registrations_email_key                      | UNIQUE      | UNIQUE (tenant_id, email)                                           |

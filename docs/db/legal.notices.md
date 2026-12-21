@@ -19,6 +19,12 @@
 
 | Name                                   | Type        | Definition                                                                     |
 | -------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| notices_created_at_not_null            | n           | NOT NULL created_at                                                            |
+| notices_document_not_null              | n           | NOT NULL document                                                              |
+| notices_id_not_null                    | n           | NOT NULL id                                                                    |
+| notices_tenant_id_not_null             | n           | NOT NULL tenant_id                                                             |
+| notices_user_id_not_null               | n           | NOT NULL user_id                                                               |
+| notices_version_not_null               | n           | NOT NULL version                                                               |
 | notices_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)            |
 | notices_user_fkey                      | FOREIGN KEY | FOREIGN KEY (tenant_id, user_id) REFERENCES organizations.users(tenant_id, id) |
 | notices_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                               |

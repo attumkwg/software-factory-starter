@@ -24,6 +24,13 @@
 
 | Name                                  | Type        | Definition                                                          |
 | ------------------------------------- | ----------- | ------------------------------------------------------------------- |
+| outbox_attempts_not_null              | n           | NOT NULL attempts                                                   |
+| outbox_available_at_not_null          | n           | NOT NULL available_at                                               |
+| outbox_created_at_not_null            | n           | NOT NULL created_at                                                 |
+| outbox_id_not_null                    | n           | NOT NULL id                                                         |
+| outbox_payload_not_null               | n           | NOT NULL payload                                                    |
+| outbox_tenant_id_not_null             | n           | NOT NULL tenant_id                                                  |
+| outbox_topic_not_null                 | n           | NOT NULL topic                                                      |
 | outbox_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id) |
 | outbox_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                    |
 

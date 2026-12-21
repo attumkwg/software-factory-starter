@@ -21,6 +21,14 @@
 
 | Name                                    | Type        | Definition                                                                     |
 | --------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| consents_accepted_at_not_null           | n           | NOT NULL accepted_at                                                           |
+| consents_capacity_not_null              | n           | NOT NULL capacity                                                              |
+| consents_document_not_null              | n           | NOT NULL document                                                              |
+| consents_id_not_null                    | n           | NOT NULL id                                                                    |
+| consents_source_not_null                | n           | NOT NULL source                                                                |
+| consents_tenant_id_not_null             | n           | NOT NULL tenant_id                                                             |
+| consents_user_id_not_null               | n           | NOT NULL user_id                                                               |
+| consents_version_not_null               | n           | NOT NULL version                                                               |
 | consents_tenant_id_tenants_tenant_id_fk | FOREIGN KEY | FOREIGN KEY (tenant_id) REFERENCES organizations.tenants(tenant_id)            |
 | consents_user_fkey                      | FOREIGN KEY | FOREIGN KEY (tenant_id, user_id) REFERENCES organizations.users(tenant_id, id) |
 | consents_pkey                           | PRIMARY KEY | PRIMARY KEY (id)                                                               |
