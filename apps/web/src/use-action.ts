@@ -9,7 +9,7 @@ import { type Described, describeError, errorText } from "./errors.ts";
  *
  *   成功 → 画面のデータを読み直す(router.invalidate)→ success の文をトーストで
  *          (undo を渡すと、トーストに「元に戻す」が付く。戻せる操作は確認より取り消しで。手引き docs/guides/ux-review.md の 7)
- *   401  → ログインが切れたので、ログイン画面へ
+ *   401  → ログインが切れたので、ログイン画面へ(ログインの後に今の画面へ戻れるよう returnTo を付ける。書きかけは残らない。G-175)
  *   失敗 → 何をすればよいかの文を返す(フォームはその下に出す・それ以外はトースト)。
  *          404 / 409 のように「読み直せば直る」ものは、画面のデータも読み直す
  *   実行中 → pending が true。同じ操作を重ねて送らない(ボタンを押せなくする)
@@ -54,10 +54,14 @@ export function useAction() {
   return { run, pending, error, errorMessage: error ? errorText(error) : undefined };
 }
 
-type FailureRouter = Pick<ReturnType<typeof useRouter>, "clearCache" | "navigate" | "invalidate">;
+type FailureRouter = Pick<
+  ReturnType<typeof useRouter>,
+  "clearCache" | "navigate" | "invalidate" | "state"
+>;
 
 /**
- * 書き込みの失敗を受け止める。401 はログイン画面へ。それ以外は利用者向けの文にして show に渡す
+ * 書き込みの失敗を受け止める。401 はログイン画面へ(読み込みの側の _app.tsx と同じく、今の画面を returnTo に付ける。
+ * 戻り先はアプリの中のパスだけで、ログインの画面が safeReturnTo で確かめる)。それ以外は利用者向けの文にして show に渡す
  * (404 / 409 のように読み直せば直るものは、先に画面のデータを読み直す)。
  */
 export async function handleFailure(
@@ -66,8 +70,9 @@ export async function handleFailure(
   show: (described: Described) => void,
 ): Promise<void> {
   if (e instanceof HttpError && e.code === "unauthorized") {
+    const returnTo = router.state.location.href;
     router.clearCache();
-    await router.navigate({ to: "/login" });
+    await router.navigate({ to: "/login", search: { returnTo } });
     return;
   }
   // 同意し直しが要る規約の版に、まだ同意していない → 同意の画面へ(docs/specs/0009-legal-consent.md)
@@ -77,8 +82,9 @@ export async function handleFailure(
   }
   // 組織が SSO を必須にしていて、このセッションは SSO で入っていない → 会社のアカウントでログインし直す
   if (e instanceof HttpError && e.code === "sso_required") {
+    const returnTo = router.state.location.href;
     router.clearCache();
-    await router.navigate({ to: "/login", search: { sso: "required" } });
+    await router.navigate({ to: "/login", search: { sso: "required", returnTo } });
     return;
   }
   // 組織が二段階認証を必須にしていて、まだ設定していない → 設定の画面へ(docs/specs/0006-account-security.md)
