@@ -9,7 +9,7 @@
 
 | 分け方 | 意味 | 出てくる種類 |
 |---|---|---|
-| ✅ 許す | 表示を残せば、使う・配る・売るに制限が無い | (Apache-2.0 OR MIT)・0BSD・Apache-2.0・BSD-2-Clause・BSD-3-Clause・BlueOak-1.0.0・ISC・MIT・MIT OR Apache-2.0・MIT-0・Python-2.0・Unlicense |
+| ✅ 許す | 表示を残せば、使う・配る・売るに制限が無い | (Apache-2.0 OR MIT)・0BSD・Apache-2.0・BSD-3-Clause・BlueOak-1.0.0・ISC・MIT・MIT OR Apache-2.0・MIT-0・Python-2.0・Unlicense |
 | 🟡 注意 | 使ってよいが、条件がある。下の 2 に1件ずつ | CC-BY-4.0・FSL-1.1-Apache-2.0・MPL-2.0 |
 | ❓ 決まりに無い | 下の 2 に1件ずつ確かめた | なし |
 | ⛔ 入れない | MIT のキットと合わない(GPL・AGPL など) | なし |
