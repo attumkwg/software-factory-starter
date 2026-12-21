@@ -215,7 +215,7 @@
       "automerge": false
     },
     {
-      "description": "Playwright は、まとめの1本から外して自動マージもしない(VRT の基準を撮り直すまで「見た目の比べ」が落ちる)。3か所(apps/web の @playwright/test・docker-compose.vrt.yml のイメージのタグと playwright@)を1本にまとめる。版が違うと VRT のブラウザにつながらない。上げたら pnpm vrt:update で基準を撮り直す(Chromium が変わると描き方が少し変わる)",
+      "description": "Playwright は、まとめの1本から外して自動マージもしない(VRT の基準を撮り直すまで「見た目の比べ」が落ちる)。4か所(apps/web の @playwright/test・docker-compose.vrt.yml のイメージのタグと playwright@・.devcontainer/Dockerfile の playwright@)を1本にまとめる。版が違うと VRT のブラウザにつながらない。上げたら pnpm vrt:update で基準を撮り直す(Chromium が変わると描き方が少し変わる)",
       "matchPackageNames": ["@playwright/test", "playwright", "mcr.microsoft.com/playwright"],
       "groupName": "playwright",
       "automerge": false,
