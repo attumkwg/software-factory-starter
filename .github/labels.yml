@@ -135,8 +135,8 @@ labels:
     group: 依存の更新
     meaning: 部品(ライブラリ・Action・イメージ)の版を上げる PR
     who: 自動(Renovate。renovate.json)
-    when: 更新の PR が出たとき(毎週月曜の朝・最大5本)
-    action: CI が緑で危険度「低」なら、承認の数どおりに人がまとめてマージ(自動マージは入れていない)。大きい版は Dependency Dashboard の Issue で承認してから
+    when: 更新の PR が出たとき(毎週月曜の朝。大きい版でない更新は1本にまとまる)
+    action: 大きい版でない更新のまとめの1本は、必須のチェックが全部緑なら Renovate が自動でマージ(ADR 0095。Playwright は別の1本で人がマージ)。大きい版は Dependency Dashboard の Issue で承認してから、1つずつ人がマージ
     used_by: renovate.json
   - name: security
     color: b60205

@@ -8,9 +8,6 @@ packages:
 onlyBuiltDependencies:
   - esbuild
 
-# 公開から日が浅い版は入れない(乗っ取られた版を掴まないため。分単位)
-minimumReleaseAge: 4320
-
 ignoredBuiltDependencies:
   - cpu-features
   - protobufjs
