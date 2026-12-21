@@ -20,7 +20,7 @@ x-fast-start: &fast-start
 
 services:
   db:
-    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: postgres
@@ -157,9 +157,9 @@ services:
         condition: service_healthy
 
   # 写真・ファイルの置き場(S3 の代わり。S3 互換の RustFS。MinIO は公式のイメージの配布をやめた。設計書 0072 の 11)。
-  # 版とダイジェストは結合テスト(apps/api/test/integration/files-object-store.int.test.ts)と同じ
+  # 版とダイジェストは結合テスト(apps/api/test/integration/files-object-store.int.test.ts)と同じ。Renovate が1本の PR で両方を上げる
   files:
-    image: rustfs/rustfs:1.0.1@sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c
+    image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
     environment:
       RUSTFS_ACCESS_KEY: rustfs-local
       RUSTFS_SECRET_KEY: rustfs-local-not-a-secret
@@ -187,7 +187,7 @@ services:
 
   # 届いたメールを見る(SES の代わり): http://localhost:8025
   mailpit:
-    image: axllent/mailpit:v1.30.0@sha256:0059ef81e492a7192af3816281eed6859eb078bd7bdc58b76757c13e10e53a7d
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     ports:
       - "8025:8025"
 

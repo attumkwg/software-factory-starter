@@ -42,7 +42,7 @@ concurrency:
 env:
   PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
   AWS_REGION: ap-northeast-1
-  TF_VERSION: 1.16.6
+  TF_VERSION: 1.17.3
   TF_DIR: infra/terraform/envs/preview/pr
   TF_IN_AUTOMATION: "true"
 
@@ -104,7 +104,7 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_PREVIEW_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
-      - uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+      - uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       # Docker のキャッシュは ci.yml(scope=api / web)と分ける(preview-*)。手動の実行は main の上で動くので、
       # 同じ scope だと PR のコードで作った層が main のキャッシュに入り、ci.yml の main のビルドがそれを読む
@@ -167,8 +167,8 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.gate.outputs.sha }}
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: pnpm

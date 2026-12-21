@@ -22,7 +22,7 @@ declare module "vitest" {
 // 結合テストの Postgres。docker-compose.yml の db と同じ版・同じダイジェスト(Renovate が一緒に上げる。renovate.json の
 // customManagers)。ダイジェストで1行に収まらないので「=」の後で改行する(Biome の整形と、Renovate の読み取りの両方に合う形)
 const POSTGRES_IMAGE =
-  "postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73";
+  "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325";
 
 // 本番と同じ形: superuser で接続ユーザーを作る → 持ち主で移行 → アプリは持ち主ではないユーザーでつなぐ
 export default async function setup(project: TestProject) {

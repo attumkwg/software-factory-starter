@@ -18,6 +18,9 @@ import {
 // 送り出しのやり直し・2台で重ならないことは outbox.int.test.ts が確かめている。
 // ここでは受け手を直接呼ぶ(ほかのテストの送り出しと、同じ出来事を取り合わないように)。
 
+// 版とダイジェストを固定する。docker-compose の mailpit と同じ版・同じダイジェスト(Renovate が1本の PR で両方を上げる。renovate.json の customManagers)
+const MAILPIT_IMAGE =
+  "axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721";
 const APP_URL = "https://app.example.test";
 const LINK_SECRET = "test-only-".padEnd(40, "x");
 const owner = createDb(inject("ownerUrl"));
@@ -31,7 +34,7 @@ let handler: NonNullable<ReturnType<typeof outboxHandlers>["tasks.task_completed
 let acme: TenantFixture;
 
 beforeAll(async () => {
-  mailpit = await new GenericContainer("axllent/mailpit:v1.30.0")
+  mailpit = await new GenericContainer(MAILPIT_IMAGE)
     .withExposedPorts(1025, 8025)
     .withWaitStrategy(Wait.forHealthCheck())
     .start();
